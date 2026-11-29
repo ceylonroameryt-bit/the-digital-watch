@@ -68,3 +68,7 @@ Five series, each with Season 1 = 10 episodes, played one series after another (
 - [x] [Tool Spotlight | Season 1 | Episode 8] Process Explorer and Autoruns for finding persistence
 - [x] [Tool Spotlight | Season 1 | Episode 9] OWASP ZAP for testing your own web app
 - [x] [Tool Spotlight | Season 1 | Episode 10] Wazuh: open-source monitoring for a small network
+
+## Extras (outside the ten-episode series)
+
+- [x] [Seasonal Special | Article 11] Holiday shopping scams: how to spot a fake shop before you pay (queue was exhausted, topic chosen by the routine)
