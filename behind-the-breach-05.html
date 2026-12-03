@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7513183831923595" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>Behind the Breach: One Hijacked GitHub Account Reached 1Password's Backend — Cyber Insight</title>
+  <meta name="description"
+    content="Behind the Breach Episode 05: 1Password disclosed that an attacker used a compromised employee GitHub account to copy source code and customer account records. Timeline, what was and was not exposed, SOC detection ideas and a defender checklist.">
+  <meta name="author" content="Poorna Sujampathi Rathnayaka">
+  <meta name="copyright" content="© 2026 Poorna Sujampathi Rathnayaka. All rights reserved.">
+  <link rel="author" href="https://sujampathirathnayaka.com/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Behind the Breach: One Hijacked GitHub Account Reached 1Password's Backend">
+  <meta property="og:description"
+    content="A hijacked developer account became a path into source code, CI/CD and customer account records, while password vaults stayed untouched. An investigative autopsy of identity and developer-tooling risk.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Behind the Breach: One Hijacked GitHub Account Reached 1Password's Backend",
+    "description": "An investigative breakdown of 1Password\'s November 2026 security incident, in which an attacker used a compromised employee GitHub account to reach source code, CI/CD and customer account records while vault contents were not accessed.",
+    "author": {
+      "@type": "Person",
+      "name": "Poorna Sujampathi Rathnayaka",
+      "url": "https://sujampathirathnayaka.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cyber Insight",
+      "url": "https://sujampathirathnayaka.com/"
+    },
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "copyrightYear": 2026,
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Poorna Sujampathi Rathnayaka"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css?v=17">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/modern.css?v=17">
+  <link rel="stylesheet" href="styles/insight-article.css?v=2">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23DC2626'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800' font-size='12'>BB</text></svg>">
+  <link rel="canonical" href="https://thecyberinsight.online/behind-the-breach-05.html">
+  <meta property="og:url" content="https://thecyberinsight.online/behind-the-breach-05.html">
+</head>
+
+<body data-page="behind-the-breach" data-ep="breach" data-article-id="breach05">
+
+  <div id="reading-progress"></div>
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-in">
+      <a href="index.html" class="brand" aria-label="Cyber Insight home">
+        <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="brand-name">Cyber Insight</div>
+          <div class="brand-sub">Cybersecurity in Plain English</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="theme-toggle-btn" id="themeToggleNav" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button class="m-btn" id="mBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li class="series-dropdown-wrapper">
+          <a href="series.html" class="series-dropdown-trigger" id="seriesDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+            <span>New Series</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="series-dropdown-menu" id="seriesDropdownMenu" role="menu" aria-labelledby="seriesDropdownTrigger">
+            <div class="series-dropdown-grid">
+              <div class="series-drop-card">
+                <div class="series-drop-header">
+                  <span class="series-drop-pill">10-Part Curriculum</span>
+                  <h4 class="series-drop-name">Cybersecurity for Everyone</h4>
+                  <p class="series-drop-desc">Plain-language guides cutting through the technical jargon to explain real-world threats.</p>
+                </div>
+                <ul class="series-drop-list">
+                  <li><a href="article.html"><span class="ep-num-pill">01</span> Can You Still Trust What You See &amp; Hear?</a></li>
+                  <li><a href="article-02.html"><span class="ep-num-pill">02</span> Someone Has Your Email. Now What?</a></li>
+                  <li><a href="article-03.html"><span class="ep-num-pill">03</span> I Clicked a Phishing Link. What to Do?</a></li>
+                  <li><a href="article-04.html"><span class="ep-num-pill">04</span> Your Session Was Stolen.</a></li>
+                  <li><a href="article-05.html"><span class="ep-num-pill">05</span> Why the Padlock Doesn't Mean Safe</a></li>
+                  <li><a href="article-06.html"><span class="ep-num-pill">06</span> Are Passkeys Killing Passwords?</a></li>
+                  <li><a href="article-07.html"><span class="ep-num-pill">07</span> The Fake Recruiter in Your LinkedIn</a></li>
+                  <li><a href="article-08.html"><span class="ep-num-pill">08</span> What a Scammer Learns in 10 Minutes</a></li>
+                  <li><a href="article-09.html"><span class="ep-num-pill">09</span> Your Bank Is Calling. Or Is It?</a></li>
+                </ul>
+                <div class="series-drop-footer">
+                  <a href="series.html#cybersecurity-for-everyone" class="series-drop-hub-link">View Full 10-Episode Hub →</a>
+                </div>
+              </div>
+              <div class="series-drop-card accent">
+                <div class="series-drop-header">
+                  <span class="series-drop-pill green">Zero-Trust Cases</span>
+                  <h4 class="series-drop-name">Behind the Breach</h4>
+                  <p class="series-drop-desc">Technical post-mortems investigating real enterprise intrusions and token theft.</p>
+                </div>
+                <ul class="series-drop-list">
+                  <li><a href="behind-the-breach-01.html"><span class="ep-num-pill red">MAG</span> Manchester Airports Group</a></li>
+                  <li><a href="behind-the-breach-02.html"><span class="ep-num-pill red">ASOS</span> ASOS Customer Data Breach</a></li>
+                  <li><a href="behind-the-breach-03.html"><span class="ep-num-pill red">PHP</span> PHP2Shell RCE Vulnerabilities</a></li>
+                  <li><a href="behind-the-breach-04.html"><span class="ep-num-pill red">ANTH</span> Anthropic Third-Party Breach</a></li>
+                  <li><a href="behind-the-breach-05.html"><span class="ep-num-pill red">1PW</span> 1Password GitHub Account Breach</a></li>
+                </ul>
+                <div class="series-drop-footer">
+                  <a href="investigations.html" class="series-drop-hub-link">View Investigations Archive →</a>
+                </div>
+              </div>
+            </div>
+            <div class="series-drop-season"><div class="series-drop-season-head"><span class="series-drop-pill">New · Season 1</span><a href="series.html" class="series-drop-season-all">All 5 series →</a></div><ul class="series-drop-season-list"><li><a href="series.html#security-in-5-minutes">Security in 5 Minutes</a></li><li><a href="series.html#threat-of-the-week">Threat of the Week</a></li><li><a href="series.html#playbook-monday">Playbook Monday</a></li><li><a href="series.html#myth-vs-reality">Myth vs Reality</a></li><li><a href="series.html#tool-spotlight">Tool Spotlight</a></li></ul></div>
+            <div class="series-drop-banner">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span style="font-size:.82rem;font-weight:700;color:var(--ink);"><strong>Cyber Pocket:</strong> 30-Second Security Shorts on YouTube</span>
+              </div>
+              <a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer" style="font-size:.8rem;font-weight:800;color:#DC2626;text-decoration:none;white-space:nowrap;">Watch Shorts →</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="grc.html">GRC</a></li>
+        <li><a href="investigations.html">Investigations</a></li>
+        <li><a href="shorts.html">Shorts</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="search.html" class="nav-search" aria-label="Search Cyber Insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
+        <li><a href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" class="cta" target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <div class="art-hero">
+    <div class="wrap">
+      <div class="art-hero-in">
+
+        <div>
+          <!-- Series Callout Banner -->
+          <div class="art-series-banner" style="background:#FEF2F2;border-color:#FCA5A5;">
+            <div class="art-series-info">
+              <span class="art-series-tag" style="background:#DC2626;">Behind the Breach</span>
+              <span style="color:#991B1B;">Investigative Autopsy · <strong>Episode 05</strong></span>
+            </div>
+            <a href="investigations.html" class="art-series-link" style="color:#DC2626;">Series Hub →</a>
+          </div>
+
+          <nav class="bc" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="bc-sep">›</span>
+            <a href="investigations.html">Behind the Breach</a>
+            <span class="bc-sep">›</span>
+            <span aria-current="page">Episode 05: 1Password GitHub Account Breach</span>
+          </nav>
+
+          <div class="art-meta">
+            <span class="art-cat" style="color:#DC2626;">Cybersecurity Investigation</span>
+            <span class="art-dot">·</span>
+            <span>Developer Account Security</span>
+            <span class="art-dot">·</span>
+            <span>CI/CD &amp; Source Code</span>
+            <span class="art-dot">·</span>
+            <span>4 December 2026</span>
+            <span class="art-dot">·</span>
+            <span>8–10 min read</span>
+          </div>
+
+          <h1 class="art-h1">Behind the Breach: One Hijacked GitHub Account Reached 1Password's Backend</h1>
+          <p class="h-desc" style="margin-top:12px;font-size:1.15rem;color:var(--ink-3);">
+            A password manager says its vaults were never touched. The story is how a single developer identity still opened the door to source code, build systems and customer account records.
+          </p>
+
+          <div class="art-byline">
+            <div class="art-av" style="background:#DC2626;">PS</div>
+            <div>
+              <div class="art-aname">Poorna Sujampathi Rathnayaka</div>
+              <div class="art-arole">Investigative Technology Writer · Cyber Insight</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero SVG: developer identity vs the protected vault -->
+        <div class="art-hero-svg" style="background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);">
+          <svg viewBox="0 0 320 240" width="320" height="240" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-label="Illustration contrasting the developer account, source code and build system that the attacker reached with the customer vaults that were reported untouched">
+            <circle cx="160" cy="120" r="105" fill="#FECACA" opacity=".3" />
+            <circle cx="160" cy="120" r="75" fill="#FEE2E2" opacity=".5" />
+
+            <rect x="18" y="38" width="126" height="164" rx="10" fill="white" stroke="#DC2626" stroke-width="2" />
+            <rect x="18" y="38" width="126" height="26" rx="10" fill="#DC2626" />
+            <text x="81" y="55" text-anchor="middle" fill="white" font-family="DM Sans,system-ui" font-size="8.5" font-weight="800">DEVELOPER SIDE</text>
+
+            <rect x="28" y="72" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="85" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Employee GitHub account</text>
+
+            <rect x="28" y="98" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="111" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Private source code</text>
+
+            <rect x="28" y="124" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="137" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">CI/CD system</text>
+
+            <rect x="28" y="150" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="163" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Customer account records</text>
+
+            <rect x="26" y="176" width="110" height="18" rx="4" fill="#1E293B" />
+            <text x="81" y="188" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="7.2" font-weight="700">1 identity, many doors</text>
+
+            <path d="M144 120 L172 120" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 3" />
+
+            <rect x="176" y="38" width="126" height="164" rx="10" fill="white" stroke="#16A34A" stroke-width="2" />
+            <rect x="176" y="38" width="126" height="26" rx="10" fill="#16A34A" />
+            <text x="239" y="55" text-anchor="middle" fill="white" font-family="DM Sans,system-ui" font-size="8.5" font-weight="800">CUSTOMER VAULTS</text>
+
+            <circle cx="239" cy="92" r="20" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8" />
+            <path d="M239 78 L251 83 V94 C251 102 239 108 239 108 C239 108 227 102 227 94 V83 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+            <path d="M235 93 L238 96 L244 89" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="186" y="122" width="106" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="239" y="134" text-anchor="middle" fill="#15803D" font-family="DM Sans,system-ui" font-size="7.2" font-weight="700">Vault contents not accessed</text>
+
+            <rect x="186" y="146" width="106" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="239" y="158" text-anchor="middle" fill="#15803D" font-family="DM Sans,system-ui" font-size="7.2" font-weight="700">Account passwords not taken</text>
+
+            <rect x="186" y="170" width="106" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="239" y="182" text-anchor="middle" fill="#15803D" font-family="DM Sans,system-ui" font-size="7.2" font-weight="700">Secret Keys not taken</text>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE MAIN LAYOUT -->
+  <div class="art-layout">
+
+    <!-- ARTICLE MAIN CONTENT -->
+    <main class="art-center" id="articleBody">
+
+      <!-- Horizontal Action & Metadata Strip -->
+      <div class="art-action-strip">
+        <div class="art-act-left">
+          <span class="chip" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5;font-weight:700;">Behind the Breach</span>
+          <span class="chip">Episode 05</span>
+          <span class="chip">1Password</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">Identity</span>
+          <span style="font-size:.78rem;color:var(--ink-4);margin-left:4px;">· 8–10 min read</span>
+        </div>
+        <div class="art-act-right">
+          <button class="art-act-btn btn-like" onclick="toggleLike()" title="Like this research" aria-label="Like article">
+            <span class="like-heart">🤍</span> Like <span class="art-act-cnt like-count">0</span>
+          </button>
+          <button class="art-act-btn btn-clap" onclick="addClap()" title="Applaud this research" aria-label="Clap for article">
+            <span>👏</span> Clap <span class="art-act-cnt clap-count">0</span>
+          </button>
+          <a href="#feedback" class="art-act-btn" title="Jump to Feedback">
+            <span>💬</span> Feedback
+          </a>
+          <button class="art-act-btn" onclick="copyLink()" title="Copy article link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row" aria-label="Key statistics">
+        <div class="stat-c">
+          <div class="stat-n">6 Days</div>
+          <div class="stat-l">Investigation to Disclosure</div>
+          <div class="stat-s">1Password was reported to have begun investigating on 19 November and to have disclosed on 25 November 2026</div>
+        </div>
+        <div class="stat-c">
+          <div class="stat-n" style="color:#16A34A;">0 Vaults</div>
+          <div class="stat-l">Vault Contents Accessed</div>
+          <div class="stat-s">The company said vault contents, vault keys, account passwords and Secret Keys were not accessed</div>
+        </div>
+        <div class="stat-c">
+          <div class="stat-n">1 Account</div>
+          <div class="stat-l">Initial Foothold</div>
+          <div class="stat-s">Reporting traces the intrusion to a single compromised employee GitHub account</div>
+        </div>
+      </div>
+
+      <article class="art-body art-text">
+
+        <!-- INCIDENT AT A GLANCE CARD -->
+        <div class="news-alert-card" id="incident-at-a-glance">
+          <div class="news-alert-header">
+            <span class="news-badge breaking">
+              <span class="news-pulse-dot"></span> Incident at a Glance · 25 November 2026
+            </span>
+            <div class="news-sources-strip" style="margin:0;padding:0;border:none;">
+              <a href="#src-helpnet" class="src-cite">📰 Help Net Security [Src #1] ↗</a>
+              <a href="#src-thn" class="src-cite">📰 The Hacker News [Src #2] ↗</a>
+              <a href="#src-securityweek" class="src-cite">📰 SecurityWeek [Src #3] ↗</a>
+              <a href="#src-mitre" class="src-cite">📐 MITRE ATT&amp;CK [Src #4] ↗</a>
+            </div>
+          </div>
+
+          <div class="news-headline">
+            1Password Says an Attacker Used a Compromised Employee GitHub Account to Copy Source Code and Customer Account Records
+          </div>
+
+          <div class="news-quote-lead">
+            <strong>Incident Scope Summary:</strong> Per press coverage of the company's own disclosure, an attacker took over a corporate GitHub account belonging to a 1Password employee, copied code from private repositories, reached the CI/CD system, and pulled account records for a subset of customers. The company says customer vaults and their contents were never exposed.
+          </div>
+
+          <div class="news-meta-grid">
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Primary Entity</span>
+              <span class="news-meta-val" style="color:#DC2626;">1Password</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Route of Entry</span>
+              <span class="news-meta-val">Compromised employee GitHub account</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Investigation Began</span>
+              <span class="news-meta-val">19 November 2026 (as reported)</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Public Disclosure</span>
+              <span class="news-meta-val" style="color:#D97706;">25 November 2026 (as reported)</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Data Copied</span>
+              <span class="news-meta-val">Private source code; account records for a subset of customers</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Vault Status</span>
+              <span class="news-meta-val" style="color:#16A34A;">Contents, vault keys, account passwords and Secret Keys reported not accessed</span>
+            </div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--ink-4);margin-top:12px;margin-bottom:0;font-style:italic;">
+            Editorial notice: this autopsy separates what the company and multiple outlets have reported from general defensive analysis. How the GitHub account was compromised, how many customers are affected and who is responsible have not been publicly disclosed.
+          </p>
+        </div>
+
+        <section id="password-manager-paradox">
+          <h2>1. A Password Manager, a Developer Login, and a Hard Question</h2>
+          <p>
+            A password manager sells one promise above all others: whatever happens, your vault stays sealed. That is why a security incident at one of these companies draws so much attention, even when the vaults themselves are untouched.
+          </p>
+          <p>
+            On 25 November 2026, 1Password disclosed that an attacker had reached parts of its internal environment. Press coverage describes a chain that began with a single corporate GitHub account belonging to an employee.
+          </p>
+          <p>
+            According to the reporting, the intruder copied source code from private repositories, gained access to the company's build and deployment system, and retrieved account records for a subset of customers. The company stated that customer vault contents, vault keys, account passwords and Secret Keys were not accessed.
+          </p>
+          <p>
+            <strong>Both halves of that sentence matter.</strong> The cryptographic design that protects vaults appears to have done its job. But the same incident shows that the people and tools that build the product are a target in their own right.
+          </p>
+          <div style="background:var(--bg-2);border-left:4px solid #DC2626;padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin:22px 0;">
+            <p style="font-size:1.0rem;font-weight:700;color:var(--ink);margin:0 0 8px;">The Builder's Blind Spot</p>
+            <p style="margin:0;color:var(--ink-3);font-size:0.93rem;line-height:1.6;">Security teams spend enormous effort protecting what customers store. Developer identities, repository access and build pipelines often receive less scrutiny, yet they decide what code reaches production. An account that can read repositories and trigger pipelines is a privileged identity, whatever its job title.</p>
+          </div>
+        </section>
+
+        <section id="what-actually-happened">
+          <h2>2. What Actually Happened? A Timeline from the Reporting</h2>
+          <p>
+            The sequence below is assembled from published coverage of the company's disclosure. Exact timestamps within each day have not been made public.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:14px;margin:22px 0;">
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">19 November 2026 — Investigation begins</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Coverage reports that the company started investigating after spotting indications that an employee's corporate GitHub account had been accessed by an attacker.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Before disclosure — Containment</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Reports say the company disabled the compromised account, revoked the stolen token, restored clean versions of affected services, and brought in outside experts.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">25 November 2026 — Public disclosure</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password published an update describing the incident. Trade press followed on 25 and 26 November.</p>
+            </div>
+          </div>
+          <p>
+            One report adds a detail that other outlets summarise more loosely: the attacker is said to have pushed malicious code to backend services, and that code pulled administrative data about a subset of customers. Treat the exact mechanism as reported by the press rather than independently confirmed.
+          </p>
+        </section>
+
+        <section id="what-information-accessed">
+          <h2>3. What Was Exposed, and What Was Not</h2>
+          <p>
+            Coverage of the disclosure lists the following categories of customer account data for the affected subset: names, email addresses, account and user identifiers, account creation and last sign-in times, and some authentication-related parameters. One report also mentions some tokens drawn from invitation and recovery emails.
+          </p>
+          <p>
+            The company said the data did not include account passwords or Secret Keys, and that vault contents and vault keys were not accessed.
+          </p>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+            <div>
+              <p style="margin:0 0 8px;font-weight:800;color:#DC2626;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Reported as copied</p>
+              <ul style="margin:0 0 0 18px;font-size:0.9rem;line-height:1.7;color:var(--ink-2);">
+                <li>Private source code</li>
+                <li>Access to the CI/CD system</li>
+                <li>Names and email addresses (subset of customers)</li>
+                <li>Account identifiers and sign-in timestamps</li>
+                <li>Some authentication parameters</li>
+              </ul>
+            </div>
+            <div>
+              <p style="margin:0 0 8px;font-weight:800;color:#16A34A;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Reported as not accessed</p>
+              <ul style="margin:0 0 0 18px;font-size:0.9rem;line-height:1.7;color:var(--ink-2);">
+                <li>Vault contents</li>
+                <li>Vault keys</li>
+                <li>Account passwords</li>
+                <li>Secret Keys</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            Even without secrets, a verified list of who holds a 1Password account is useful to a criminal. It tells a phisher exactly whom to impersonate the vendor to. That is why the practical advice for customers centres on suspicious email rather than on changing credentials.
+          </p>
+        </section>
+
+        <section id="why-github-matters">
+          <h2>4. Why a GitHub Account Is a Gateway, Not Just a Login</h2>
+          <p>
+            A source repository holds more than code. It can contain build scripts, deployment configuration, references to internal services and, despite best practice, the occasional credential. A CI/CD system goes further: it holds the permissions needed to build and publish software.
+          </p>
+          <p>
+            That is why attackers target developer identities. Stealing one token can substitute for breaking into many separate systems, because the token is already trusted by the tooling around it.
+          </p>
+          <p>
+            The reporting says the stolen token was revoked as part of the response. It does not say how the attacker obtained it. Phishing, malware on a laptop, a leaked token and session theft are all common ways such credentials are lost, but none has been confirmed in this case.
+          </p>
+          <div style="background:var(--bg-2);border-left:4px solid #2563EB;padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin:22px 0;">
+            <p style="font-size:1.0rem;font-weight:700;color:var(--ink);margin:0 0 8px;">Speculation Boundary</p>
+            <p style="margin:0;color:var(--ink-3);font-size:0.93rem;line-height:1.6;">Anything about the original compromise method is a hypothesis. This episode does not assert one, because the company has not published it.</p>
+          </div>
+        </section>
+
+        <section id="company-response">
+          <h2>5. How Did 1Password Respond?</h2>
+          <p>
+            Based on the coverage, the response combined fast containment with broader hardening:
+          </p>
+          <ul style="margin-left:20px;line-height:1.8;font-size:0.95rem;color:var(--ink-2);">
+            <li>Disabling the compromised employee account and revoking the stolen token.</li>
+            <li>Restoring clean versions of the affected backend services.</li>
+            <li>Engaging outside incident-response experts.</li>
+            <li>Rotating credentials that may have been exposed.</li>
+            <li>Tightening controls around GitHub, CI/CD and employee endpoints.</li>
+          </ul>
+          <p>
+            Reports also say customers did not need to take action on their accounts, while recommending ordinary vigilance against targeted phishing. Customers should rely on the company's own notice for current guidance.
+          </p>
+        </section>
+
+        <section id="soc-lessons">
+          <h2>6. What Should SOC Analysts Learn From This Incident?</h2>
+          <p>
+            The lessons below are defensive ideas inspired by the reported scenario. They are <strong>not</strong> confirmed indicators of compromise from this incident.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:18px;margin:24px 0;">
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">1. Treat Developer Tokens as Crown-Jewel Credentials</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Inventory personal access tokens, OAuth apps and SSH keys that can reach organisation repositories. Prefer short-lived, narrowly scoped tokens and review long-lived ones regularly.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">2. Watch Source-Control Audit Logs</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Alert on unusual clones of many private repositories, access from unfamiliar networks or devices, new tokens or keys created outside normal working patterns, and permission changes.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #7C3AED;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">3. Guard the Pipeline Itself</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Require review for changes to workflow definitions, protect deployment branches, and restrict who can modify build configuration. A pipeline that anyone with repo access can alter is an attack path.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">4. Detect Code That Should Not Exist</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Compare deployed artefacts with reviewed commits. Unexpected code reaching a backend service, or a deployment without a matching approved change, deserves immediate investigation.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #16A34A;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">5. Rehearse Revoke-and-Restore</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Know how to disable an account, revoke every token tied to it, rebuild from a known-good state and rotate secrets. Practising this before an incident is what keeps containment fast.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="mitre-attck">
+          <h2>7. Mapping the Attack: MITRE ATT&amp;CK Considerations</h2>
+          <p>
+            Techniques should be mapped only where evidence supports them. Public reporting does not provide a full technique-level chain, so the list below is a set of candidates for investigators, not a finding.
+          </p>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;margin:20px 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+              <span style="font-family:var(--f-d);font-size:1.05rem;font-weight:800;color:var(--ink);">Candidate Techniques for Developer-Account Intrusions</span>
+              <a href="#src-mitre" class="src-cite">MITRE Enterprise [Src #4] ↗</a>
+            </div>
+            <ul style="margin-left:20px;font-size:0.9rem;line-height:1.6;color:var(--ink-2);margin-bottom:0;">
+              <li><strong>T1078 (Valid Accounts):</strong> use of a legitimate employee account to operate inside trusted tooling.</li>
+              <li><strong>T1213.003 (Data from Information Repositories: Code Repositories):</strong> reading or copying source code from private repositories.</li>
+              <li><strong>T1195 (Supply Chain Compromise):</strong> relevant when build or deployment systems are in scope, to be assigned only if forensic evidence shows tampering with released software.</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section id="what-remains-unknown">
+          <h2>8. What Remains Unknown? Separating Fact from Assumption</h2>
+          <div style="display:flex;flex-direction:column;gap:12px;margin:18px 0;">
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">How was the account compromised?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Not disclosed in the coverage reviewed.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">How many customers are affected?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The reports describe only a "subset" and give no figure.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Who is responsible?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">No attribution has been published and no group has been reported as claiming the intrusion.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">What exactly did the malicious code do?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Outlets describe it differently. Wait for the company's own technical detail before treating any single description as complete.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="final-thoughts">
+          <h2>Final Thoughts: Protect the People Who Build the Product</h2>
+          <p>
+            This incident is a reminder that strong cryptography around customer data does not remove the need to defend the build chain. The reported outcome, with vaults untouched, shows good architecture limiting the damage. The reported entry point shows how one trusted identity can still reach a long way.
+          </p>
+          <p>
+            For any organisation, the takeaway is practical: put developer accounts under the same phishing-resistant authentication, monitoring and least-privilege rules as your administrators, and rehearse how you would cut off a compromised one.
+          </p>
+        </section>
+
+        <section id="defender-checklist">
+          <h2>Defender Checklist: Hardening Developer Accounts and Build Pipelines</h2>
+          <p>
+            Use this checklist to review how well your own developer identities and pipelines would stand up to a similar intrusion:
+          </p>
+
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin:20px 0;">
+            <div style="display:flex;flex-direction:column;gap:12px;" id="chkListContainer">
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>1. Require phishing-resistant multi-factor authentication (passkeys or hardware keys) for every account with repository access.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>2. Inventory personal access tokens, OAuth apps, deploy keys and SSH keys, and remove those that are unused or over-scoped.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>3. Set short expiry on tokens and enforce organisation-level restrictions on which networks and apps may use them.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>4. Stream source-control and CI/CD audit logs into your SIEM and alert on bulk repository cloning and new credential creation.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>5. Protect default and release branches with required reviews, and require review for changes to workflow files.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>6. Give pipelines the minimum secrets they need, scoped per job, and prefer short-lived federated credentials over stored keys.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>7. Scan repositories and build logs for committed secrets, and rotate anything found immediately.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>8. Verify that deployed artefacts match approved commits, using signed builds or provenance attestations where available.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>9. Document and rehearse the runbook to disable an account, revoke its tokens, rebuild clean and rotate secrets.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>10. Decide in advance how you will notify customers, including what you will and will not ask them to do, to limit follow-on phishing.</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SOURCES & REFERENCES SECTION -->
+        <section id="sources-and-references" style="margin-top:40px;border-top:1px solid var(--border);padding-top:24px;">
+          <h2>Sources &amp; Further Reading</h2>
+          <p style="font-size:0.92rem;color:var(--ink-3);">
+            This autopsy is grounded in published reporting on the company's disclosure and in public security frameworks:
+          </p>
+
+          <ul style="margin-left:20px;line-height:1.8;font-size:0.92rem;color:var(--ink-2);">
+            <li id="src-helpnet" style="margin-top:14px;">
+              <strong>Help Net Security — <em>1Password breached through hijacked employee GitHub account, customer names and emails stolen</em> (26 November 2026):</strong><br>
+              Coverage of the disclosure, covering the account takeover and the customer records involved.<br>
+              <a href="https://www.helpnetsecurity.com/2026/11/26/1password-breach-github-customer-records/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View Help Net Security report ↗</a>
+            </li>
+            <li id="src-thn" style="margin-top:14px;">
+              <strong>The Hacker News — <em>1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach</em> (November 2026):</strong><br>
+              Independent coverage of what was copied and the response steps.<br>
+              <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View The Hacker News report ↗</a>
+            </li>
+            <li id="src-securityweek" style="margin-top:14px;">
+              <strong>SecurityWeek — <em>1Password Breach Exposes Customer Data, Internal Source Code</em> (November 2026):</strong><br>
+              Further coverage corroborating the scope of the incident.<br>
+              <a href="https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View SecurityWeek report ↗</a>
+            </li>
+            <li id="src-mitre" style="margin-top:14px;">
+              <strong>MITRE ATT&amp;CK — <em>Enterprise Matrix</em>:</strong><br>
+              Reference for the candidate techniques discussed in section 7.<br>
+              <a href="https://attack.mitre.org/matrices/enterprise/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View MITRE ATT&amp;CK Enterprise ↗</a>
+            </li>
+            <li id="src-cisa" style="margin-top:14px;">
+              <strong>CISA — <em>Defending Against Software Supply Chain Attacks</em>:</strong><br>
+              Government guidance on protecting build and deployment systems.<br>
+              <a href="https://www.cisa.gov/resources-tools/resources/defending-against-software-supply-chain-attacks" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View CISA Supply Chain Guidance ↗</a>
+            </li>
+          </ul>
+
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 22px;margin-top:32px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span style="font-family:var(--f-d);font-size:0.78rem;font-weight:800;color:#DC2626;background:#FEE2E2;padding:3px 8px;border-radius:4px;text-transform:uppercase;">
+                Methodology &amp; Evidence Standard
+              </span>
+            </div>
+            <strong style="color:var(--ink);font-size:0.95rem;">Editorial &amp; Verification Note:</strong>
+            <p style="margin:8px 0 0;font-size:0.88rem;color:var(--ink-2);line-height:1.6;">
+              This article is based on published reporting available as of 3 December 2026. Claims are limited to details that more than one outlet reported. The compromise method, the number of affected customers and the identity of the attacker have not been publicly disclosed. Readers should consult the company's own incident update for the authoritative account.
+            </p>
+            <p style="margin:8px 0 0;font-size:0.84rem;color:var(--ink-3);font-weight:700;">
+              Cyber Insight — Behind the Breach · Real incidents. Clear explanations. Practical security lessons.
+            </p>
+          </div>
+        </section>
+
+        <!-- EPISODE NAVIGATION CARD -->
+        <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin:36px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+          <div>
+            <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-4);">Previous Investigation</span>
+            <div style="font-family:var(--f-d);font-size:1.05rem;font-weight:800;color:var(--ink);margin-top:4px;">
+              <a href="behind-the-breach-04.html" style="color:var(--ink);text-decoration:none;">← Episode 04: Anthropic Third-Party Software Breach</a>
+            </div>
+            <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-3);">How researchers got inside Anthropic in less than 12 hours via business software vulnerabilities.</p>
+          </div>
+          <div>
+            <a href="investigations.html" class="cta" style="background:#DC2626;color:white;padding:10px 18px;border-radius:var(--r-sm);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+              Series Hub &amp; Archive →
+            </a>
+          </div>
+        </div>
+
+                <!-- READER INTERACTION & FEEDBACK SECTION -->
+        <section class="feedback-section" id="feedback" aria-label="Reader feedback">
+          <div class="fb-header">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div class="fb-badge"><span>💬</span> Reader Discussion</div>
+              <button type="button" class="fb-theme-toggle" id="fbThemeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <span class="fb-theme-icon">🌙</span> <span class="fb-theme-text">Dark mode</span>
+              </button>
+            </div>
+            <h2 class="fb-title">Reader Feedback &amp; Discussion</h2>
+            <p class="fb-sub">Have an insight, perspective, or experience on developer-account security, CI/CD hardening, or incident response for SaaS vendors? Submit your thoughts below. Feedback prepares a private email draft directly to the author.</p>
+
+            <p style="font-size:0.86rem;color:var(--ink-3);margin-bottom:6px;">You can also <a href="mailto:sujampathirathnayaka@gmail.com" style="color:var(--ink);font-weight:600;text-decoration:underline;">email Poorna directly</a>.</p>
+            <p id="fbDraftNote" class="fb-draft-note">Your feedback stays private. Nothing is sent from this page automatically.</p>
+
+            <form id="fbForm" class="feedback-form">
+              <div class="fb-form-grid">
+                <div>
+                  <label for="fbName" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Your Name / Handle (optional)</label>
+                  <input type="text" id="fbName" class="fb-input" maxlength="100" autocomplete="name" placeholder="Security Professional / Reader" aria-describedby="fbDraftNote">
+                </div>
+                <div>
+                  <label for="fbCategory" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Topic</label>
+                  <select id="fbCategory" class="fb-input">
+                    <option value="Developer Account Security">Developer Account Security</option>
+                    <option value="CI/CD &amp; Source Code Protection">CI/CD &amp; Source Code Protection</option>
+                    <option value="Password Manager Trust">Password Manager Trust</option>
+                    <option value="SOC Detection &amp; Response">SOC Detection &amp; Response</option>
+                    <option value="Customer Communication">Customer Communication</option>
+                    <option value="Question">Question</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <label for="fbMessage" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Your Thoughts / Feedback</label>
+                <textarea id="fbMessage" class="fb-textarea" rows="4" required maxlength="2000" placeholder="What are your thoughts on securing developer accounts and build pipelines?" aria-describedby="fbDraftNote fbLimit"></textarea>
+                <p id="fbLimit" class="fb-draft-note" style="margin:4px 0 0;font-size:0.75rem;">Maximum 2,000 characters.</p>
+              </div>
+
+              <div class="fb-form-foot">
+                <button type="submit" class="fb-submit-btn">Submit Feedback →</button>
+                <button type="button" id="fbClear" class="fb-clear-btn">Clear Form</button>
+              </div>
+            </form>
+
+            <p id="fbStatus" role="status" aria-live="polite" style="font-size:0.88rem;color:var(--ink-2);margin:16px 0 10px;"></p>
+
+            <div id="fbEmailPreview" hidden style="margin-top:16px;padding:16px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-sm);">
+              <label for="fbEmailBody" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Email draft</label>
+              <textarea id="fbEmailBody" class="fb-textarea" readonly rows="8" style="margin-bottom:12px;"></textarea>
+              <div class="fb-form-foot">
+                <a id="fbEmailLink" class="au-btn pf" href="#">Open email app</a>
+                <button type="button" id="fbCopy" class="fb-submit-btn">Copy feedback</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip" id="about">
+    <div class="wrap">
+      <div class="about-in">
+        <div class="about-av" style="background:#DC2626;">PS</div>
+        <div class="about-info">
+          <h2 class="about-title">Poorna Sujampathi Rathnayaka</h2>
+          <p class="about-desc">
+            Investigative cybersecurity researcher and creator of <strong>Cyber Insight</strong>. 
+            I dissect real-world threat campaigns, runtime vulnerabilities, supply-chain failures, and identity attacks to explain what actually happened behind the headlines.
+          </p>
+        </div>
+        <div class="about-btns">
+          <a href="https://sujampathirathnayaka.com/" class="about-btn w" target="_blank" rel="noopener noreferrer">🌐 Portfolio</a>
+          <a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" class="about-btn li" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://www.youtube.com/@CyberPocket26" class="about-btn yt" target="_blank" rel="noopener noreferrer" style="background:#FF0000;color:#fff;border-color:#FF0000;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Cyber Pocket Shorts
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ci-footer">
+    <div class="ci-wrap">
+      <div class="ci-foot-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Cyber Insight home"><svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>
+          <p class="ci-foot-desc">An independent publication that explains online threats in plain language, for everyone.</p>
+        </div>
+        <div>
+          <p class="ci-foot-title">Explore</p>
+          <ul class="ci-foot-list">
+            <li><a href="series.html">All series</a></li>
+            <li><a href="episodes.html">Episode archive</a></li>
+            <li><a href="investigations.html">Investigations</a></li>
+            <li><a href="grc.html">Governance, risk and compliance</a></li>
+            <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
+            <li><a href="about.html">About the author</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ci-foot-title">Get in touch</p>
+          <ul class="ci-foot-list">
+            <li><a href="#feedback">Send feedback or questions</a></li>
+            <li><a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer">Cyber Pocket (YouTube Shorts) ↗</a></li>
+            <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
+            <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
+            <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ci-foot-base">
+        <p class="ci-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
+        <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">Light / dark</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="google_translate_element"></div>
+  <script src="js/cms.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
+  <script src="js/translator.js?v=14"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
