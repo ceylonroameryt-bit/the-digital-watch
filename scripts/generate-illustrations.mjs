@@ -123,6 +123,16 @@ files['case-ai'] = dark('#2DD4BF', `
 <g stroke="#fff" stroke-opacity=".5" stroke-width="3"><path d="M432 178 L506 130"/><path d="M432 258 L520 280"/><path d="M208 178 L132 130"/><path d="M208 258 L120 288"/></g>
 <g fill="#2DD4BF"><circle cx="506" cy="130" r="12"/><circle cx="132" cy="130" r="12"/><circle cx="120" cy="288" r="10"/></g><circle cx="520" cy="280" r="14" fill="#EF4444"/><path d="M514 274 l12 12 M526 274 l-12 12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`);
 
+files['case-vault'] = dark('#60A5FA', `
+<path d="M152 200h90m158 0h84" fill="none" stroke="#93C5FD" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"/>
+<rect x="86" y="155" width="88" height="90" rx="18" fill="#06162F" stroke="#60A5FA" stroke-width="5"/>
+<path d="M122 185l-13 15 13 15m18-30 13 15-13 15" fill="none" stroke="#BFDBFE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="240" y="110" width="160" height="180" rx="26" fill="#06162F" stroke="#EFF6FF" stroke-width="7"/>
+<circle cx="320" cy="200" r="52" fill="#0F2E66" stroke="#60A5FA" stroke-width="5"/>
+<rect x="302" y="191" width="36" height="29" rx="6" fill="#EFF6FF"/><path d="M310 191v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#EFF6FF" stroke-width="4"/>
+<rect x="475" y="155" width="78" height="90" rx="18" fill="#06162F" stroke="#60A5FA" stroke-width="5"/>
+<circle cx="514" cy="184" r="10" fill="#BFDBFE"/><path d="M495 217a19 19 0 0 1 38 0" fill="none" stroke="#BFDBFE" stroke-width="5" stroke-linecap="round"/>`);
+
 /* ── Home hero: laptop with a lock on a dark, gridded scene ── */
 files['hero'] = dark('#3B82F6', `
 <g transform="translate(110 120)">

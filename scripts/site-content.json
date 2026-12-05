@@ -608,6 +608,20 @@
       ],
       "icon": "cpu",
       "summary": "The incident reveals how vulnerabilities in everyday business software can expose sensitive information inside even the world's leading AI companies."
+    },
+    {
+      "n": 5,
+      "file": "behind-the-breach-05.html",
+      "title": "One Hijacked GitHub Account Reached 1Password's Backend",
+      "desc": "Behind the Breach Episode 05: 1Password disclosed that an attacker used a compromised employee GitHub account to copy source code and customer account records, while vault contents were not accessed. Timeline, what was and was not exposed, SOC detection ideas and a defender checklist.",
+      "min": 9,
+      "date": "2026-12-05",
+      "sector": "Password management and developer infrastructure",
+      "tags": [
+        "data-breach"
+      ],
+      "icon": "key",
+      "summary": "A single compromised developer account reached source code, build systems and customer account records. Password vaults were reported untouched."
     }
   ],
   "shorts": [
