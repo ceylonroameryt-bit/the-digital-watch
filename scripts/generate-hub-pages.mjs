@@ -193,7 +193,7 @@ ${foot}
 
 /* ── Pieces ── */
 const art = (name, lazy = true) => `<div class="art" aria-hidden="true"><img src="assets/illustrations/${name}.svg" alt="" width="640" height="400"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`;
-const CASE_ART = { 1: 'case-mag', 2: 'case-asos', 3: 'case-php', 4: 'case-ai' };
+const CASE_ART = { 1: 'case-mag', 2: 'case-asos', 3: 'case-php', 4: 'case-ai', 5: 'case-vault' };
 const thumb = (icon, tone, extra = '') => `<div class="thumb tone-${tone}" aria-hidden="true">${ic(icon)}${extra}</div>`;
 const metaLine = (e, withDate) => `<p class="meta">${withDate ? `<span>${ic('calendar')}${fmtDate(e.date)}</span>` : ''}<span>${ic('clock')}${e.min} min read</span></p>`;
 const searchText = (...parts) => esc(parts.join(' ').toLowerCase());
@@ -209,7 +209,7 @@ const epCard = e => `<li class="ep-card ep-item" data-series="${e.series.id}" da
         </li>`;
 
 const invRow = (c, type = '') => `<li class="row${type ? ' result' : ''}" data-tags="${c.tags.join(' ')}"${type ? ` data-type="investigations" data-text="${searchText(c.title, c.sector, c.summary, c.desc, 'behind the breach investigation')}"` : ''}>
-          ${art(CASE_ART[c.n])}
+          ${art(CASE_ART[c.n] || 'hero')}
           <div>
             <p class="ep-line">Case ${pad(c.n)} · ${esc(c.sector)}</p>
             <h3><a href="${c.file}" data-read>${esc(c.title)}</a></h3>
