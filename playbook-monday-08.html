@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Endpoint containment and evidence map</h2>
+          <p>Check containment and evidence separately. Do not assume clicking isolate means the device is isolated. <span>References: <a href="https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts">Microsoft Defender: device response actions</a>; <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Endpoint containment and evidence map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Decide</strong><br>Assess confidence and effect on essential services</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Contain</strong><br>Use and verify the approved control</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Scope</strong><br>Protect evidence and assess related accounts and devices</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Release</strong><br>Agree recovery checks</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Decide:</strong> Assess confidence and effect on essential services</li>
+              <li><strong>Contain:</strong> Use and verify the approved control</li>
+              <li><strong>Scope:</strong> Protect evidence and assess related accounts and devices</li>
+              <li><strong>Release:</strong> Agree recovery checks</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Defender flags a workstation used by an administrator. The responder records alert IDs and time, uses approved isolation and checks its outcome. Identity staff assess related account exposure.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Record why isolation was chosen</li>
+            <li>Escalate pending actions and essential-service conflicts</li>
+            <li>Log evidence handling and release approval</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Management connectivity and isolation behaviour depend on the product and configuration.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>The alert says "Suspicious process on LAPTOP-0427". The user is in a meeting with it open. Do you cut it off now and interrupt their day, or investigate first and risk the infection spreading? Most of the time, the answer is: isolate first, in a way that keeps your ability to investigate.</em>
         </p>

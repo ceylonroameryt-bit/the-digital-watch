@@ -133,5 +133,21 @@ test('Chromium: search, filters, narrow layout, reactions, theme, feedback and m
     validSchema: true, like: 'true', clap: '1' });
   await go('behind-the-breach-05.html?check=persistence');
   assert.equal(await js(() => document.querySelector('.btn-like').getAttribute('aria-pressed')), 'true');
+  // Cover one revised page from each series and one published investigation
+  // at a phone width, with no external scripts or production requests.
+  for (const article of [
+    'article-10.html', 'security-in-5-minutes-02.html', 'threat-of-the-week-02.html',
+    'playbook-monday-02.html', 'myth-vs-reality-02.html', 'tool-spotlight-02.html', 'behind-the-breach-01.html'
+  ]) {
+    await go(article);
+    assert.ok(await js(() => {
+      const summary = [...document.querySelectorAll('summary')]
+        .find(el => el.textContent.trim() === 'Read the mind map as text');
+      if (!summary) return false;
+      summary.click();
+      const details = summary.parentElement, rect = details.getBoundingClientRect();
+      return details.open && details.textContent.trim().length > 90 && rect.left >= -1 && rect.right <= innerWidth + 1;
+    }), 'expandable mind map fits on mobile: ' + article);
+  }
   assert.deepEqual(errors, []);
 });

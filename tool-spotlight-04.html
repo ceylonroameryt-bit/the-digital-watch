@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Reconcile a reachability result with the service inventory</h2>
+          <p>A port state describes what was observed from the approved test location, so two locations can correctly report different states. <span>References: <a href="https://nmap.org/book/man-port-scanning-basics.html">Nmap port states</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Reconcile a reachability result with the service inventory</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Scope</strong><br>Record authorised systems and vantage point.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Observe</strong><br>Save state, date and location.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Verify</strong><br>Check service inventory and controls.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Close</strong><br>Record owner, intended exposure and remediation.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Scope:</strong> Record authorised systems and vantage point.</li>
+              <li><strong>Observe:</strong> Save state, date and location.</li>
+              <li><strong>Verify:</strong> Check service inventory and controls.</li>
+              <li><strong>Close:</strong> Record owner, intended exposure and remediation.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>The inventory says a management service is internal-only. An approved internal result shows open, while an approved external result shows filtered. Verify the relevant firewall and routing rules rather than taking the external result as proof of policy.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Compare unexpected open services with the approved inventory.</li>
+            <li>Validate surprising results with system configuration and change records.</li>
+            <li>Repeat approved validation after remediation.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Filtered does not mean closed, and a reachable port does not establish the application version or prove vulnerability.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Within minutes of a device appearing on the internet, something will knock on its ports. Automated scanners sweep the whole address space looking for remote desktop, forgotten admin panels, old file shares and unpatched services. The question is not whether your network will be scanned. It is whether you will scan it first and know what they will find.</em>
         </p>

@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Credential Stuffing</h2>
+          <p>One breach can create risk elsewhere when people reuse a password. Individuals can reduce that risk with unique passwords or passkeys; service operators need controls that look beyond one account or network address. <span>References: <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/06/23andme-fined-for-failing-to-protect-uk-users-genetic-data/">Information Commissioner’s Office: 23andMe investigation</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Credential Stuffing</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Individual risk</strong><br>Replace reused passwords and protect important accounts with strong sign-in.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Service signals</strong><br>Compare failed logins with unusual successes and sensitive actions.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Containment</strong><br>Revoke compromised account sessions and review activity.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Prevention</strong><br>Use layered sign-in checks and monitor changes to sensitive settings.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Individual risk:</strong> Replace reused passwords and protect important accounts with strong sign-in.</li>
+              <li><strong>Service signals:</strong> Compare failed logins with unusual successes and sensitive actions.</li>
+              <li><strong>Containment:</strong> Revoke compromised account sessions and review activity.</li>
+              <li><strong>Prevention:</strong> Use layered sign-in checks and monitor changes to sensitive settings.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Illustrative case: A service sees failures across many accounts followed by unusual successful sign-ins. The analyst checks for other evidence of misuse before forcing resets on affected accounts rather than treating every failed attempt as a takeover.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>For individuals, start with the primary email account and any service using the same password.</li>
+            <li>For service owners, review sign-in trends across accounts and add stronger checks before sensitive changes or downloads.</li>
+            <li>Document recovery actions and validate any forced reset policy against actual user impact.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Failed sign-ins alone do not show that information was accessed. The ICO’s figures concern affected UK users and should not be presented as the global count.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Years ago, a small website you barely remember was breached. Your email address and password leaked with millions of others. If you used that password anywhere else, it is probably still being tried, automatically, against banks, email providers and shops, right now.</em>
         </p>

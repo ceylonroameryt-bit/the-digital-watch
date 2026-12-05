@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Turn a Sysmon event into a defensible conclusion</h2>
+          <p>Process creation records help reconstruct activity; network connection logging is a separate Sysmon event that is disabled by default. <span>References: <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Microsoft Sysmon reference</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Turn a Sysmon event into a defensible conclusion</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Collect</strong><br>Check configuration and log ingestion.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Reconstruct</strong><br>Follow parent and child activity.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Corroborate</strong><br>Compare deployment and endpoint records.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Act</strong><br>Escalate with the timeline or document the benign cause.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Collect:</strong> Check configuration and log ingestion.</li>
+              <li><strong>Reconstruct:</strong> Follow parent and child activity.</li>
+              <li><strong>Corroborate:</strong> Compare deployment and endpoint records.</li>
+              <li><strong>Act:</strong> Escalate with the timeline or document the benign cause.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A helpdesk alert flags an unexpected process. Compare its parent, command line and timestamp with an approved deployment, then look for follow-on activity using the process GUID where available.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Verify on a known managed endpoint that expected logs reach the collector.</li>
+            <li>Correlate matching process GUIDs and timestamps.</li>
+            <li>Note which event types were enabled in the case window.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Missing telemetry may mean a disabled event, an ingestion gap or a retention limit, not absence of activity.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Something suspicious happened on a Windows laptop yesterday. You open the event logs and find... very little. A logon, a service start, an update. What you really want to know is which program ran, what launched it, what command line it used, and where it connected. By default, Windows mostly does not record that. Sysmon does.</em>
         </p>

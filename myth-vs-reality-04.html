@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Decide whether to stay on public Wi-Fi</h2>
+          <p>HTTPS protects the connection to the site shown in the browser. It cannot tell you whether the hotspot or linked site is trustworthy. <span>References: <a href="https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know">FTC public Wi-Fi guidance</a>; <a href="https://blog.chromium.org/2023/05/an-update-on-lock-icon.html">Chromium on the lock icon</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Decide whether to stay on public Wi-Fi</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Network</strong><br>Confirm the official name</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Browser</strong><br>Heed certificate warnings</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Portal</strong><br>Decline unexpected downloads and profiles</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Sensitive task</strong><br>Switch to mobile data when anything looks wrong.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Network:</strong> Confirm the official name</li>
+              <li><strong>Browser:</strong> Heed certificate warnings</li>
+              <li><strong>Portal:</strong> Decline unexpected downloads and profiles</li>
+              <li><strong>Sensitive task:</strong> Switch to mobile data when anything looks wrong.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>The café network asks you to install a certificate before opening email. Stop and use mobile data instead. Ask staff for the official network name if needed.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Disable automatic joining for unknown networks</li>
+            <li>Turn off unnecessary device sharing</li>
+            <li>Open important services through a trusted app or bookmark.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A public connection is not automatically unsafe, and mobile data does not make a phishing page trustworthy.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>For over fifteen years, travelers and remote workers were warned: connecting to coffee shop Wi-Fi without a VPN guarantees your passwords and bank cards will be stolen out of thin air. But the underlying architecture of the internet changed. Here is what actually happens on modern public Wi-Fi — and the specific threats that still matter.</em>
         </p>
@@ -306,7 +341,7 @@
         <ul>
           <li><strong>Universal HTTPS:</strong> According to the <a href="https://transparencyreport.google.com/https/overview" target="_blank" rel="noopener noreferrer">Google Transparency Report</a>, over 95% to 99% of web traffic browsed in Chrome across Windows, macOS, Android, and iOS is loaded over HTTPS. Free automated certificate authorities like Let's Encrypt made encryption standard everywhere.</li>
           <li><strong>HSTS (HTTP Strict Transport Security):</strong> Major websites instruct browsers never to connect over insecure HTTP. Even if an attacker on local Wi-Fi tries to force a downgrade (&quot;SSL stripping&quot;), the browser refuses to connect.</li>
-          <li><strong>TLS 1.3:</strong> Modern transport layer security encrypts the entire handshake, prevents outdated ciphers, and makes eavesdropping on session content cryptographically impossible for local observers.</li>
+          <li><strong>TLS 1.3:</strong> TLS 1.3 encrypts handshake messages after ServerHello and protects application data in transit. It does not make the destination trustworthy or hide all connection metadata. <a href="https://www.rfc-editor.org/rfc/rfc8446#section-2">RFC 8446</a>.</li>
           <li><strong>DNS over HTTPS (DoH) / DNS over TLS (DoT):</strong> Modern browsers and mobile operating systems encrypt domain lookup queries, preventing local router operators from cataloging the web addresses you resolve.</li>
         </ul>
 
@@ -468,7 +503,7 @@
         <h2 id="sec-verdict">The Verdict</h2>
 
         <p>
-          Public Wi-Fi is no longer the open broadcast booth it was in 2010. You do not need to panic if you connect to hotel Wi-Fi to check your bank balance or answer Slack messages: TLS 1.3 and HSTS protect your contents completely.
+          Public Wi-Fi is no longer the open broadcast booth it was in 2010. You do not need to panic if you connect to hotel Wi-Fi to check your bank balance or answer Slack messages: HTTPS protects data in transit to the site named in the browser. Stop at certificate warnings and verify the destination independently.
         </p>
 
         <p>

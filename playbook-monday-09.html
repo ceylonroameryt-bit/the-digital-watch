@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Availability incident decision map</h2>
+          <p>Compare monitoring with provider evidence before changing controls. An outage is not always an attack. <span>References: <a href="https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection">NCSC: denial of service guidance</a>; <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Availability incident decision map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Confirm scope</strong><br>Check pages, regions and operational changes</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Escalate upstream</strong><br>Give the provider timestamps and impact</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Communicate</strong><br>Use a separate status channel</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Evaluate</strong><br>Track legitimate traffic and errors</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Confirm scope:</strong> Check pages, regions and operational changes</li>
+              <li><strong>Escalate upstream:</strong> Give the provider timestamps and impact</li>
+              <li><strong>Communicate:</strong> Use a separate status channel</li>
+              <li><strong>Evaluate:</strong> Track legitimate traffic and errors</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A shop sees checkout timeouts while the homepage works. The lead checks recent changes, asks the provider to compare against traffic baselines and verifies that real customers can still pay as controls change.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Assign a change owner</li>
+            <li>Watch important user journeys, not just the homepage</li>
+            <li>Agree rollback criteria and monitor for separate security alerts</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A traffic spike does not prove a DDoS attack. Aggressive controls can also block customers.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>The website is crawling, then it stops responding. The hosting dashboard shows traffic ten times higher than normal, from thousands of addresses you have never seen. Someone wants you offline. The good news is that for most organisations, the fix is not in your server room. It is a phone call and a setting.</em>
         </p>

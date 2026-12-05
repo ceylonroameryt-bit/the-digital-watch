@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Phishing triage decision map</h2>
+          <p>Separate delivery, interaction and evidence of compromise: each calls for a different response. <span>References: <a href="https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-phishing">Microsoft phishing investigation playbook</a>; <a href="https://www.ncsc.gov.uk/guidance/phishing">NCSC: defending your organisation against phishing</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Phishing triage decision map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Message only</strong><br>Preserve the original and find other copies</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Credentials entered</strong><br>Contain the account and review recent access</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Attachment opened</strong><br>Check device alerts and hand off</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Payment authorised</strong><br>Contact finance and the bank through known channels</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Message only:</strong> Preserve the original and find other copies</li>
+              <li><strong>Credentials entered:</strong> Contain the account and review recent access</li>
+              <li><strong>Attachment opened:</strong> Check device alerts and hand off</li>
+              <li><strong>Payment authorised:</strong> Contact finance and the bank through known channels</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A finance colleague reports an unexpected invoice. Three copies landed and one reader entered their password. Contain the message and the account; ask finance to verify payments through its ordinary channels.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Record recipient, time and message ID</li>
+            <li>Ask what the person actually did</li>
+            <li>Assign an owner and next update</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Delivery is not proof of compromise. Missing logs are not an all-clear.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>A message lands in the IT inbox: "I think I clicked something dodgy." What happens in the next quarter of an hour decides whether this is a non-event or the start of a breach. This playbook is written for small and medium-sized teams who need to act fast without a full security operations centre.</em>
         </p>

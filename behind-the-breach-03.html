@@ -315,6 +315,40 @@
 
       <article class="art-body art-text">
 
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Turn the PHP advisory into a patch decision</h2>
+          <p>Use the upstream advisory to match affected and fixed versions. Treat observations from other networks as a reason to investigate, not proof that your application was compromised. <span>References: <a href="https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp">PHP upstream security advisory</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Turn the PHP advisory into a patch decision</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Inventory</strong><br>List services and confirm runtime versions.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Prioritise</strong><br>Assess exposure and criticality.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Patch</strong><br>Use the vendor’s fixed version or approved package.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Verify</strong><br>Retest ordinary workflows and review logs for anomalies.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Inventory:</strong> List services and confirm runtime versions.</li>
+              <li><strong>Prioritise:</strong> Assess exposure and criticality.</li>
+              <li><strong>Patch:</strong> Use the vendor’s fixed version or approved package.</li>
+              <li><strong>Verify:</strong> Retest ordinary workflows and review logs for anomalies.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>An organisation finds PHP in a managed hosting stack. The service owner confirms the runtime actually used by each site, checks the provider’s upgrade notice, and verifies the resolved runtime version after updating.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Assign an owner and target date for affected deployments.</li>
+            <li>Track temporary mitigations separately from confirmed patch completion.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A patched version changes future exposure; it does not establish what happened before the update.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
+
         <!-- INTRO NOTE -->
         <p>
           On 21 October 2026, a critical security issue affecting PHP became public. Within hours, security teams worldwide were dealing with an unprecedented flood of attempts to exploit it. But the story didn't start on disclosure day: threat telemetry reveals exploitation attempts began days before defenders even knew the vulnerability existed.

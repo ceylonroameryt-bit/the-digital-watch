@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">What a packet capture can actually prove</h2>
+          <p>A capture records only packets visible from a particular observation point. Wireshark display filters change what you see, not what the capture contains. <span>References: <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDisplayFilterSection.html">Wireshark display filters</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">What a packet capture can actually prove</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Scope</strong><br>Record where and when the capture was taken.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Pattern</strong><br>Note direction, repetition and timing.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Corroborate</strong><br>Compare with device, DNS and change history.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Decide</strong><br>Close as expected or escalate with evidence.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Scope:</strong> Record where and when the capture was taken.</li>
+              <li><strong>Pattern:</strong> Note direction, repetition and timing.</li>
+              <li><strong>Corroborate:</strong> Compare with device, DNS and change history.</li>
+              <li><strong>Decide:</strong> Close as expected or escalate with evidence.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A managed workstation exchanges traffic with an unfamiliar address every few minutes. Compare connection times with the device’s update schedule and endpoint process logs before calling it suspicious.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Record the capture point, time window and timezone.</li>
+            <li>Keep the original capture restricted and save filtered findings separately.</li>
+            <li>Record packet numbers and corroborating logs.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Encrypted payloads and unobserved paths limit conclusions; periodic traffic alone is not evidence of compromise.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Every alert, log entry and security dashboard is ultimately a summary of what happened on the network. Wireshark lets you skip the summary and look at the real thing: every packet, every conversation, every DNS lookup. It can be overwhelming at first. With a handful of filters and views, it becomes one of the most useful tools in security.</em>
         </p>

@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Exposed-secret decision map</h2>
+          <p>Invalidate credentials before attempting to remove their traces. <span>References: <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub Docs: removing sensitive data from a repository</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Exposed-secret decision map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Invalidate</strong><br>Revoke or rotate at the issuer</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Investigate</strong><br>Review use and preserve safe references</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Replace</strong><br>Update authorised consumers</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Clean up</strong><br>Coordinate history changes after containment</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Invalidate:</strong> Revoke or rotate at the issuer</li>
+              <li><strong>Investigate:</strong> Review use and preserve safe references</li>
+              <li><strong>Replace:</strong> Update authorised consumers</li>
+              <li><strong>Clean up:</strong> Coordinate history changes after containment</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A public commit exposes a build key. The service owner revokes it, marks the exposure window in audit logs and introduces a replacement through the usual secret store.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Log the commit ID and timing without the secret</li>
+            <li>Review provider logs for the exposure window</li>
+            <li>Verify that jobs work with the new credential and the old one is invalid</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> History changes do not erase copies elsewhere and can affect collaborators.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>A developer pushes a commit, then notices the file contained a live API key. They delete the file and push again. Problem solved? No. The key is still in the repository history, it may already have been copied, and it still works. The fix is not deleting the file. It is making the secret useless.</em>
         </p>

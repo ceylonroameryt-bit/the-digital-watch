@@ -266,6 +266,40 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Pick a sign-in method without locking yourself out</h2>
+          <p>Protect your main email account first. Switch sign-in methods only once you know how to recover access. <span>References: <a href="https://www.ncsc.gov.uk/passkeys">NCSC: Passkeys</a>; <a href="https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts">NCSC: Protect your accounts</a>; <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST authentication guidance</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Pick a sign-in method without locking yourself out</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Passkey available</strong><br>Set it up and test it</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>No passkey</strong><br>Keep a unique password and use an authenticator app if supported</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Only SMS available</strong><br>Enable it rather than leaving password-only sign-in</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Lost device</strong><br>Use the provider’s recovery process</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Passkey available:</strong> Set it up and test it</li>
+              <li><strong>No passkey:</strong> Keep a unique password and use an authenticator app if supported</li>
+              <li><strong>Only SMS available:</strong> Enable it rather than leaving password-only sign-in</li>
+              <li><strong>Lost device:</strong> Use the provider’s recovery process</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>On an email account offering a passkey, add one on a trusted device and test it in a fresh browser session before removing an existing method.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Test the new method while the old one still works.</li>
+            <li>Record the recovery route somewhere safe.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A passkey does not necessarily disable weaker fallback sign-in. Check which alternatives your account still permits.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>You already have two-step verification switched on. The code arrives, you type it in, and you feel safe. But the way that code reaches you, and the way you hand it over, decides how much it really protects you.</em>
         </p>
@@ -856,7 +890,7 @@
           stepNum: '06',
           title: 'Monitor Financial Accounts & Credit Reports',
           desc: 'Set up transaction alerts on bank cards and check your credit file with national credit reference agencies for unauthorized queries.',
-          tip: 'In the UK, consult Action Fraud and consider CIFAS protective registration.'
+          tip: 'Report fraud to Report Fraud in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.'
         }
       ];
 

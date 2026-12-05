@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Takeover containment and recovery map</h2>
+          <p>Passwords are only one part of account recovery. Also check sessions, sign-in methods, connected apps and forwarding. <span>References: <a href="https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account">Microsoft: respond to a compromised Microsoft 365 mailbox</a>; <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: emergency access revocation in Entra ID</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Takeover containment and recovery map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Contain</strong><br>Restrict sign-in and revoke sessions</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Remove persistence</strong><br>Review MFA, connected apps and rules</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Scope</strong><br>Check sign-ins, messages and data access</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Restore</strong><br>Re-enrol trusted methods and monitor</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Contain:</strong> Restrict sign-in and revoke sessions</li>
+              <li><strong>Remove persistence:</strong> Review MFA, connected apps and rules</li>
+              <li><strong>Scope:</strong> Check sign-ins, messages and data access</li>
+              <li><strong>Restore:</strong> Re-enrol trusted methods and monitor</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A salesperson sees messages they did not send. IT restricts access, revokes sessions and preserves evidence of an unfamiliar rule before removing it.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Preserve evidence where practical</li>
+            <li>Check forwarding and inbox rules separately</li>
+            <li>Explain how to report any new prompts</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Connected apps may retain their own sessions even after central revocation.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>An employee's account has been used to send phishing emails to half your customers. The password has been changed. The attacker is still in. This is the most common mistake in account takeover response: treating the password as the only door, when attackers always leave themselves a few more.</em>
         </p>

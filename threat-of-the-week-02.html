@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">OAuth Consent Phishing</h2>
+          <p>The decision is whether to give an application access, not whether the provider’s sign-in page looks genuine. Check the app owner, the permissions requested and why the app needs them before approving. <span>References: <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing">Microsoft Entra: protect against consent phishing</a>; <a href="https://www.microsoft.com/en-us/msrc/blog/2023/01/threat-actor-consent-phishing-campaign-abusing-the-verified-publisher-process">Microsoft’s published campaign analysis</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">OAuth Consent Phishing</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Application</strong><br>Confirm who supplies it and whether the organisation approved it.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Permissions</strong><br>Compare the requested access with the job the app is supposed to do.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Unexpected grant</strong><br>Report the app name and time; do not just close the browser.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Response</strong><br>IT checks consent records and removes an unauthorised grant.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Application:</strong> Confirm who supplies it and whether the organisation approved it.</li>
+              <li><strong>Permissions:</strong> Compare the requested access with the job the app is supposed to do.</li>
+              <li><strong>Unexpected grant:</strong> Report the app name and time; do not just close the browser.</li>
+              <li><strong>Response:</strong> IT checks consent records and removes an unauthorised grant.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Illustrative case: A document helper says it needs permission to read a work mailbox. Rather than approving a request that doesn’t match its purpose, the user sends the consent screen details to IT so they can identify the app and check prior grants.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Restrict user consent and provide a usable administrator review route for legitimate requests.</li>
+            <li>Capture the app identifier, consenting users, requested permissions and relevant audit times.</li>
+            <li>Revoke unauthorised grants and scope the email or files the app could access; a password reset does not substitute for grant removal.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A verified publisher badge is a publisher identity signal, not approval of every permission or a substitute for business review.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Most phishing tries to steal your password. Consent phishing does not bother. It sends you to the genuine Microsoft or Google sign-in page and asks you to click "Accept". If you do, a malicious app gets access to your email and files, and your password and MFA never come into it.</em>
         </p>
