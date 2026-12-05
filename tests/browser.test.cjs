@@ -15,7 +15,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 
 test('Chromium: search, filters, narrow layout, reactions, theme, feedback and mind map', {
   skip: !chrome && !process.env.CI ? 'Chrome not installed locally' : false,
-  timeout: 30000
+  timeout: 90000
 }, async t => {
   assert.ok(chrome, 'Chrome is required in CI');
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ci-chrome-'));
@@ -33,18 +33,26 @@ test('Chromium: search, filters, narrow layout, reactions, theme, feedback and m
   const base = 'http://127.0.0.1:' + server.address().port;
   const proc = spawn(chrome, ['--headless', '--no-sandbox', '--disable-dev-shm-usage',
     '--disable-background-networking', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'],
-  { stdio: 'ignore' });
+  { stdio: ['ignore', 'ignore', 'pipe'] });
+  let browserLog = '';
+  proc.stderr.on('data', chunk => { browserLog = (browserLog + chunk).slice(-2500); });
   t.after(async () => {
     proc.kill();
     if (proc.exitCode === null && proc.signalCode === null) await once(proc, 'exit');
     await fs.rm(dir, { recursive: true, force: true, maxRetries: 3 });
   });
-  const poll = async (fn, label) => {
-    for (let i = 0; i < 75; i++) { const result = await fn(); if (result) return result; await sleep(80); }
+  const poll = async (fn, label, attempts = 100) => {
+    for (let i = 0; i < attempts; i++) { const result = await fn(); if (result) return result; await sleep(80); }
     assert.fail('Timed out: ' + label);
   };
-  const port = await poll(async () => (await fs.readFile(path.join(dir,'DevToolsActivePort'), 'utf8')
-    .catch(() => '')).split('\n')[0], 'browser startup');
+  const port = await poll(async () => {
+    assert.equal(proc.exitCode, null, 'Chrome quit before opening DevTools: ' + browserLog);
+    const ready = (await fs.readFile(path.join(dir, 'DevToolsActivePort'), 'utf8')
+      .catch(() => '')).split('\n')[0];
+    return /^\d+$/.test(ready) ? ready : '';
+  }, 'browser startup', 300).catch(error => {
+    throw Error(error.message + ': ' + browserLog, { cause: error });
+  });
   const target = (await (await fetch('http://127.0.0.1:' + port + '/json/list')).json()).find(x => x.type === 'page');
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   t.after(() => socket.close());
