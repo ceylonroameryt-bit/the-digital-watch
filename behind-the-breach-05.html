@@ -22,7 +22,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Behind the Breach: One Hijacked GitHub Account Reached 1Password's Backend",
-    "description": "An investigative breakdown of 1Password\'s November 2026 security incident, in which an attacker used a compromised employee GitHub account to reach source code, CI/CD and customer account records while vault contents were not accessed.",
+    "description": "An investigative breakdown of 1Password's November 2026 security incident, in which an attacker used a compromised employee GitHub account to reach source code, CI/CD and customer account records while vault contents were not accessed.",
     "author": {
       "@type": "Person",
       "name": "Poorna Sujampathi Rathnayaka",
@@ -33,8 +33,8 @@
       "name": "Cyber Insight",
       "url": "https://sujampathirathnayaka.com/"
     },
-    "datePublished": "2026-12-04",
-    "dateModified": "2026-12-04",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
     "copyrightYear": 2026,
     "copyrightHolder": {
       "@type": "Person",
@@ -185,7 +185,7 @@
             <span class="art-dot">·</span>
             <span>CI/CD &amp; Source Code</span>
             <span class="art-dot">·</span>
-            <span>4 December 2026</span>
+            <span>5 December 2026</span>
             <span class="art-dot">·</span>
             <span>8–10 min read</span>
           </div>
@@ -321,6 +321,7 @@
               <span class="news-pulse-dot"></span> Incident at a Glance · 25 November 2026
             </span>
             <div class="news-sources-strip" style="margin:0;padding:0;border:none;">
+              <a href="#src-1password" class="src-cite">1Password disclosure (primary) ↗</a>
               <a href="#src-helpnet" class="src-cite">📰 Help Net Security [Src #1] ↗</a>
               <a href="#src-thn" class="src-cite">📰 The Hacker News [Src #2] ↗</a>
               <a href="#src-securityweek" class="src-cite">📰 SecurityWeek [Src #3] ↗</a>
@@ -333,7 +334,7 @@
           </div>
 
           <div class="news-quote-lead">
-            <strong>Incident Scope Summary:</strong> Per press coverage of the company's own disclosure, an attacker took over a corporate GitHub account belonging to a 1Password employee, copied code from private repositories, reached the CI/CD system, and pulled account records for a subset of customers. The company says customer vaults and their contents were never exposed.
+            <strong>Incident Scope Summary:</strong> According to <a href="#src-1password">1Password’s incident statement</a>, an employee’s corporate GitHub account was compromised. The company says private source code and some account records were copied, its CI/CD system was accessed, and customer vaults and the keys protecting them were unaffected.
           </div>
 
           <div class="news-meta-grid">
@@ -347,11 +348,11 @@
             </div>
             <div class="news-meta-cell">
               <span class="news-meta-label">Investigation Began</span>
-              <span class="news-meta-val">19 November 2026 (as reported)</span>
+              <span class="news-meta-val">19 November 2026</span>
             </div>
             <div class="news-meta-cell">
               <span class="news-meta-label">Public Disclosure</span>
-              <span class="news-meta-val" style="color:#D97706;">25 November 2026 (as reported)</span>
+              <span class="news-meta-val" style="color:#D97706;">25 November 2026</span>
             </div>
             <div class="news-meta-cell">
               <span class="news-meta-label">Data Copied</span>
@@ -373,10 +374,10 @@
             A password manager sells one promise above all others: whatever happens, your vault stays sealed. That is why a security incident at one of these companies draws so much attention, even when the vaults themselves are untouched.
           </p>
           <p>
-            On 25 November 2026, 1Password disclosed that an attacker had reached parts of its internal environment. Press coverage describes a chain that began with a single corporate GitHub account belonging to an employee.
+            On 25 November 2026, 1Password disclosed that an attacker had reached parts of its internal environment. <a href="#src-1password">1Password’s incident statement</a> identified a compromised corporate GitHub account belonging to an employee.
           </p>
           <p>
-            According to the reporting, the intruder copied source code from private repositories, gained access to the company's build and deployment system, and retrieved account records for a subset of customers. The company stated that customer vault contents, vault keys, account passwords and Secret Keys were not accessed.
+            The company confirmed that private source code and a limited set of account records were copied, and that its build and deployment system was accessed. It said vault contents and the keys protecting them were unaffected.
           </p>
           <p>
             <strong>Both halves of that sentence matter.</strong> The cryptographic design that protects vaults appears to have done its job. But the same incident shows that the people and tools that build the product are a target in their own right.
@@ -388,50 +389,75 @@
         </section>
 
         <section id="what-actually-happened">
-          <h2>2. What Actually Happened? A Timeline from the Reporting</h2>
+          <h2>2. What Actually Happened? Timeline from the Company Disclosure</h2>
           <p>
-            The sequence below is assembled from published coverage of the company's disclosure. Exact timestamps within each day have not been made public.
+            The dates below come from <a href="#src-1password">1Password’s incident statement</a>. The company has not published exact times for these milestones.
           </p>
           <div style="display:flex;flex-direction:column;gap:14px;margin:22px 0;">
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
               <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">19 November 2026 — Investigation begins</h3>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Coverage reports that the company started investigating after spotting indications that an employee's corporate GitHub account had been accessed by an attacker.</p>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password says it started investigating indications that an employee’s corporate GitHub account had been compromised.</p>
             </div>
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
-              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Before disclosure — Containment</h3>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Reports say the company disabled the compromised account, revoked the stolen token, restored clean versions of affected services, and brought in outside experts.</p>
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Containment actions reported by 1Password</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password says it disabled the compromised account, revoked the stolen token, restored clean versions of affected services, and brought in outside experts.</p>
             </div>
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 20px;">
               <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">25 November 2026 — Public disclosure</h3>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password published an update describing the incident. Trade press followed on 25 and 26 November.</p>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password published its first public statement about the incident.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;margin:0 0 8px;">1 December 2026: Customer notifications complete</h3>
+              <p style="margin:0;">1Password said it had finished notifying affected customers.</p>
             </div>
           </div>
           <p>
-            One report adds a detail that other outlets summarise more loosely: the attacker is said to have pushed malicious code to backend services, and that code pulled administrative data about a subset of customers. Treat the exact mechanism as reported by the press rather than independently confirmed.
+            <a href="#src-1password">1Password’s incident statement</a> confirms that unauthorised backend changes led to the copying of some account records. The initial compromise method and the full technical sequence have not been published.
           </p>
+        </section>
+
+        <section id="incident-mind-map" aria-labelledby="incident-mind-map-title">
+          <h2 id="incident-mind-map-title">Mind map: what the 1Password incident affected</h2>
+          <div aria-hidden="true" style="border:1px solid var(--border);background:var(--bg-2);border-radius:12px;padding:14px;">
+            <p style="text-align:center;font-weight:750;">1Password backend incident</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px;">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Systems reached</strong><br>Developer identity, CI/CD and part of the backend.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Data copied</strong><br>Private code and some customer account information.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Unaffected</strong><br>Customer vaults and their protective keys.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Reader action</strong><br>Verify unexpected invitations and recovery messages.</div>
+            </div>
+          </div>
+          <details><summary>Read the mind map as text</summary>
+            <ul>
+              <li>Systems reached: a developer account, CI/CD and part of the backend.</li>
+              <li>Data copied: private source code and some customer account records.</li>
+              <li>Unaffected, according to 1Password: customer vaults and their protective keys.</li>
+              <li>Reader action: verify unexpected invitations and account recovery messages.</li>
+              <li>Still unknown: how initial access occurred and how many customers were affected.</li>
+            </ul>
+          </details>
         </section>
 
         <section id="what-information-accessed">
           <h2>3. What Was Exposed, and What Was Not</h2>
           <p>
-            Coverage of the disclosure lists the following categories of customer account data for the affected subset: names, email addresses, account and user identifiers, account creation and last sign-in times, and some authentication-related parameters. One report also mentions some tokens drawn from invitation and recovery emails.
+            <a href="#src-1password">1Password’s incident statement</a> lists names, email addresses, account identifiers, timestamps and non-secret account metadata among the copied records. It also confirms exposure of some invitation, provisioning and recovery link tokens. The company says the tokens could not grant account access on their own.
           </p>
           <p>
             The company said the data did not include account passwords or Secret Keys, and that vault contents and vault keys were not accessed.
           </p>
           <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
             <div>
-              <p style="margin:0 0 8px;font-weight:800;color:#DC2626;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Reported as copied</p>
+              <p style="margin:0 0 8px;font-weight:800;color:#DC2626;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Copied or exposed</p>
               <ul style="margin:0 0 0 18px;font-size:0.9rem;line-height:1.7;color:var(--ink-2);">
                 <li>Private source code</li>
-                <li>Access to the CI/CD system</li>
                 <li>Names and email addresses (subset of customers)</li>
                 <li>Account identifiers and sign-in timestamps</li>
-                <li>Some authentication parameters</li>
+                <li>Some authentication parameters and link tokens</li>
               </ul>
             </div>
             <div>
-              <p style="margin:0 0 8px;font-weight:800;color:#16A34A;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Reported as not accessed</p>
+              <p style="margin:0 0 8px;font-weight:800;color:#16A34A;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Company says not accessed</p>
               <ul style="margin:0 0 0 18px;font-size:0.9rem;line-height:1.7;color:var(--ink-2);">
                 <li>Vault contents</li>
                 <li>Vault keys</li>
@@ -475,7 +501,7 @@
             <li>Tightening controls around GitHub, CI/CD and employee endpoints.</li>
           </ul>
           <p>
-            Reports also say customers did not need to take action on their accounts, while recommending ordinary vigilance against targeted phishing. Customers should rely on the company's own notice for current guidance.
+            <a href="#src-1password">1Password’s incident statement</a> says customers do not need to change anything in their accounts. Verify unexpected invitations or recovery requests through a known channel before acting.
           </p>
         </section>
 
@@ -533,11 +559,11 @@
           <div style="display:flex;flex-direction:column;gap:12px;margin:18px 0;">
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
               <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">How was the account compromised?</h3>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Not disclosed in the coverage reviewed.</p>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The initial compromise method was not disclosed in the statement. On 26 November, 1Password said it would publish a root-cause analysis after its investigation.</p>
             </div>
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
               <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">How many customers are affected?</h3>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The reports describe only a "subset" and give no figure.</p>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password describes a subset of customers but gives no count.</p>
             </div>
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
               <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Who is responsible?</h3>
@@ -545,7 +571,7 @@
             </div>
             <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
               <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">What exactly did the malicious code do?</h3>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Outlets describe it differently. Wait for the company's own technical detail before treating any single description as complete.</p>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">1Password confirms that unauthorised changes led to copying account data. The technical root-cause analysis is needed for a fuller account.</p>
             </div>
           </div>
 
@@ -617,10 +643,15 @@
         <section id="sources-and-references" style="margin-top:40px;border-top:1px solid var(--border);padding-top:24px;">
           <h2>Sources &amp; Further Reading</h2>
           <p style="font-size:0.92rem;color:var(--ink-3);">
-            This autopsy is grounded in published reporting on the company's disclosure and in public security frameworks:
+            The incident statement is the primary source for the timeline, confirmed scope and customer guidance. Independent coverage and defensive references are listed separately:
           </p>
 
           <ul style="margin-left:20px;line-height:1.8;font-size:0.92rem;color:var(--ink-2);">
+            <li id="src-1password" style="margin-top:14px;">
+              <strong>1Password: security incident involving backend systems (25 November; updated 1 December 2026)</strong><br>
+              Primary source for the timeline, affected systems and data, and customer guidance.<br>
+              <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">Read the official incident statement</a>
+            </li>
             <li id="src-helpnet" style="margin-top:14px;">
               <strong>Help Net Security — <em>1Password breached through hijacked employee GitHub account, customer names and emails stolen</em> (26 November 2026):</strong><br>
               Coverage of the disclosure, covering the account takeover and the customer records involved.<br>
@@ -656,7 +687,7 @@
             </div>
             <strong style="color:var(--ink);font-size:0.95rem;">Editorial &amp; Verification Note:</strong>
             <p style="margin:8px 0 0;font-size:0.88rem;color:var(--ink-2);line-height:1.6;">
-              This article is based on published reporting available as of 3 December 2026. Claims are limited to details that more than one outlet reported. The compromise method, the number of affected customers and the identity of the attacker have not been publicly disclosed. Readers should consult the company's own incident update for the authoritative account.
+              Evidence last reviewed on 5 December 2026. Confirmed incident details are attributed to 1Password; defensive interpretation and candidate framework mappings are separate. The initial compromise method, affected-customer count and attribution remain unconfirmed.
             </p>
             <p style="margin:8px 0 0;font-size:0.84rem;color:var(--ink-3);font-weight:700;">
               Cyber Insight — Behind the Breach · Real incidents. Clear explanations. Practical security lessons.
