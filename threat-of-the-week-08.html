@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Living Off the Land</h2>
+          <p>A normal administrative tool can be used for an abnormal purpose. Establish who or what initiated the activity, whether it matches the device’s role and what happened next before deciding if it is malicious. <span>References: <a href="https://www.cyber.gov.au/advisory/identifying-and-mitigating-living-off-the-land-techniques">Joint government guidance on identifying and mitigating living off the land</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Living Off the Land</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Identity</strong><br>Check whether this account normally performs the activity.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Machine</strong><br>Compare the behaviour with the server’s role and maintenance plan.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Sequence</strong><br>Correlate endpoint, identity and network activity.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Response</strong><br>Preserve logs and validate unexpected activity with the owner.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Identity:</strong> Check whether this account normally performs the activity.</li>
+              <li><strong>Machine:</strong> Compare the behaviour with the server’s role and maintenance plan.</li>
+              <li><strong>Sequence:</strong> Correlate endpoint, identity and network activity.</li>
+              <li><strong>Response:</strong> Preserve logs and validate unexpected activity with the owner.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Illustrative case: A routine utility runs on a server outside its maintenance window. The analyst compares the account, approved change, neighbouring host activity and available logs before escalating.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Centralise relevant logs, check their retention and document where coverage is missing.</li>
+            <li>Baseline legitimate administration by account, host and schedule.</li>
+            <li>Prioritise alerts where several unusual signals agree and verify any planned work before closing them.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A signed tool is not proof of a legitimate action, and an unusual event alone does not establish a compromise.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Most security tools are good at spotting malware. So the most patient attackers do not bring any. They break in, then use the same administration tools your IT team uses every day. To your monitoring, they look like a busy system administrator.</em>
         </p>

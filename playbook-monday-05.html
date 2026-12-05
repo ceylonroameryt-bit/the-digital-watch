@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Supplier breach exposure map</h2>
+          <p>Determine what data, connections and services are at risk rather than waiting for the supplier’s final report. <span>References: <a href="https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security">NCSC: principles of supply chain security</a>; <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/">ICO: personal data breach assessment</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Supplier breach exposure map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Verify</strong><br>Use known contacts</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Data</strong><br>Separate confirmed and possible exposure</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Access</strong><br>Review integrations and constrain access where justified</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Continuity</strong><br>Record service alternatives and reporting decisions</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Verify:</strong> Use known contacts</li>
+              <li><strong>Data:</strong> Separate confirmed and possible exposure</li>
+              <li><strong>Access:</strong> Review integrations and constrain access where justified</li>
+              <li><strong>Continuity:</strong> Record service alternatives and reporting decisions</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A payroll provider reports possible exposure. The payroll owner lists the fields shared. The integration owner checks permissions, and the incident lead decides if pausing the connection would affect payroll.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Request the timeline, exposure and next update</li>
+            <li>Assign an owner for each data set and integration</li>
+            <li>Record what would trigger a new decision</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> The supplier’s incident is not automatically your reportable breach. Do not wait for its final report before making your own assessment.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>The email comes from a supplier: "We are writing to inform you of a security incident." Your own systems show nothing wrong. But your staff's payroll records, your customers' details or a live connection into your network may be sitting with the company that was hit.</em>
         </p>

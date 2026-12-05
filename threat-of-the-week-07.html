@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Infostealers</h2>
+          <p>An infostealer on an endpoint can put multiple accounts at risk. Recovery needs both a trustworthy device and removal of unauthorised account access. Do not reset accounts from a machine you still consider compromised. <span>References: <a href="https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion">Mandiant investigation via Google Cloud</a>; <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft Entra emergency access revocation</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Infostealers</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Device</strong><br>Isolate it through your approved response process.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Accounts</strong><br>Identify which work or personal accounts were used on it.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Access</strong><br>Reset exposed passwords from a clean device and revoke affected sessions.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Recovery</strong><br>Confirm the endpoint can be trusted before reconnecting it.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Device:</strong> Isolate it through your approved response process.</li>
+              <li><strong>Accounts:</strong> Identify which work or personal accounts were used on it.</li>
+              <li><strong>Access:</strong> Reset exposed passwords from a clean device and revoke affected sessions.</li>
+              <li><strong>Recovery:</strong> Confirm the endpoint can be trusted before reconnecting it.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Illustrative case: A family computer used for work has a malware alert. IT isolates the endpoint, checks which corporate accounts had been used on it and reviews related sessions even though only one laptop raised the original alert.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Record likely exposure times and identify accounts in scope before recovery.</li>
+            <li>For work devices, preserve endpoint evidence and coordinate account containment with IT.</li>
+            <li>Review account activity after password changes, since stored sessions or credentials may have been affected.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Mandiant’s reporting concerns affected Snowflake customer environments and should not be stated as a compromise of Snowflake’s own enterprise environment.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>A contractor downloads a cracked game on the laptop they also use for work. Thirty seconds later, every password saved in their browser, every signed-in session and every crypto wallet on that machine is on its way to a criminal. Months later, those details unlock a company's data warehouse.</em>
         </p>

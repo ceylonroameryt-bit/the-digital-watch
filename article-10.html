@@ -316,25 +316,53 @@
       </div>
 
       <!-- Stats Row -->
-      <div class="stats-row" aria-label="Key statistics">
+      <div class="stats-row" aria-label="Key ideas">
         <div class="stat-c">
-          <div class="stat-n">Months to Years</div>
+          <div class="stat-n">Long after the breach</div>
           <div class="stat-l">The Delayed Attack Window</div>
-          <div class="stat-s">Stolen records are rarely used immediately; they circulate, are indexed, and weaponized long after the headlines fade</div>
+          <div class="stat-s">Exposed information can remain useful for scams long after the original breach is contained.</div>
         </div>
         <div class="stat-c">
           <div class="stat-n">Data Aggregation</div>
           <div class="stat-l">Connecting Disparate Breaches</div>
-          <div class="stat-s">Criminals merge passwords from one incident with phone numbers from another to build comprehensive dossier profiles</div>
+          <div class="stat-s">Information from separate breaches can be combined to make impersonation more convincing.</div>
         </div>
         <div class="stat-c">
-          <div class="stat-n">0.1% Hit Rate</div>
-          <div class="stat-l">Mass Automated Stuffing</div>
-          <div class="stat-s">Even with a low success rate, testing millions of leaked credentials yields thousands of illicit account takeovers</div>
+          <div class="stat-n">Password reuse</div>
+          <div class="stat-l">Why one leak can affect many accounts</div>
+          <div class="stat-s">A password exposed on one site can put other accounts at risk if you used it there too.</div>
         </div>
       </div>
 
       <div class="art-text">
+
+        <section aria-labelledby="sec-summary" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:clamp(12px,3vw,20px);margin-block:20px;">
+          <h2 id="sec-summary" style="margin-top:0;">What to do first</h2>
+          <p>Check the breach notice through the organisation's official website or app. Find out exactly what was exposed, then act on that information. You can replace a password or payment card; you usually cannot change a leaked date of birth or address. See the <a href="https://www.ncsc.gov.uk/guidance/data-breaches">NCSC's guide for individuals</a>.</p>
+          <p><a href="#sec-breach-map">Jump to the mind map</a> · <a href="#sec-resources">Sources and practical resources</a></p>
+        </section>
+
+        <section aria-labelledby="sec-breach-map">
+          <h2 id="sec-breach-map">Mind map: from data breach to first action</h2>
+          <p>Start with what the organisation confirms. Follow the branch for each type of information exposed.</p>
+          <div aria-hidden="true" style="padding:12px;border:1px solid var(--border);background:var(--surface);border-radius:12px;margin-block:14px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 12px;">Data breach → Verify the notice → Check what was exposed</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px;">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Password</strong><br>Account takeover → Replace it wherever reused.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Payment details</strong><br>Unrecognised transactions → Check your account and contact your bank.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Contact or identity details</strong><br>Impersonation → Verify messages and watch for unexpected account notices.</div>
+            </div>
+          </div>
+          <details>
+            <summary>Read the mind map as text</summary>
+            <p>Verify the breach notice independently, then identify which information was exposed:</p>
+            <ul>
+              <li>Password: replace it wherever it was reused to reduce the risk of account takeover.</li>
+              <li>Payment details: check for transactions you do not recognise and contact your bank through its official app or number.</li>
+              <li>Contact or identity details: verify unexpected messages and watch for notices about accounts you do not recognise.</li>
+            </ul>
+          </details>
+        </section>
 
         <p class="lead-p">
           <em>Your personal information has been exposed. But what happens next? Where does it go, who gets access to it, and how can a single security incident affect your life months or even years later?</em>
@@ -715,7 +743,7 @@
               <strong style="color:var(--ink);font-size:1.05rem;">Monitor Your Financial Activity</strong>
             </div>
             <p style="margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.6;">
-              Check bank statements and payment notifications for transactions you do not recognise. If financial information was exposed, contact your bank using an official telephone number or website. If you suspect identity fraud in the UK, you can also seek guidance from Action Fraud and the National Cyber Security Centre.
+              Check bank statements and payment notifications for transactions you do not recognise. If financial information was exposed, contact your bank using an official telephone number or website. Report fraud or cybercrime to <a href="https://www.reportfraud.police.uk/reporting-a-fraud/">Report Fraud</a> in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.
             </p>
           </div>
 
@@ -733,7 +761,7 @@
         </p>
 
         <p>
-          When a personal data breach occurs, organisations must assess the risks and take appropriate action:
+          When a personal data breach occurs, organisations must assess the risks and take appropriate action. The <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/">ICO’s personal data breach guide</a> explains when to notify the regulator and affected people:
         </p>
 
         <ul>
@@ -808,10 +836,10 @@
         </div>
 
         <!-- PRACTICAL RESOURCES -->
-        <h2 id="sec-resources">Practical Resources</h2>
+        <h2 id="sec-resources">Sources and practical resources</h2>
 
         <p>
-          If you want to check your exposure or learn more about protecting your information, these official resources provide authoritative guidance:
+          Use these direct sources to check your exposure, protect your accounts or report fraud. A breach lookup only covers known records in that service; no match does not prove your details are safe.
         </p>
 
         <div style="display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 32px;">
@@ -823,7 +851,7 @@
             <span style="font-size:1.1rem;color:#1D4ED8;">↗</span>
           </a>
 
-          <a href="https://www.ncsc.gov.uk/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .2s ease;">
+          <a href="https://www.ncsc.gov.uk/guidance/data-breaches" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .2s ease;">
             <div>
               <strong style="color:#1D4ED8;display:block;">National Cyber Security Centre (NCSC)</strong>
               <span style="font-size:.88rem;color:var(--ink-2);">Authoritative UK guidance for individuals, password security, and response triage.</span>
@@ -831,7 +859,7 @@
             <span style="font-size:1.1rem;color:#1D4ED8;">↗</span>
           </a>
 
-          <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .2s ease;">
+          <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .2s ease;">
             <div>
               <strong style="color:#1D4ED8;display:block;">Information Commissioner's Office (ICO)</strong>
               <span style="font-size:.88rem;color:var(--ink-2);">Regulatory guidance on personal data breaches and individual privacy rights under UK GDPR.</span>
@@ -839,16 +867,17 @@
             <span style="font-size:1.1rem;color:#1D4ED8;">↗</span>
           </a>
 
-          <a href="https://www.actionfraud.police.uk/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .2s ease;">
+          <a href="https://www.reportfraud.police.uk/reporting-a-fraud/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .2s ease;">
             <div>
-              <strong style="color:#1D4ED8;display:block;">Action Fraud</strong>
-              <span style="font-size:.88rem;color:var(--ink-2);">The UK's national reporting centre for fraud, identity theft, and cybercrime.</span>
+              <strong style="color:#1D4ED8;display:block;">Report Fraud</strong>
+              <span style="font-size:.88rem;color:var(--ink-2);">Report fraud or cybercrime in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.</span>
             </div>
             <span style="font-size:1.1rem;color:#1D4ED8;">↗</span>
           </a>
         </div>
 
         <div style="text-align:center;margin:32px 0 16px;font-style:italic;color:var(--ink-3);font-size:.95rem;">
+          <p>Sources reviewed <time datetime="2026-12-03">3 December 2026</time>. The scenarios above are illustrative; they do not describe a single confirmed incident.</p>
           <p style="margin:0 0 4px;font-weight:700;">The Digital Watch | Cybersecurity for Everyone</p>
           <p style="margin:0;">Making cybersecurity easier to understand, one issue at a time.</p>
         </div>
@@ -1225,7 +1254,7 @@
           stepNum: '06',
           title: 'Monitor Financial Accounts & Credit Reports',
           desc: 'Set up transaction alerts on bank cards and check your credit file with national credit reference agencies for unauthorized queries.',
-          tip: 'In the UK, consult Action Fraud and consider CIFAS protective registration.'
+          tip: 'Report fraud to Report Fraud in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.'
         }
       ];
 

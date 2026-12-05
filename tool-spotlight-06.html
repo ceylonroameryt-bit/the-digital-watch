@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Keep originals separate from decoded evidence</h2>
+          <p>CyberChef makes transformations reproducible as recipes, but the result is only as trustworthy as the chosen operations and inputs. <span>References: <a href="https://github.com/gchq/CyberChef">GCHQ CyberChef documentation</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Keep originals separate from decoded evidence</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Preserve</strong><br>Keep the untouched source.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Transform</strong><br>Apply and record an explicit recipe.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Interpret</strong><br>Read output as data without executing it.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Share</strong><br>Export a redacted result only.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Preserve:</strong> Keep the untouched source.</li>
+              <li><strong>Transform:</strong> Apply and record an explicit recipe.</li>
+              <li><strong>Interpret:</strong> Read output as data without executing it.</li>
+              <li><strong>Share:</strong> Export a redacted result only.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A helpdesk investigator finds an encoded field in a saved log. They preserve the original, decode a copy with an approved local CyberChef build, and record the recipe alongside the readable output without opening a decoded link.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Use an approved local copy for sensitive case data.</li>
+            <li>Record the input identifier and recipe.</li>
+            <li>Check decoded content in another source before making a claim.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Decode success does not show the content is safe, authentic or the only interpretation.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>An alert fires on a PowerShell command that ends in a long block of gibberish. A phishing email contains a link that is mostly percent signs. A log file shows a timestamp that is just a ten-digit number. None of it is hard to understand once it is decoded. The hard part is knowing which decoding to apply. CyberChef makes that fast, visual and repeatable.</em>
         </p>

@@ -266,6 +266,40 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Find the router’s weak point first</h2>
+          <p>The first things to check are support status, the settings password and whether administration is exposed to the internet. <span>References: <a href="https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8425A.pdf">NIST router security guidance</a>; <a href="https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices">NCSC: Protect your devices</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Find the router’s weak point first</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Support status</strong><br>Check the exact model with the ISP or manufacturer</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Settings</strong><br>Change any default administrator password</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Remote administration</strong><br>Turn it off if you do not use it and the provider permits it</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Firmware</strong><br>Enable updates where available and check the installed version</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Support status:</strong> Check the exact model with the ISP or manufacturer</li>
+              <li><strong>Settings:</strong> Change any default administrator password</li>
+              <li><strong>Remote administration:</strong> Turn it off if you do not use it and the provider permits it</li>
+              <li><strong>Firmware:</strong> Enable updates where available and check the installed version</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>If your ISP-supplied router shows no recent updates, note its model, ask whether updates are automatic and still supported, and request a supported replacement if needed.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Write down the router model and update status.</li>
+            <li>Before resetting an ISP router, confirm how to restore your connection settings.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> The Wi-Fi password and router administrator password serve different purposes. ISP management is not necessarily equivalent to exposing the administration page to the public.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Every message, video call, bank login and smart doorbell clip in your home passes through one small box. Most of us plugged it in years ago and have not thought about it since. Criminals have.</em>
         </p>
@@ -816,7 +850,7 @@
           stepNum: '06',
           title: 'Monitor Financial Accounts & Credit Reports',
           desc: 'Set up transaction alerts on bank cards and check your credit file with national credit reference agencies for unauthorized queries.',
-          tip: 'In the UK, consult Action Fraud and consider CIFAS protective registration.'
+          tip: 'Report fraud to Report Fraud in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.'
         }
       ];
 

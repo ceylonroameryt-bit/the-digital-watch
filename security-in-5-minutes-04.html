@@ -266,6 +266,42 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Prove your backup works before you need it</h2>
+          <p>Avoid treating cloud sync, a connected drive or a success badge as proof you can recover your files. <span>References: <a href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks">NCSC ransomware and backup guidance</a>; <a href="https://www.ncsc.gov.uk/pdfs/blog-post/offline-backups-in-an-online-world.pdf">NCSC offline backups</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Prove your backup works before you need it</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Protect</strong><br>List files you cannot replace</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Separate</strong><br>Keep a copy outside the primary device</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Disconnect</strong><br>Keep the offline copy disconnected when not in use</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Recover</strong><br>Restore a sample to a fresh location</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Verify</strong><br>Open each file and record what happened</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Protect:</strong> List files you cannot replace</li>
+              <li><strong>Separate:</strong> Keep a copy outside the primary device</li>
+              <li><strong>Disconnect:</strong> Keep the offline copy disconnected when not in use</li>
+              <li><strong>Recover:</strong> Restore a sample to a fresh location</li>
+              <li><strong>Verify:</strong> Open each file and record what happened</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Back up a sample photo and document; restore both to a fresh folder and open them. Note how old the backup was and whether the right versions came back.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Record the restore date and which files you tested.</li>
+            <li>Periodically test different folders and file types.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Opening sample files verifies only those files, not the whole backup. Ordinary file sync can also propagate accidental or harmful changes.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Everyone agrees you should back up your files. Fewer people realise that ransomware is designed to find those backups and destroy them first. A backup only protects you if the attacker cannot reach it.</em>
         </p>
@@ -809,7 +845,7 @@
           stepNum: '06',
           title: 'Monitor Financial Accounts & Credit Reports',
           desc: 'Set up transaction alerts on bank cards and check your credit file with national credit reference agencies for unauthorized queries.',
-          tip: 'In the UK, consult Action Fraud and consider CIFAS protective registration.'
+          tip: 'Report fraud to Report Fraud in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.'
         }
       ];
 

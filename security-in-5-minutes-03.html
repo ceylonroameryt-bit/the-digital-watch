@@ -266,6 +266,42 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Migrate your vault without leaving an exposed copy</h2>
+          <p>Choosing the manager is only half the job. An unencrypted export deserves the same care as the original vault. <span>References: <a href="https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts">NCSC: Protect your accounts</a>; <a href="https://bitwarden.com/help/import-from-chrome/">Bitwarden browser-import guidance</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Migrate your vault without leaving an exposed copy</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Choose</strong><br>Check device compatibility and recovery</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Protect</strong><br>Use a unique vault password and enable additional verification</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Move</strong><br>Import and verify representative entries</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Clean up</strong><br>Remove the plain-text export</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Improve</strong><br>Replace reused account passwords</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Choose:</strong> Check device compatibility and recovery</li>
+              <li><strong>Protect:</strong> Use a unique vault password and enable additional verification</li>
+              <li><strong>Move:</strong> Import and verify representative entries</li>
+              <li><strong>Clean up:</strong> Remove the plain-text export</li>
+              <li><strong>Improve:</strong> Replace reused account passwords</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Import on a trusted device, test a few important entries, then remove the unencrypted export and empty the bin. Avoid putting the file in a synced folder or sending it to yourself.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Verify important logins after the import.</li>
+            <li>Replace reused passwords starting with your email and financial accounts.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Deleting a local CSV does not delete any copies that already synced or went into backups.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>You already know you should not reuse passwords. The trouble is that nobody can remember eighty different ones. A password manager solves that problem, as long as you pick one sensibly and set it up properly.</em>
         </p>
@@ -814,7 +850,7 @@
           stepNum: '06',
           title: 'Monitor Financial Accounts & Credit Reports',
           desc: 'Set up transaction alerts on bank cards and check your credit file with national credit reference agencies for unauthorized queries.',
-          tip: 'In the UK, consult Action Fraud and consider CIFAS protective registration.'
+          tip: 'Report fraud to Report Fraud in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.'
         }
       ];
 

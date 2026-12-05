@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">MFA Fatigue</h2>
+          <p>An MFA prompt is a request to confirm a sign-in, not a request to dismiss a notification. Repeated prompts that you did not start are a reason to deny the request and report it. If you approved one, treat the account as potentially compromised. <span>References: <a href="https://www.uber.com/newsroom/security-update/">Uber’s incident statement</a>; <a href="https://learn.microsoft.com/en-gb/entra/identity/authentication/overview-authentication">Microsoft Entra authentication overview</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">MFA Fatigue</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Unexpected prompt</strong><br>Deny it and note when it appeared.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Verification</strong><br>Use a known helpdesk number, not a number in a message.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Approval or hesitation</strong><br>Report immediately if you tapped Approve or cannot remember.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Defence</strong><br>Move eligible accounts to passkeys or security keys.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Unexpected prompt:</strong> Deny it and note when it appeared.</li>
+              <li><strong>Verification:</strong> Use a known helpdesk number, not a number in a message.</li>
+              <li><strong>Approval or hesitation:</strong> Report immediately if you tapped Approve or cannot remember.</li>
+              <li><strong>Defence:</strong> Move eligible accounts to passkeys or security keys.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Illustrative case: During a meeting, a staff member receives four prompts and a message from someone claiming to be IT. They reject the prompts and contact the helpdesk using an internal directory. The analyst can now match the time of the report to sign-in records.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Check whether a successful sign-in followed the prompts; preserve the sign-in and MFA events.</li>
+            <li>If a sign-in was approved, revoke sessions and check for newly registered authentication methods before restoring access.</li>
+            <li>Prioritise phishing-resistant MFA on administrator and remote-access accounts.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A prompt alone does not prove the account was entered. Number matching can help counter approval fatigue, but it isn’t the same as phishing-resistant MFA.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>It is late at night and your phone buzzes: "Approve sign-in?" You did not try to sign in, so you tap Deny. It buzzes again. And again. Twenty times. Eventually someone gets tired, distracted or confused, and taps Approve. That is the whole attack.</em>
         </p>

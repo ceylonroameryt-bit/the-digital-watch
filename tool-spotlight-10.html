@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Close the loop on file-change alerts</h2>
+          <p>Wazuh file integrity monitoring tracks changes to configured files and directories. Start with changes you have a named owner and a response for. <span>References: <a href="https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html">Wazuh file integrity monitoring</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Close the loop on file-change alerts</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Scope</strong><br>Choose files whose changes matter.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Observe</strong><br>Verify a planned test change produces an alert.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Correlate</strong><br>Compare the alert with maintenance and owner records.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Improve</strong><br>Tune noise and recheck coverage.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Scope:</strong> Choose files whose changes matter.</li>
+              <li><strong>Observe:</strong> Verify a planned test change produces an alert.</li>
+              <li><strong>Correlate:</strong> Compare the alert with maintenance and owner records.</li>
+              <li><strong>Improve:</strong> Tune noise and recheck coverage.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A monitored configuration file changes during maintenance. Match the change time with a ticket, confirm its owner and capture the outcome. If the same change appears outside the approved window, escalate without assuming the alert explains who made it.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Start with a small, approved list of high-value paths.</li>
+            <li>Verify the collector receives a benign planned change.</li>
+            <li>Assign an owner and expected response time for unexpected edits.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> A change alert is not proof of malicious intent; attribution and coverage depend on configuration and available telemetry.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Over this season we have captured packets, checked breaches, logged processes, scanned ports, written rules, decoded commands, checked files and hunted for persistence. Every one of those tools answers a question when you ask it. The final tool is different. Wazuh watches all the time, across every machine, and tells you when something needs a look.</em>
         </p>

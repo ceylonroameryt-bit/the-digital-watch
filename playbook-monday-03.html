@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Ransomware first-hour priorities</h2>
+          <p>Stop spread, preserve evidence and keep recovery infrastructure separate from affected systems. <span>References: <a href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks">NCSC: mitigating malware and ransomware attacks</a>; <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/">ICO: personal data breach assessment</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Ransomware first-hour priorities</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Contain</strong><br>Isolate affected devices</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Preserve</strong><br>Capture available evidence and timestamps</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Protect recovery</strong><br>Keep backup access away from affected systems</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Escalate</strong><br>Use independent communication and assess reporting</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Contain:</strong> Isolate affected devices</li>
+              <li><strong>Preserve:</strong> Capture available evidence and timestamps</li>
+              <li><strong>Protect recovery:</strong> Keep backup access away from affected systems</li>
+              <li><strong>Escalate:</strong> Use independent communication and assess reporting</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Files on a share begin changing. An incident lead isolates the affected workstation, protects backup administration and names an owner for essential services.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Move coordination off suspect services</li>
+            <li>Log disruptive changes</li>
+            <li>Treat claims of copied data as unverified until investigated</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Do not power off or rebuild equipment by default. Get specialist advice where isolation and operational safety are in conflict.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>It starts with one person saying their files have strange names. Then another. Then a note appears on a screen explaining that everything has been encrypted and data has been stolen. What you do in the next hour shapes how long recovery takes, how much evidence survives and how much the incident costs.</em>
         </p>

@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Offboarding access and continuity map</h2>
+          <p>Identify an effective cutoff, an access inventory and an owner for every service that must keep working. <span>References: <a href="https://www.ncsc.gov.uk/collection/10-steps/identity-and-access-management">NCSC: identity and access management</a>; <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: emergency access revocation in Entra ID</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Offboarding access and continuity map</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Identity</strong><br>Remove central access</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>External systems</strong><br>Confirm local accounts and vendor portals separately</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Continuity</strong><br>Transfer work and integration ownership</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Records</strong><br>Return devices and record closure</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Identity:</strong> Remove central access</li>
+              <li><strong>External systems:</strong> Confirm local accounts and vendor portals separately</li>
+              <li><strong>Continuity:</strong> Transfer work and integration ownership</li>
+              <li><strong>Records:</strong> Return devices and record closure</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A contractor manages a shared calendar and vendor portal. IT disables the central identity, transfers the calendar and gets separate confirmation from the portal administrator.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Agree the cutoff and exception owner</li>
+            <li>Get each system owner to confirm removal</li>
+            <li>Give any access exception a named owner and expiry</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Check retention and business ownership before deleting accounts or mailboxes.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>An employee leaves on Friday. Their main account is disabled on Monday. But their login to the marketing platform still works, the shared finance password has not changed, and their personal phone is still syncing company email. Offboarding is where good access control most often quietly fails.</em>
         </p>

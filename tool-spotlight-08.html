@@ -266,6 +266,41 @@
       </div>
 
       <div class="art-text">
+
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Separate what is running from what is configured to start</h2>
+          <p>Process Explorer shows active processes and associated objects, while Autoruns reports configured start-up locations. Neither establishes malicious intent. <span>References: <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer">Microsoft Process Explorer</a>; <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns">Microsoft Autoruns</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Separate what is running from what is configured to start</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Running</strong><br>Identify active process and owning account.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Configured</strong><br>Identify the registered auto-start and user.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Verify</strong><br>Compare publisher, path and rollout record.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Escalate</strong><br>Preserve evidence and follow change approval.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Running:</strong> Identify active process and owning account.</li>
+              <li><strong>Configured:</strong> Identify the registered auto-start and user.</li>
+              <li><strong>Verify:</strong> Compare publisher, path and rollout record.</li>
+              <li><strong>Escalate:</strong> Preserve evidence and follow change approval.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>A new auto-start entry appears after a device update. Check its path and publisher against a comparable managed device or an approved deployment record, then see whether it currently has a process. Preserve the evidence before any change.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>Record the process details and time.</li>
+            <li>Save the auto-start entry without disabling it.</li>
+            <li>Compare with an approved baseline and note any mismatches.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> An unsigned entry is not proof of compromise, and a signed entry is not proof that its behaviour is expected.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
         <p class="lead-p">
           <em>Task Manager shows you a list of names. Some you recognise, some you do not, and almost none of them tell you where they came from. When you suspect a Windows computer is infected, you need more: which program started which, whether it is signed, what it has loaded, and what will start it again after a reboot. Two small, free tools from Microsoft answer those questions better than anything built into Windows.</em>
         </p>

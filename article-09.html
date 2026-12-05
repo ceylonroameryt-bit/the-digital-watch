@@ -329,6 +329,38 @@
 
       <div class="art-text">
 
+        <section id="reader-guide" aria-labelledby="reader-guide-title" style="margin-block:24px;">
+          <h2 id="reader-guide-title">Your Bank Is Calling. Or Is It?</h2>
+          <p>A caller’s number or knowledge of your details does not prove they are from your bank. Hang up and contact the bank via its official app, the number on your card or 159 if your bank participates. <span>References: <a href="https://stopscamsuk.org.uk/our-programmes/159-phone-number/">Stop Scams UK: 159 and participating banks</a>; <a href="https://www.reportfraud.police.uk/reporting-a-fraud/">UK police: reporting fraud and cybercrime</a>.</span></p>
+          <h3>Mind map</h3>
+          <div aria-hidden="true" style="border:1px solid var(--border);border-radius:12px;background:var(--bg-2,var(--surface));padding:12px;">
+            <p style="text-align:center;font-weight:750;margin:0 0 10px;">Your Bank Is Calling. Or Is It?</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Incoming call</strong><br>Pause, hang up and contact your bank through a trusted route.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Payment or code requested</strong><br>Do not transfer money or share codes because a caller told you to.</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Already shared money or details</strong><br>Contact the bank immediately, keep evidence and use the appropriate police reporting route.</div>
+            </div>
+          </div>
+          <details style="margin-block:10px;">
+            <summary>Read the mind map as text</summary>
+            <ul>
+              <li><strong>Incoming call:</strong> Pause, hang up and contact your bank through a trusted route.</li>
+              <li><strong>Payment or code requested:</strong> Do not transfer money or share codes because a caller told you to.</li>
+              <li><strong>Already shared money or details:</strong> Contact the bank immediately, keep evidence and use the appropriate police reporting route.</li>
+            </ul>
+          </details>
+          <h3>Worked example</h3>
+          <p>Illustrative example: the caller displays your bank’s number and tells you to move money into a safe account. Hang up, open your banking app yourself and contact its fraud team. If a transfer is already pending, ask the bank what it can do and preserve the transaction reference.</p>
+          <h3>What to do next</h3>
+          <ul>
+            <li>If unsure whether 159 covers your bank, use your card or official app instead.</li>
+            <li>Use Report Fraud in England, Wales or Northern Ireland. In Scotland, contact Police Scotland on 101.</li>
+          </ul>
+          <p><strong>What this does not tell you:</strong> Quick reporting can help the bank respond. Recovery or reimbursement is not guaranteed.</p>
+          <p><small>Guide references reviewed <time datetime="2026-12-03">3 December 2026</time>.</small></p>
+        </section>
+
+
         <p class="lead-p">
           Your phone rings. You glance at the screen and recognise your bank’s name or a familiar phone number.
         </p>
@@ -629,7 +661,7 @@
             <strong style="font-size:1.05rem;color:#1E3A8A;">The UK National Banking Defense Hotline</strong>
           </div>
           <p style="margin:0 0 10px;font-size:.92rem;color:#1E293B;line-height:1.6;">
-            In the UK, you can dial <strong>159</strong> from your mobile or landline to be connected directly and securely to your bank’s official fraud prevention service. It works like an emergency number for bank scams. (<a href="https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/" target="_blank" rel="noopener noreferrer">Source: Stop! Think Fraud</a>)
+            In the UK, dial <strong>159</strong> if your bank participates. Otherwise contact your bank using its official app or the number on your card. (<a href="https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/" target="_blank" rel="noopener noreferrer">Source: Stop! Think Fraud</a>)
           </p>
           <div style="font-size:.84rem;color:#475569;">
             <em>Participating banks include Barclays, NatWest, Lloyds, Santander, HSBC, Nationwide, Starling, Monzo, TSB, and others covering the vast majority of UK accounts.</em>
@@ -662,7 +694,7 @@
           <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid #0EA5E9;border-radius:8px;padding:16px;">
             <strong style="color:#0369A1;font-size:.95rem;">Step 1: Contact Your Bank Immediately</strong>
             <p style="margin:6px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.5;">
-              Use the verified phone number printed on the back of your debit card or dial 159. Explain exactly what happened: whether you disclosed security codes, approved an app push request, gave remote access, or initiated a transfer. Ask them to immediately freeze accounts and stop outgoing payments.
+              Use the verified phone number printed on the back of your debit card, use the bank’s official app, or dial 159 if your bank participates. Explain exactly what happened: whether you disclosed security codes, approved an app push request, gave remote access, or initiated a transfer. Ask them to immediately freeze accounts and stop outgoing payments.
             </p>
           </div>
 
@@ -1135,7 +1167,7 @@
           id: 'step_159',
           stepNum: '03',
           title: 'Dial 159 or the Number on Your Debit Card',
-          desc: 'In the UK, dial 159 to connect directly to your bank\'s verified fraud line. Alternatively, turn your debit card over and dial the customer service number printed on the back.',
+          desc: 'In the UK, dial 159 if your bank participates. Otherwise use its official app or the number on your debit card.',
           tip: 'Never dial back on a phone number supplied by the caller or sent via SMS.'
         },
         {
@@ -1148,7 +1180,7 @@
         {
           id: 'step_report',
           stepNum: '05',
-          title: 'Report Attempted Fraud to Action Fraud / 101',
+          title: 'Report fraud: Report Fraud or Police Scotland',
           desc: 'Even if you didn\'t lose money, reporting the caller ID number and spoofed narrative helps telecom operators and police block the mule accounts and phone routes.',
           tip: 'Report online at reportfraud.police.uk or call 101 in Scotland.'
         }
