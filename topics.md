@@ -68,3 +68,7 @@ Five series, each with Season 1 = 10 episodes, played one series after another (
 - [x] [Tool Spotlight | Season 1 | Episode 8] Process Explorer and Autoruns for finding persistence
 - [x] [Tool Spotlight | Season 1 | Episode 9] OWASP ZAP for testing your own web app
 - [x] [Tool Spotlight | Season 1 | Episode 10] Wazuh: open-source monitoring for a small network
+
+## Series: Cybersecurity for Everyone (Season 2)
+
+- [x] [Cybersecurity for Everyone | Season 2 | Episode 1] Smart-home devices: choosing, setting up and retiring them safely

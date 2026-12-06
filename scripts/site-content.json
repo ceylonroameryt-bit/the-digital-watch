@@ -6,7 +6,7 @@
       "kind": "Awareness",
       "icon": "shield",
       "tone": "navy",
-      "desc": "The original ten-part series: real online threats explained without the jargon.",
+      "desc": "Real online threats explained without the jargon. Season 1 has ten episodes; Season 2 begins with smart-home security.",
       "eps": [
         {
           "n": 1,
@@ -97,6 +97,15 @@
           "min": 8,
           "date": "2026-11-02",
           "topic": "Data Breaches"
+        },
+        {
+          "n": 11,
+          "file": "article-11.html",
+          "title": "Your Smart Home Is a Network of Tiny Computers. Secure It Like One",
+          "desc": "Cameras, TVs, speakers and plugs run software that ages. Here is how to choose, set up and retire connected devices safely, what the UK law now requires of makers, and why cheap unbranded streaming boxes deserve extra suspicion.",
+          "min": 7,
+          "date": "2026-12-07",
+          "topic": "Smart Home"
         }
       ]
     },

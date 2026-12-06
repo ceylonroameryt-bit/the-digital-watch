@@ -69,7 +69,7 @@ const KEYWORDS = [
 const epIcon = (title, fallback) => (KEYWORDS.find(([re]) => re.test(title)) || [0, fallback])[1];
 
 const allEpisodes = series.flatMap(s => s.eps.map(e => ({ ...e, series: s })));
-const latest = series[0].eps[9];
+const latest = series[0].eps.at(-1);
 
 /* ── Shared chrome ── */
 const NAV = [['index.html', 'Home', 'home'], ['series.html', 'New Series', 'series'], ['grc.html', 'GRC', 'grc'], ['investigations.html', 'Investigations', 'investigations'], ['shorts.html', 'Shorts', 'shorts'], ['about.html', 'About', 'about']];
