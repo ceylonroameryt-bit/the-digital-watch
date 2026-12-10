@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7513183831923595" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>Behind the Breach: A Free Teacher Account Became a Door into Canvas — Cyber Insight</title>
+  <meta name="description"
+    content="Behind the Breach Episode 06: Instructure says unauthorized actors reached Canvas through its Free-for-Teacher environment. Timeline, what was and was not exposed, what is still unverified, SOC detection ideas and a defender checklist.">
+  <meta name="author" content="Poorna Sujampathi Rathnayaka">
+  <meta name="copyright" content="© 2026 Poorna Sujampathi Rathnayaka. All rights reserved.">
+  <link rel="author" href="https://sujampathirathnayaka.com/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Behind the Breach: A Free Teacher Account Became a Door into Canvas">
+  <meta property="og:description"
+    content="A free, lightly verified account tier became a path into a learning platform used by thousands of schools. An investigative autopsy of trust boundaries, extortion and vendor risk.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Behind the Breach: A Free Teacher Account Became a Door into Canvas",
+    "description": "An investigative breakdown of the April-May 2026 Instructure Canvas security incident, in which an extortion group reached the platform through its Free-for-Teacher environment and exposed user contact and messaging data.",
+    "author": {
+      "@type": "Person",
+      "name": "Poorna Sujampathi Rathnayaka",
+      "url": "https://sujampathirathnayaka.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cyber Insight",
+      "url": "https://sujampathirathnayaka.com/"
+    },
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "copyrightYear": 2026,
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Poorna Sujampathi Rathnayaka"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css?v=17">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/modern.css?v=17">
+  <link rel="stylesheet" href="styles/insight-article.css?v=2">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23DC2626'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800' font-size='12'>BB</text></svg>">
+  <link rel="canonical" href="https://thecyberinsight.online/behind-the-breach-06.html">
+  <meta property="og:url" content="https://thecyberinsight.online/behind-the-breach-06.html">
+</head>
+
+<body data-page="behind-the-breach" data-ep="breach" data-article-id="breach06">
+
+  <div id="reading-progress"></div>
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-in">
+      <a href="index.html" class="brand" aria-label="Cyber Insight home">
+        <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="brand-name">Cyber Insight</div>
+          <div class="brand-sub">Cybersecurity in Plain English</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="theme-toggle-btn" id="themeToggleNav" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button class="m-btn" id="mBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li class="series-dropdown-wrapper">
+          <a href="series.html" class="series-dropdown-trigger" id="seriesDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+            <span>New Series</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="series-dropdown-menu" id="seriesDropdownMenu" role="menu" aria-labelledby="seriesDropdownTrigger">
+            <div class="series-dropdown-grid">
+              <div class="series-drop-card">
+                <div class="series-drop-header">
+                  <span class="series-drop-pill">10-Part Curriculum</span>
+                  <h4 class="series-drop-name">Cybersecurity for Everyone</h4>
+                  <p class="series-drop-desc">Plain-language guides cutting through the technical jargon to explain real-world threats.</p>
+                </div>
+                <ul class="series-drop-list">
+                  <li><a href="article.html"><span class="ep-num-pill">01</span> Can You Still Trust What You See &amp; Hear?</a></li>
+                  <li><a href="article-02.html"><span class="ep-num-pill">02</span> Someone Has Your Email. Now What?</a></li>
+                  <li><a href="article-03.html"><span class="ep-num-pill">03</span> I Clicked a Phishing Link. What to Do?</a></li>
+                  <li><a href="article-04.html"><span class="ep-num-pill">04</span> Your Session Was Stolen.</a></li>
+                  <li><a href="article-05.html"><span class="ep-num-pill">05</span> Why the Padlock Doesn't Mean Safe</a></li>
+                  <li><a href="article-06.html"><span class="ep-num-pill">06</span> Are Passkeys Killing Passwords?</a></li>
+                  <li><a href="article-07.html"><span class="ep-num-pill">07</span> The Fake Recruiter in Your LinkedIn</a></li>
+                  <li><a href="article-08.html"><span class="ep-num-pill">08</span> What a Scammer Learns in 10 Minutes</a></li>
+                  <li><a href="article-09.html"><span class="ep-num-pill">09</span> Your Bank Is Calling. Or Is It?</a></li>
+                </ul>
+                <div class="series-drop-footer">
+                  <a href="series.html#cybersecurity-for-everyone" class="series-drop-hub-link">View Full 10-Episode Hub →</a>
+                </div>
+              </div>
+              <div class="series-drop-card accent">
+                <div class="series-drop-header">
+                  <span class="series-drop-pill green">Zero-Trust Cases</span>
+                  <h4 class="series-drop-name">Behind the Breach</h4>
+                  <p class="series-drop-desc">Technical post-mortems investigating real enterprise intrusions and token theft.</p>
+                </div>
+                <ul class="series-drop-list">
+                  <li><a href="behind-the-breach-01.html"><span class="ep-num-pill red">MAG</span> Manchester Airports Group</a></li>
+                  <li><a href="behind-the-breach-02.html"><span class="ep-num-pill red">ASOS</span> ASOS Customer Data Breach</a></li>
+                  <li><a href="behind-the-breach-03.html"><span class="ep-num-pill red">PHP</span> PHP2Shell RCE Vulnerabilities</a></li>
+                  <li><a href="behind-the-breach-04.html"><span class="ep-num-pill red">ANTH</span> Anthropic Third-Party Breach</a></li>
+                  <li><a href="behind-the-breach-05.html"><span class="ep-num-pill red">1PW</span> 1Password GitHub Account Breach</a></li>
+                  <li><a href="behind-the-breach-06.html"><span class="ep-num-pill red">CNVS</span> Instructure Canvas Breach</a></li>
+                </ul>
+                <div class="series-drop-footer">
+                  <a href="investigations.html" class="series-drop-hub-link">View Investigations Archive →</a>
+                </div>
+              </div>
+            </div>
+            <div class="series-drop-season"><div class="series-drop-season-head"><span class="series-drop-pill">New · Season 1</span><a href="series.html" class="series-drop-season-all">All 5 series →</a></div><ul class="series-drop-season-list"><li><a href="series.html#security-in-5-minutes">Security in 5 Minutes</a></li><li><a href="series.html#threat-of-the-week">Threat of the Week</a></li><li><a href="series.html#playbook-monday">Playbook Monday</a></li><li><a href="series.html#myth-vs-reality">Myth vs Reality</a></li><li><a href="series.html#tool-spotlight">Tool Spotlight</a></li></ul></div>
+            <div class="series-drop-banner">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span style="font-size:.82rem;font-weight:700;color:var(--ink);"><strong>Cyber Pocket:</strong> 30-Second Security Shorts on YouTube</span>
+              </div>
+              <a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer" style="font-size:.8rem;font-weight:800;color:#DC2626;text-decoration:none;white-space:nowrap;">Watch Shorts →</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="grc.html">GRC</a></li>
+        <li><a href="investigations.html">Investigations</a></li>
+        <li><a href="shorts.html">Shorts</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="search.html" class="nav-search" aria-label="Search Cyber Insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
+        <li><a href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" class="cta" target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <div class="art-hero">
+    <div class="wrap">
+      <div class="art-hero-in">
+
+        <div>
+          <!-- Series Callout Banner -->
+          <div class="art-series-banner" style="background:#FEF2F2;border-color:#FCA5A5;">
+            <div class="art-series-info">
+              <span class="art-series-tag" style="background:#DC2626;">Behind the Breach</span>
+              <span style="color:#991B1B;">Investigative Autopsy · <strong>Episode 06</strong></span>
+            </div>
+            <a href="investigations.html" class="art-series-link" style="color:#DC2626;">Series Hub →</a>
+          </div>
+
+          <nav class="bc" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="bc-sep">›</span>
+            <a href="investigations.html">Behind the Breach</a>
+            <span class="bc-sep">›</span>
+            <span aria-current="page">Episode 06: Instructure Canvas Breach</span>
+          </nav>
+
+          <div class="art-meta">
+            <span class="art-cat" style="color:#DC2626;">Cybersecurity Investigation</span>
+            <span class="art-dot">·</span>
+            <span>Education Technology &amp; Extortion</span>
+            <span class="art-dot">·</span>
+            <span>Third-Party SaaS</span>
+            <span class="art-dot">·</span>
+            <span>11 December 2026</span>
+            <span class="art-dot">·</span>
+            <span>8–10 min read</span>
+          </div>
+
+          <h1 class="art-h1">Behind the Breach: A Free Teacher Account Became a Door into Canvas</h1>
+          <p class="h-desc" style="margin-top:12px;font-size:1.15rem;color:var(--ink-3);">
+            A learning platform used by thousands of schools says attackers got in through its free tier for teachers. The story is how a low-friction signup path, a second intrusion and an extortion deadline played out in public.
+          </p>
+
+          <div class="art-byline">
+            <div class="art-av" style="background:#DC2626;">PS</div>
+            <div>
+              <div class="art-aname">Poorna Sujampathi Rathnayaka</div>
+              <div class="art-arole">Investigative Technology Writer · Cyber Insight</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero SVG: open signup path vs protected course content -->
+        <div class="art-hero-svg" style="background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);">
+          <svg viewBox="0 0 320 240" width="320" height="240" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-label="Illustration contrasting the free teacher environment the attackers reached with the core course content and credentials that were reported not compromised">
+            <circle cx="160" cy="120" r="105" fill="#FECACA" opacity=".3" />
+            <circle cx="160" cy="120" r="75" fill="#FEE2E2" opacity=".5" />
+            <rect x="18" y="38" width="126" height="164" rx="10" fill="white" stroke="#DC2626" stroke-width="2" />
+            <rect x="18" y="38" width="126" height="26" rx="10" fill="#DC2626" />
+            <text x="81" y="55" text-anchor="middle" fill="white" font-family="DM Sans,system-ui" font-size="8.5" font-weight="800">REACHED</text>
+            <rect x="28" y="72" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="85" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Free-for-Teacher accounts</text>
+            <rect x="28" y="98" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="111" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Usernames and emails</text>
+            <rect x="28" y="124" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="137" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Course and enrollment info</text>
+            <rect x="28" y="150" width="106" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+            <text x="81" y="163" text-anchor="middle" fill="#991B1B" font-family="DM Sans,system-ui" font-size="7.5" font-weight="700">Messages</text>
+            <rect x="26" y="176" width="110" height="18" rx="4" fill="#1E293B" />
+            <text x="81" y="188" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="7.2" font-weight="700">1 free tier, many schools</text>
+            <path d="M144 120 L172 120" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 3" />
+            <rect x="176" y="38" width="126" height="164" rx="10" fill="white" stroke="#16A34A" stroke-width="2" />
+            <rect x="176" y="38" width="126" height="26" rx="10" fill="#16A34A" />
+            <text x="239" y="55" text-anchor="middle" fill="white" font-family="DM Sans,system-ui" font-size="8.5" font-weight="800">REPORTED SAFE</text>
+            <circle cx="239" cy="92" r="20" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8" />
+            <path d="M239 78 L251 83 V94 C251 102 239 108 239 108 C239 108 227 102 227 94 V83 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+            <path d="M235 93 L238 96 L244 89" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="186" y="122" width="106" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="239" y="134" text-anchor="middle" fill="#15803D" font-family="DM Sans,system-ui" font-size="7.2" font-weight="700">Course content</text>
+            <rect x="186" y="146" width="106" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="239" y="158" text-anchor="middle" fill="#15803D" font-family="DM Sans,system-ui" font-size="7.2" font-weight="700">Submissions</text>
+            <rect x="186" y="170" width="106" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="239" y="182" text-anchor="middle" fill="#15803D" font-family="DM Sans,system-ui" font-size="7.2" font-weight="700">Passwords and credentials</text>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE MAIN LAYOUT -->
+  <div class="art-layout">
+
+    <!-- ARTICLE MAIN CONTENT -->
+    <main class="art-center" id="articleBody">
+
+      <!-- Horizontal Action & Metadata Strip -->
+      <div class="art-action-strip">
+        <div class="art-act-left">
+          <span class="chip" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5;font-weight:700;">Behind the Breach</span>
+          <span class="chip">Episode 06</span>
+          <span class="chip">Instructure</span>
+          <span class="chip">Canvas</span>
+          <span class="chip">ShinyHunters</span>
+          <span class="chip">Extortion</span>
+          <span style="font-size:.78rem;color:var(--ink-4);margin-left:4px;">· 8–10 min read</span>
+        </div>
+        <div class="art-act-right">
+          <button class="art-act-btn btn-like" onclick="toggleLike()" title="Like this research" aria-label="Like article">
+            <span class="like-heart">🤍</span> Like <span class="art-act-cnt like-count">0</span>
+          </button>
+          <button class="art-act-btn btn-clap" onclick="addClap()" title="Applaud this research" aria-label="Clap for article">
+            <span>👏</span> Clap <span class="art-act-cnt clap-count">0</span>
+          </button>
+          <a href="#feedback" class="art-act-btn" title="Jump to Feedback">
+            <span>💬</span> Feedback
+          </a>
+          <button class="art-act-btn" onclick="copyLink()" title="Copy article link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row" aria-label="Key statistics">
+        <div class="stat-c">
+          <div class="stat-n">2 Intrusions</div>
+          <div class="stat-l">Access Events Confirmed</div>
+          <div class="stat-s">Instructure was reported to have confirmed unauthorized access through its Free-for-Teacher platform on 29 April and 7 May 2026</div>
+        </div>
+        <div class="stat-c">
+          <div class="stat-n" style="color:#16A34A;">0 Credentials</div>
+          <div class="stat-l">Passwords Reported Involved</div>
+          <div class="stat-s">The company said it found no evidence that passwords, dates of birth, government identifiers or financial data were involved</div>
+        </div>
+        <div class="stat-c">
+          <div class="stat-n">1 Deadline</div>
+          <div class="stat-l">12 May Leak Threat</div>
+          <div class="stat-s">The attackers set a 12 May deadline; Instructure announced an agreement with them on 11 May</div>
+        </div>
+      </div>
+
+      <article class="art-body art-text">
+
+        <!-- INCIDENT AT A GLANCE CARD -->
+        <div class="news-alert-card" id="incident-at-a-glance">
+          <div class="news-alert-header">
+            <span class="news-badge breaking">
+              <span class="news-pulse-dot"></span> Incident at a Glance · April–May 2026
+            </span>
+            <div class="news-sources-strip" style="margin:0;padding:0;border:none;">
+              <a href="#src-cyberdive" class="src-cite">📰 Cybersecurity Dive [Src #1] ↗</a>
+              <a href="#src-helpnet" class="src-cite">📰 Help Net Security [Src #2] ↗</a>
+              <a href="#src-ed" class="src-cite">🏛 U.S. Dept. of Education [Src #3] ↗</a>
+              <a href="#src-mitre" class="src-cite">📐 MITRE ATT&amp;CK [Src #4] ↗</a>
+            </div>
+          </div>
+
+          <div class="news-headline">
+            Instructure Says Attackers Reached Canvas Through Its Free-for-Teacher Environment, Then Reached an Agreement With Them
+          </div>
+
+          <div class="news-quote-lead">
+            <strong>Incident Scope Summary:</strong> According to reporting that relays <a href="#src-cyberdive">Instructure's statements</a>, unauthorized actors accessed the company's systems through its Free-for-Teacher platform. The company says the exposed data included usernames, email addresses, course names, enrolment information and messages, and that core learning data and credentials were not compromised. The extortion group ShinyHunters claimed responsibility.
+          </div>
+
+          <div class="news-meta-grid">
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Primary Entity</span>
+              <span class="news-meta-val" style="color:#DC2626;">Instructure (Canvas LMS)</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Route of Entry</span>
+              <span class="news-meta-val">Free-for-Teacher environment (per company, as reported)</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Access Dates Reported</span>
+              <span class="news-meta-val">29 April and 7 May 2026</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Agreement Announced</span>
+              <span class="news-meta-val" style="color:#D97706;">11–12 May 2026</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Data Exposed</span>
+              <span class="news-meta-val">Usernames, emails, course names, enrolment information, messages</span>
+            </div>
+            <div class="news-meta-cell">
+              <span class="news-meta-label">Reported Not Involved</span>
+              <span class="news-meta-val" style="color:#16A34A;">Passwords, dates of birth, government IDs, financial data</span>
+            </div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--ink-4);margin-top:12px;margin-bottom:0;font-style:italic;">
+            Editorial notice: this autopsy separates what the company and multiple outlets have reported from claims made by the attackers. The attackers' figures for stolen data volume and affected institutions have not been confirmed by Instructure, and public reports differ on some dates and on the exact list of exposed fields.
+          </p>
+        </div>
+
+        <section id="open-door">
+          <h2>1. A Learning Platform, a Free Tier, and an Awkward Question</h2>
+          <p>
+            Canvas is a learning management system that schools and universities use for coursework, grades and messaging. When something goes wrong at the company behind it, thousands of institutions notice at once, often in the middle of an exam period.
+          </p>
+          <p>
+            In spring 2026, Instructure told customers that unauthorized actors had accessed its systems. As relayed by <a href="#src-cyberdive">Cybersecurity Dive</a>, the company said the route in was its Free-for-Teacher platform, a tier that lets individual educators try the product.
+          </p>
+          <p>
+            <strong>The interesting part is not the tier itself. It is what a free, lightly gated entry point can connect to.</strong> Free tiers are good for adoption and awkward for security, because they invite many accounts that nobody has vetted.
+          </p>
+          <div style="background:var(--bg-2);border-left:4px solid #DC2626;padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin:22px 0;">
+            <p style="font-size:1.0rem;font-weight:700;color:var(--ink);margin:0 0 8px;">The Trust-Boundary Blind Spot</p>
+            <p style="margin:0;color:var(--ink-3);font-size:0.93rem;line-height:1.6;">Teams harden the front door customers use every day. The side door built for growth, such as trials, sandboxes and free tiers, often gets less review, yet it can sit closer to production than anyone assumed.</p>
+          </div>
+        </section>
+
+        <section id="what-actually-happened">
+          <h2>2. What Actually Happened? Timeline from Public Reporting</h2>
+          <p>
+            Dates below are drawn from the sources listed at the end. Where outlets disagree, the entry says so. Instructure's own incident page was not available to this review, so the company's statements are cited as relayed by outlets and by the U.S. Department of Education's alert.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:14px;margin:22px 0;">
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Late April 2026 — First unauthorized access</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Instructure says it detected unauthorized activity, revoked the actor's access and brought in outside forensic experts. Reporting relays that access through the Free-for-Teacher platform occurred on 29 April; some outlets place detection on 29 April and others on 1 May.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Early May — The company says the matter is contained</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Instructure indicated the situation was resolved. The attackers disputed this.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">7 May 2026 — Second wave and defacement</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Canvas was hit again. <a href="#src-ihe">Inside Higher Ed</a> reported attackers targeting Canvas for a second time, and coverage describes defaced login pages at a number of institutions and a 12 May deadline set for schools to respond.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">11–12 May 2026 — Agreement announced</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Instructure announced an agreement with the actor, one day before the stated leak deadline. The company said it received digital confirmation that the data was destroyed, and that customers would not be extorted further. <a href="#src-nbc">NBC News</a> noted the company gave no detail on whether payment was involved.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #16A34A;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">12 and 29 May 2026 — Government and customer updates</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The U.S. Department of Education published a technology security alert on 12 May and updated it on 29 May. Universities such as Princeton posted guidance for their own communities.</p>
+            </div>
+          </div>
+
+          <p>
+            The full technical sequence, including how the Free-for-Teacher environment connected to wider systems, has not been published in the sources reviewed.
+          </p>
+        </section>
+
+        <section id="incident-mind-map" aria-labelledby="incident-mind-map-title">
+          <h2 id="incident-mind-map-title">Mind map: what the Canvas incident affected</h2>
+          <div aria-hidden="true" style="border:1px solid var(--border);background:var(--bg-2);border-radius:12px;padding:14px;">
+            <p style="text-align:center;font-weight:750;">Instructure Canvas incident</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px;">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Entry point</strong><br>Free-for-Teacher environment, per the company.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Data exposed</strong><br>Contact details, course and enrolment information, messages.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Not involved</strong><br>Passwords, dates of birth, government IDs, financial data.</div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><strong>Reader action</strong><br>Treat messages that mention the incident as possible phishing.</div>
+            </div>
+          </div>
+          <details><summary>Read the mind map as text</summary>
+            <ul>
+              <li>Entry point: the Free-for-Teacher environment, according to the company as reported.</li>
+              <li>Data exposed: usernames, email addresses, course names, enrolment information and messages.</li>
+              <li>Not involved, according to the company: passwords, dates of birth, government identifiers and financial information.</li>
+              <li>Reader action: verify any message that mentions the incident through your institution's official channel.</li>
+              <li>Still unknown: the real scale of the data taken and how the free tier connected to production data.</li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="what-information-accessed">
+          <h2>3. What Was Exposed, and What Was Not</h2>
+          <p>
+            The Department of Education alert and several universities describe the exposed data as usernames, email addresses, course names, enrolment information and messages (<a href="#src-ed">Src #3</a>). Some university pages also list student ID numbers, so the exact field list can differ between institutions. Check your own institution's notice.
+          </p>
+          <p>
+            The company said it found no evidence that passwords, dates of birth, government identifiers or financial information were involved, and that core learning data such as course content and submissions was not compromised.
+          </p>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+            <div>
+              <p style="margin:0 0 8px;font-weight:800;color:#DC2626;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Reported exposed</p>
+              <ul style="margin:0 0 0 18px;font-size:0.9rem;line-height:1.7;color:var(--ink-2);">
+                <li>Usernames and email addresses</li>
+                <li>Course names</li>
+                <li>Enrolment information</li>
+                <li>Messages sent within Canvas</li>
+              </ul>
+            </div>
+            <div>
+              <p style="margin:0 0 8px;font-weight:800;color:#16A34A;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;">Company says not involved</p>
+              <ul style="margin:0 0 0 18px;font-size:0.9rem;line-height:1.7;color:var(--ink-2);">
+                <li>Passwords and credentials</li>
+                <li>Dates of birth</li>
+                <li>Government identifiers</li>
+                <li>Financial information</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            Messages deserve special attention. A verified list of who studies where, in which course, and what they wrote to whom is raw material for convincing phishing, even without a single password.
+          </p>
+        </section>
+
+        <section id="attacker-claims">
+          <h2>4. The Attackers' Numbers Versus the Company's</h2>
+          <p>
+            ShinyHunters publicly claimed to have taken a very large volume of data. Reports repeat figures of roughly 275 million records, about 3.65 TB and thousands of institutions. <strong>These numbers come from the attackers and have not been confirmed by Instructure.</strong> They are included here only so readers recognise them when they appear elsewhere.
+          </p>
+          <p>
+            The distinction matters. Extortion groups gain leverage by sounding large. A responsible reading treats the claim as a claim and waits for the company's per-institution findings.
+          </p>
+          <div style="background:var(--bg-2);border-left:4px solid #2563EB;padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin:22px 0;">
+            <p style="font-size:1.0rem;font-weight:700;color:var(--ink);margin:0 0 8px;">Speculation Boundary</p>
+            <p style="margin:0;color:var(--ink-3);font-size:0.93rem;line-height:1.6;">This episode does not assert how many people were affected. No confirmed company figure was found in the sources reviewed.</p>
+          </div>
+        </section>
+
+        <section id="company-response">
+          <h2>5. How Did Instructure Respond, and Is Paying Ever Enough?</h2>
+          <p>
+            Based on the coverage, the response combined containment with a controversial settlement:
+          </p>
+          <ul style="margin-left:20px;line-height:1.8;font-size:0.95rem;color:var(--ink-2);">
+            <li>Revoking the actor's access and engaging outside forensic experts.</li>
+            <li>Notifying institutions and publishing incident updates.</li>
+            <li>Announcing an agreement with the attackers and receiving "shred logs" as proof of deletion.</li>
+          </ul>
+          <p>
+            Critics point out that proof of deletion rests on the word of the person who broke in. A <a href="#src-berkeley">UC Berkeley Law analysis</a> argues the arrangement provides no reliable assurance the data will not be misused. <a href="#src-cyberdive">Cybersecurity Dive</a> quotes experts who suggest the agreement resembles a ransom payment, a practice the FBI discourages, while Instructure has not confirmed a payment.
+          </p>
+        </section>
+
+        <section id="soc-lessons">
+          <h2>6. What Should SOC Analysts Learn From This Incident?</h2>
+          <p>
+            The lessons below are defensive ideas inspired by the reported scenario. They are <strong>not</strong> confirmed indicators of compromise from this incident.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:18px;margin:22px 0;">
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">1. Map What Free and Trial Tiers Can Reach</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Document every account type that can be created without verification, and trace what each can read or write. Surprises here are where intrusions start.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">2. Alert on Bulk Reads From Low-Trust Accounts</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Unusual volumes of user, enrolment or message lookups by new or unverified accounts deserve a rule of their own, with a clear owner.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #7C3AED;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">3. Hunt for Sibling Weaknesses After Every Fix</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The second intrusion on 7 May suggests that patching one path is not the same as removing the class of problem. After a fix, search for other paths with the same flaw.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">4. Watch Your Own Web Content</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Defaced login pages show attackers using customer-facing surfaces for pressure. Monitor key pages for unexpected changes and practise taking them down.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #16A34A;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">5. Plan the Extortion Playbook Before the Deadline</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Decide in advance who talks to attackers, who advises, which regulators and law enforcement to inform and what you will never agree to. Deadlines compress judgement.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="mitre-attck">
+          <h2>7. Mapping the Attack: MITRE ATT&amp;CK Considerations</h2>
+          <p>
+            Techniques should be mapped only where evidence supports them. Public reporting does not provide a full technique-level chain, so the list below is a set of candidates for investigators, not a finding.
+          </p>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:var(--r);padding:18px 20px;margin:20px 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+              <span style="font-family:var(--f-d);font-size:1.05rem;font-weight:800;color:var(--ink);">Candidate Techniques for Platform Intrusion and Extortion</span>
+              <a href="#src-mitre" class="src-cite">MITRE Enterprise [Src #4] ↗</a>
+            </div>
+            <ul style="margin-left:20px;font-size:0.9rem;line-height:1.6;color:var(--ink-2);margin-bottom:0;">
+              <li><strong>T1078 (Valid Accounts):</strong> use of legitimately created accounts to operate inside the platform, if confirmed.</li>
+              <li><strong>T1491.002 (Defacement: External Defacement):</strong> consistent with the reported changes to login pages.</li>
+              <li><strong>T1657 (Financial Theft):</strong> covers extortion, matching the deadline-driven demands described in coverage.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="what-remains-unknown">
+          <h2>8. What Remains Unknown? Separating Fact from Assumption</h2>
+          <div style="display:flex;flex-direction:column;gap:12px;margin:22px 0;">
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">How exactly did the free tier lead to wider access?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Coverage names the Free-for-Teacher environment as the route. The technical mechanism was not detailed in the sources reviewed.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">How many people and institutions are affected?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The 275 million and roughly 9,000 institution figures are attacker claims. Instructure has not confirmed them, and institution-specific findings have been delivered separately.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Was a ransom paid?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">The company announced an agreement and shred logs. Whether money changed hands has not been confirmed in the reporting reviewed.</p>
+            </div>
+            <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #D97706;border-radius:var(--r);padding:18px 20px;">
+              <h3 style="font-family:var(--f-d);font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--ink);">Can the data be considered gone?</h3>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-2);line-height:1.6;">Deletion is attested by the attacker. Independent assurance that no copies exist is not available.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="final-thoughts">
+          <h2>Final Thoughts: Every Door You Open for Growth Is a Door</h2>
+          <p>
+            The reported incident shows a pattern worth remembering. A convenient entry path, a fix that did not end the problem and a public deadline combined into a crisis for thousands of institutions that never touched the original flaw.
+          </p>
+          <p>
+            For any vendor, the takeaway is practical: treat free tiers and sandboxes as part of your production attack surface, and test the walls between them. For any customer, ask what your vendors hold about your people and how you would warn them.
+          </p>
+        </section>
+
+        <section id="defender-checklist">
+          <h2>Defender Checklist: Hardening Free Tiers and Vendor Relationships</h2>
+          <p>
+            Use this checklist to review how well your own organisation, as a vendor or as a customer, would stand up to a similar incident:
+          </p>
+
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin:20px 0;">
+            <div style="display:flex;flex-direction:column;gap:12px;" id="chkListContainer">
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>1. Decide which signup paths create accounts without identity or institution verification, and what those accounts can reach.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>2. Keep free, trial and sandbox tenants logically and operationally separate from production customer data, and test that separation.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>3. Treat a fix that closes one path as unproven until you have searched for sibling paths with the same weakness.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>4. Log and alert on unusual bulk reads of user, enrolment and messaging records, including from low-trust account types.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>5. Monitor your own login and landing pages for unauthorised content changes, and keep a rehearsed way to take them down fast.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>6. Prepare customer communications in advance, including what you will and will not ask recipients to do, to limit follow-on phishing.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>7. Agree in advance who may negotiate with an extortionist, with legal counsel and law enforcement guidance, and write the decision criteria down.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>8. As a customer institution, keep an up-to-date list of what each vendor stores about your people and who your contact is at that vendor.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>9. As a customer, warn staff and students that messages mentioning the incident are a likely phishing lure, and give them a verified place to check.</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--ink-2);cursor:pointer;">
+                <input type="checkbox" style="margin-top:3px;accent-color:#DC2626;">
+                <span>10. After any vendor incident, re-check the vendor's published updates on a schedule instead of relying on the first statement.</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SOURCES & REFERENCES SECTION -->
+        <section id="sources-and-references" style="margin-top:40px;border-top:1px solid var(--border);padding-top:24px;">
+          <h2>Sources &amp; Further Reading</h2>
+          <p style="font-size:0.92rem;color:var(--ink-3);">
+            Instructure's own incident page was not reachable during research, so company statements are cited through the outlets and government and university pages below. Check <em>instructure.com</em> for the authoritative current text.
+          </p>
+
+          <ul style="margin-left:20px;line-height:1.8;font-size:0.92rem;color:var(--ink-2);">
+            <li id="src-cyberdive" style="margin-top:14px;">
+              <strong>Cybersecurity Dive — <em>Canvas owner reaches “agreement” with threat actors after data breach</em> (May 2026):</strong><br>
+              Coverage of the agreement, the Free-for-Teacher entry point and expert views on payment.<br>
+              <a href="https://www.cybersecuritydive.com/news/canvas-agreement-threat-actors--ransomware/820084/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View Cybersecurity Dive report ↗</a>
+            </li>
+            <li id="src-helpnet" style="margin-top:14px;">
+              <strong>Help Net Security — <em>Instructure took a risky approach to recover stolen Canvas data</em> (12 May 2026):</strong><br>
+              Coverage of the agreement and its risks.<br>
+              <a href="https://www.helpnetsecurity.com/2026/05/12/instructure-canvas-data-breach-shinyhunters-agreement/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View Help Net Security report ↗</a>
+            </li>
+            <li id="src-ed" style="margin-top:14px;">
+              <strong>U.S. Department of Education, Federal Student Aid — <em>Technology Security Alert: Ongoing Cybersecurity Incident Involving Canvas</em> (12 May 2026, updated 29 May 2026):</strong><br>
+              Government alert describing the incident and exposed data types.<br>
+              <a href="https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-05-12/technology-security-alert-ongoing-cybersecurity-incident-involving-canvas-learning-management-system-updated-may-29-2026" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View the Department of Education alert ↗</a>
+            </li>
+            <li id="src-ihe" style="margin-top:14px;">
+              <strong>Inside Higher Ed — <em>Hackers Target Canvas—Again</em> (7 May 2026):</strong><br>
+              Report on the second wave of attacks.<br>
+              <a href="https://www.insidehighered.com/news/quick-takes/2026/05/07/hackers-target-canvas-again" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View Inside Higher Ed report ↗</a>
+            </li>
+            <li id="src-nbc" style="margin-top:14px;">
+              <strong>NBC News — <em>Deal reached with hackers to delete data stolen from the Canvas educational platform</em> (May 2026):</strong><br>
+              Reporting that the company gave no detail on payment.<br>
+              <a href="https://www.nbcnews.com/tech/tech-news/deal-reached-hackers-delete-data-stolen-canvas-educational-platform-rcna344693" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View NBC News report ↗</a>
+            </li>
+            <li id="src-berkeley" style="margin-top:14px;">
+              <strong>UC Berkeley Law, Center for Law &amp; Technology — <em>How the Instructure Canvas Breach Exposes Students and Faculty to Spear Phishing, Extortion, and Identity Fraud</em>:</strong><br>
+              Legal and risk analysis, including doubts about shred logs.<br>
+              <a href="https://www.law.berkeley.edu/research/bclt/bclt-legal-analysis/instructure-canvas-breach/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View the Berkeley Law analysis ↗</a>
+            </li>
+            <li id="src-princeton" style="margin-top:14px;">
+              <strong>Princeton University OIT — <em>Instructure Security Incident Update</em>:</strong><br>
+              Example of an institution relaying the vendor’s account of the data involved.<br>
+              <a href="https://oit.princeton.edu/instructure-security-incident-update" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View the Princeton update ↗</a>
+            </li>
+            <li id="src-mitre" style="margin-top:14px;">
+              <strong>MITRE ATT&amp;CK — <em>Enterprise Matrix</em>:</strong><br>
+              Reference for the candidate techniques discussed in section 7.<br>
+              <a href="https://attack.mitre.org/matrices/enterprise/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#1D4ED8;">View MITRE ATT&amp;CK Enterprise ↗</a>
+            </li>
+          </ul>
+
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-left:4px solid #DC2626;border-radius:var(--r);padding:18px 22px;margin-top:32px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span style="font-family:var(--f-d);font-size:0.78rem;font-weight:800;color:#DC2626;background:#FEE2E2;padding:3px 8px;border-radius:4px;text-transform:uppercase;">
+                Methodology &amp; Evidence Standard
+              </span>
+            </div>
+            <strong style="color:var(--ink);font-size:0.95rem;">Editorial &amp; Verification Note:</strong>
+            <p style="margin:8px 0 0;font-size:0.88rem;color:var(--ink-2);line-height:1.6;">
+              Evidence last reviewed on 10 December 2026. Confirmed details are attributed to the company as relayed by outlets, government and universities; attacker claims, defensive interpretation and candidate framework mappings are kept separate. Affected-person counts, the technical entry mechanism and whether a payment was made remain unconfirmed.
+            </p>
+            <p style="margin:8px 0 0;font-size:0.84rem;color:var(--ink-3);font-weight:700;">
+              Cyber Insight — Behind the Breach · Real incidents. Clear explanations. Practical security lessons.
+            </p>
+          </div>
+        </section>
+
+        <!-- EPISODE NAVIGATION CARD -->
+        <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin:36px 0;display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px;align-items:start;">
+          <div>
+            <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-4);">Previous Investigation</span>
+            <div style="font-family:var(--f-d);font-size:1.05rem;font-weight:800;color:var(--ink);margin-top:4px;">
+              <a href="behind-the-breach-05.html" style="color:var(--ink);text-decoration:none;">← Episode 05: 1Password GitHub Account Breach</a>
+            </div>
+            <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-3);">How one hijacked developer account reached source code and customer records while vaults stayed untouched.</p>
+          </div>
+          <div>
+            <a href="investigations.html" class="cta" style="background:#DC2626;color:white;padding:10px 18px;border-radius:var(--r-sm);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+              Series Hub &amp; Archive →
+            </a>
+          </div>
+        </div>
+
+                <!-- READER INTERACTION & FEEDBACK SECTION -->
+        <section class="feedback-section" id="feedback" aria-label="Reader feedback">
+          <div class="fb-header">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div class="fb-badge"><span>💬</span> Reader Discussion</div>
+              <button type="button" class="fb-theme-toggle" id="fbThemeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <span class="fb-theme-icon">🌙</span> <span class="fb-theme-text">Dark mode</span>
+              </button>
+            </div>
+            <h2 class="fb-title">Reader Feedback &amp; Discussion</h2>
+            <p class="fb-sub">Have an insight, perspective, or experience on developer-account security, CI/CD hardening, or incident response for SaaS vendors? Submit your thoughts below. Feedback prepares a private email draft directly to the author.</p>
+
+            <p style="font-size:0.86rem;color:var(--ink-3);margin-bottom:6px;">You can also <a href="mailto:sujampathirathnayaka@gmail.com" style="color:var(--ink);font-weight:600;text-decoration:underline;">email Poorna directly</a>.</p>
+            <p id="fbDraftNote" class="fb-draft-note">Your feedback stays private. Nothing is sent from this page automatically.</p>
+
+            <form id="fbForm" class="feedback-form">
+              <div class="fb-form-grid">
+                <div>
+                  <label for="fbName" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Your Name / Handle (optional)</label>
+                  <input type="text" id="fbName" class="fb-input" maxlength="100" autocomplete="name" placeholder="Security Professional / Reader" aria-describedby="fbDraftNote">
+                </div>
+                <div>
+                  <label for="fbCategory" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Topic</label>
+                  <select id="fbCategory" class="fb-input">
+                    <option value="Developer Account Security">Developer Account Security</option>
+                    <option value="CI/CD &amp; Source Code Protection">CI/CD &amp; Source Code Protection</option>
+                    <option value="Password Manager Trust">Password Manager Trust</option>
+                    <option value="SOC Detection &amp; Response">SOC Detection &amp; Response</option>
+                    <option value="Customer Communication">Customer Communication</option>
+                    <option value="Question">Question</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <label for="fbMessage" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Your Thoughts / Feedback</label>
+                <textarea id="fbMessage" class="fb-textarea" rows="4" required maxlength="2000" placeholder="What are your thoughts on securing free-tier signups and vendor platforms?" aria-describedby="fbDraftNote fbLimit"></textarea>
+                <p id="fbLimit" class="fb-draft-note" style="margin:4px 0 0;font-size:0.75rem;">Maximum 2,000 characters.</p>
+              </div>
+
+              <div class="fb-form-foot">
+                <button type="submit" class="fb-submit-btn">Submit Feedback →</button>
+                <button type="button" id="fbClear" class="fb-clear-btn">Clear Form</button>
+              </div>
+            </form>
+
+            <p id="fbStatus" role="status" aria-live="polite" style="font-size:0.88rem;color:var(--ink-2);margin:16px 0 10px;"></p>
+
+            <div id="fbEmailPreview" hidden style="margin-top:16px;padding:16px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-sm);">
+              <label for="fbEmailBody" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Email draft</label>
+              <textarea id="fbEmailBody" class="fb-textarea" readonly rows="8" style="margin-bottom:12px;"></textarea>
+              <div class="fb-form-foot">
+                <a id="fbEmailLink" class="au-btn pf" href="#">Open email app</a>
+                <button type="button" id="fbCopy" class="fb-submit-btn">Copy feedback</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip" id="about">
+    <div class="wrap">
+      <div class="about-in">
+        <div class="about-av" style="background:#DC2626;">PS</div>
+        <div class="about-info">
+          <h2 class="about-title">Poorna Sujampathi Rathnayaka</h2>
+          <p class="about-desc">
+            Investigative cybersecurity researcher and creator of <strong>Cyber Insight</strong>. 
+            I dissect real-world threat campaigns, runtime vulnerabilities, supply-chain failures, and identity attacks to explain what actually happened behind the headlines.
+          </p>
+        </div>
+        <div class="about-btns">
+          <a href="https://sujampathirathnayaka.com/" class="about-btn w" target="_blank" rel="noopener noreferrer">🌐 Portfolio</a>
+          <a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" class="about-btn li" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://www.youtube.com/@CyberPocket26" class="about-btn yt" target="_blank" rel="noopener noreferrer" style="background:#FF0000;color:#fff;border-color:#FF0000;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Cyber Pocket Shorts
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ci-footer">
+    <div class="ci-wrap">
+      <div class="ci-foot-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Cyber Insight home"><svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>
+          <p class="ci-foot-desc">An independent publication that explains online threats in plain language, for everyone.</p>
+        </div>
+        <div>
+          <p class="ci-foot-title">Explore</p>
+          <ul class="ci-foot-list">
+            <li><a href="series.html">All series</a></li>
+            <li><a href="episodes.html">Episode archive</a></li>
+            <li><a href="investigations.html">Investigations</a></li>
+            <li><a href="grc.html">Governance, risk and compliance</a></li>
+            <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
+            <li><a href="about.html">About the author</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ci-foot-title">Get in touch</p>
+          <ul class="ci-foot-list">
+            <li><a href="#feedback">Send feedback or questions</a></li>
+            <li><a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer">Cyber Pocket (YouTube Shorts) ↗</a></li>
+            <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
+            <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
+            <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ci-foot-base">
+        <p class="ci-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
+        <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">Light / dark</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="google_translate_element"></div>
+  <script src="js/cms.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
+  <script src="js/translator.js?v=14"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
