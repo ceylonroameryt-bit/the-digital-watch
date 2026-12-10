@@ -193,7 +193,7 @@ ${foot}
 
 /* ── Pieces ── */
 const art = (name, lazy = true) => `<div class="art" aria-hidden="true"><img src="assets/illustrations/${name}.svg" alt="" width="640" height="400"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`;
-const CASE_ART = { 1: 'case-mag', 2: 'case-asos', 3: 'case-php', 4: 'case-ai', 5: 'case-vault' };
+const CASE_ART = { 1: 'case-mag', 2: 'case-asos', 3: 'case-php', 4: 'case-ai', 5: 'case-vault', 6: 'case-classroom' };
 const thumb = (icon, tone, extra = '') => `<div class="thumb tone-${tone}" aria-hidden="true">${ic(icon)}${extra}</div>`;
 const metaLine = (e, withDate) => `<p class="meta">${withDate ? `<span>${ic('calendar')}${fmtDate(e.date)}</span>` : ''}<span>${ic('clock')}${e.min} min read</span></p>`;
 const searchText = (...parts) => esc(parts.join(' ').toLowerCase());
