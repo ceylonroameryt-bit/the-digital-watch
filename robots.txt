@@ -51,6 +51,7 @@ Allow: /playbook-monday-04.html
 Allow: /playbook-monday-03.html
 Allow: /playbook-monday-02.html
 Allow: /playbook-monday-01.html
+Allow: /threat-of-the-week-11.html
 Allow: /threat-of-the-week-10.html
 Allow: /threat-of-the-week-09.html
 Allow: /threat-of-the-week-08.html
