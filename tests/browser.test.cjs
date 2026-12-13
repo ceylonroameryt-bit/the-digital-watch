@@ -112,7 +112,7 @@ test('Chromium: search, filters, narrow layout, reactions, theme, feedback and m
     const select = document.querySelector('#fSeries');
     select.value = 'playbook-monday'; select.dispatchEvent(new Event('change', { bubbles: true }));
     return [total, visible()];
-  }), [60, 10]);
+  }), [61, 10]);
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
   await go('behind-the-breach-05.html');
   const result = await js(() => {

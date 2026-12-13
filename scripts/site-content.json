@@ -277,6 +277,14 @@
           "desc": "Credential stuffing takes usernames and passwords leaked from one site and tries them automatically on thousands of others. This season finale explains how it works, how it led to the 23andMe breach and a £2.31 million UK fine, the ATT&CK mapping, and the defences that make leaked passwords worthless.",
           "min": 9,
           "date": "2027-03-22"
+        },
+        {
+          "n": 11,
+          "file": "threat-of-the-week-11.html",
+          "title": "ClickFix: The Fake CAPTCHA That Asks You to Run the Attack Yourself",
+          "desc": "ClickFix pages show a fake human-verification check, copy a hidden command to your clipboard and ask you to paste it into Windows. This episode explains how the trick works, what Microsoft has documented, the ATT&CK mapping, and the defences that stop it.",
+          "min": 7,
+          "date": "2026-12-14"
         }
       ]
     },
