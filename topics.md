@@ -68,3 +68,7 @@ Five series, each with Season 1 = 10 episodes, played one series after another (
 - [x] [Tool Spotlight | Season 1 | Episode 8] Process Explorer and Autoruns for finding persistence
 - [x] [Tool Spotlight | Season 1 | Episode 9] OWASP ZAP for testing your own web app
 - [x] [Tool Spotlight | Season 1 | Episode 10] Wazuh: open-source monitoring for a small network
+
+## Series: Security in 5 Minutes (Season 2)
+
+- [x] [Security in 5 Minutes | Season 2 | Episode 1] ClickFix: when a fake "verify you are human" page asks you to paste a command (added by the Monday routine because the Season 1 queue was exhausted)

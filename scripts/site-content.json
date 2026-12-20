@@ -187,6 +187,14 @@
           "desc": "Travel is when devices get lost, stolen and connected to networks you know nothing about. Here is a realistic checklist for before you leave, at the airport and in the hotel, including what the public charging and hotel Wi-Fi warnings really mean.",
           "min": 8,
           "date": "2027-01-11"
+        },
+        {
+          "n": 11,
+          "file": "security-in-5-minutes-11.html",
+          "title": "ClickFix: When a Fake \u201cVerify You Are Human\u201d Page Asks You to Paste a Command",
+          "desc": "A fake CAPTCHA or error page tells you to copy, paste and run a command to \u201cfix\u201d it. Here is how the ClickFix trick works, what Microsoft has seen attackers deliver this way, and what to do in the moment.",
+          "min": 7,
+          "date": "2027-10-25"
         }
       ]
     },

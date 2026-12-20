@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7513183831923595" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>ClickFix: When a Fake “Verify You Are Human” Page Asks You to Paste a Command — Cyber Insight</title>
+  <meta name="description"
+    content="A fake CAPTCHA or error page tells you to copy, paste and run a command to “fix” it. That is ClickFix. Here is how the trick works, what Microsoft has seen attackers deliver this way, and what to do in the moment.">
+  <meta name="author" content="Poorna Sujampathi Rathnayaka">
+  <meta name="copyright" content="© 2026 Poorna Sujampathi Rathnayaka. All rights reserved.">
+  <link rel="author" href="https://sujampathirathnayaka.com/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ClickFix: When a Fake “Verify You Are Human” Page Asks You to Paste a Command — Cyber Insight">
+  <meta property="og:description"
+    content="A fake CAPTCHA or error page tells you to copy, paste and run a command to “fix” it. That is ClickFix. Here is how the trick works, what Microsoft has seen attackers deliver this way, and what to do in the moment.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "ClickFix: When a Fake “Verify You Are Human” Page Asks You to Paste a Command",
+    "description": "A fake CAPTCHA or error page tells you to copy, paste and run a command to “fix” it. That is ClickFix. Here is how the trick works, what Microsoft has seen attackers deliver this way, and what to do in the moment.",
+    "author": {
+      "@type": "Person",
+      "name": "Poorna Sujampathi Rathnayaka",
+      "url": "https://sujampathirathnayaka.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cyber Insight",
+      "url": "https://thecyberinsight.online/"
+    },
+    "datePublished": "2027-10-25",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "Security in 5 Minutes",
+      "url": "https://thecyberinsight.online/series.html#security-in-5-minutes"
+    },
+    "copyrightYear": 2027,
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Poorna Sujampathi Rathnayaka"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css?v=17">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/modern.css?v=17">
+  <link rel="stylesheet" href="styles/insight-article.css?v=2">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231D4ED8'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800' font-size='12'>CI</text></svg>">
+  <link rel="canonical" href="https://thecyberinsight.online/security-in-5-minutes-11.html">
+  <meta property="og:url" content="https://thecyberinsight.online/security-in-5-minutes-11.html">
+</head>
+
+<body data-page="series-article" data-ep="11" data-article-id="s5m-11">
+
+  <div id="reading-progress"></div>
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-in">
+      <a href="index.html" class="brand" aria-label="Cyber Insight home">
+        <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="brand-name">Cyber Insight</div>
+          <div class="brand-sub">Cybersecurity in Plain English</div>
+        </div>
+      </a>
+      <button class="m-btn" id="mBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li class="series-dropdown-wrapper">
+          <a href="series.html" class="series-dropdown-trigger" id="seriesDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+            <span>New Series</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="series-dropdown-menu" id="seriesDropdownMenu" role="menu" aria-labelledby="seriesDropdownTrigger">
+            <div class="series-dropdown-grid">
+              <div class="series-drop-card">
+                <div class="series-drop-header">
+                  <span class="series-drop-pill">10-Part Curriculum</span>
+                  <h4 class="series-drop-name">Cybersecurity for Everyone</h4>
+                  <p class="series-drop-desc">Plain-language guides cutting through technical jargon to explain real-world threats.</p>
+                </div>
+                <ul class="series-drop-list">
+                  <li><a href="article.html"><span class="ep-num-pill">01</span> Can You Still Trust What You See &amp; Hear?</a></li>
+                  <li><a href="article-02.html"><span class="ep-num-pill">02</span> Someone Has Your Email. Now What?</a></li>
+                  <li><a href="article-03.html"><span class="ep-num-pill">03</span> I Clicked a Phishing Link. What to Do?</a></li>
+                  <li><a href="article-04.html"><span class="ep-num-pill">04</span> Your Session Was Stolen.</a></li>
+                  <li><a href="article-05.html"><span class="ep-num-pill">05</span> Why the Padlock Doesn't Mean Safe</a></li>
+                  <li><a href="article-06.html"><span class="ep-num-pill">06</span> Are Passkeys Killing Passwords?</a></li>
+                  <li><a href="article-07.html"><span class="ep-num-pill">07</span> The Fake Recruiter in Your LinkedIn</a></li>
+                  <li><a href="article-08.html"><span class="ep-num-pill">08</span> What a Scammer Learns in 10 Minutes</a></li>
+                  <li><a href="article-09.html"><span class="ep-num-pill">09</span> Your Bank Is Calling. Or Is It?</a></li>
+                  <li><a href="article-10.html"><span class="ep-num-pill">10</span> What Happens to Your Information After a Breach?</a></li>
+                </ul>
+                <div class="series-drop-footer">
+                  <a href="series.html#cybersecurity-for-everyone" class="series-drop-hub-link">View Full 10-Episode Hub →</a>
+                </div>
+              </div>
+              <div class="series-drop-card accent">
+                <div class="series-drop-header">
+                  <span class="series-drop-pill green">Zero-Trust Cases</span>
+                  <h4 class="series-drop-name">Behind the Breach</h4>
+                  <p class="series-drop-desc">Technical post-mortems investigating real enterprise intrusions and token theft.</p>
+                </div>
+                <ul class="series-drop-list">
+                  <li><a href="behind-the-breach-01.html"><span class="ep-num-pill red">MAG</span> Manchester Airports Group</a></li>
+                  <li><a href="behind-the-breach-02.html"><span class="ep-num-pill red">ASOS</span> ASOS Customer Data Breach</a></li>
+                  <li><a href="behind-the-breach-03.html"><span class="ep-num-pill red">PHP</span> PHP2Shell RCE Vulnerabilities</a></li>
+                  <li><a href="behind-the-breach-04.html"><span class="ep-num-pill red">ANTH</span> Anthropic Third-Party Breach</a></li>
+                  <li><a href="behind-the-breach-05.html"><span class="ep-num-pill red">1PW</span> 1Password GitHub Account Breach</a></li>
+                </ul>
+                <div class="series-drop-footer">
+                  <a href="investigations.html" class="series-drop-hub-link">View Investigations Archive →</a>
+                </div>
+              </div>
+            </div>
+            <div class="series-drop-season"><div class="series-drop-season-head"><span class="series-drop-pill">New · Season 1</span><a href="series.html" class="series-drop-season-all">All 5 series →</a></div><ul class="series-drop-season-list"><li><a href="series.html#security-in-5-minutes">Security in 5 Minutes</a></li><li><a href="series.html#threat-of-the-week">Threat of the Week</a></li><li><a href="series.html#playbook-monday">Playbook Monday</a></li><li><a href="series.html#myth-vs-reality">Myth vs Reality</a></li><li><a href="series.html#tool-spotlight">Tool Spotlight</a></li></ul></div>
+            <div class="series-drop-banner">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span style="font-size:.82rem;font-weight:700;color:var(--ink);"><strong>Cyber Pocket:</strong> 30-Second Security Shorts on YouTube</span>
+              </div>
+              <a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer" style="font-size:.8rem;font-weight:800;color:#DC2626;text-decoration:none;white-space:nowrap;">Watch Shorts →</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="grc.html">GRC</a></li>
+        <li><a href="investigations.html">Investigations</a></li>
+        <li><a href="shorts.html">Shorts</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="search.html" class="nav-search" aria-label="Search Cyber Insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
+        <li><a href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" class="cta" target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <div class="art-hero">
+    <div class="wrap">
+      <div class="art-hero-in">
+
+        <div>
+          <div class="art-series-banner">
+            <div class="art-series-info">
+              <span class="art-series-tag" style="background:#2A52EE;">Season 2</span>
+              <span>Part of <strong>Security in 5 Minutes</strong> · Season 2 · Episode 1</span>
+            </div>
+            <a href="series.html#security-in-5-minutes" class="art-series-link">View all 11 episodes →</a>
+          </div>
+
+          <nav class="bc" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="bc-sep">›</span>
+            <a href="series.html#security-in-5-minutes">Series: Security in 5 Minutes</a>
+            <span class="bc-sep">›</span>
+            <span aria-current="page">Season 2 · Episode 1</span>
+          </nav>
+
+          <div class="art-meta">
+            <span class="art-cat" style="color:#2A52EE;">Security in 5 Minutes · S2 Episode 1</span>
+            <span class="art-dot">·</span>
+            <span>ClickFix · Social Engineering · Fake CAPTCHA · Windows</span>
+            <span class="art-dot">·</span>
+            <span>October 25, 2027</span>
+            <span class="art-dot">·</span>
+            <span>7 min read</span>
+          </div>
+
+          <h1 class="art-h1">ClickFix: When a Fake “Verify You Are Human” Page Asks You to Paste a Command</h1>
+
+          <div class="art-byline">
+            <div class="art-av" style="background:#2A52EE;">PS</div>
+            <div>
+              <div class="art-aname">Poorna Sujampathi Rathnayaka</div>
+              <div class="art-arole">Writer · Cyber Insight · Security in 5 Minutes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-hero-svg" style="background:#E3EAFF;">
+          <svg viewBox="0 0 320 240" width="320" height="240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="262" cy="101" r="72" fill="#2A52EE" opacity=".10" />
+            <circle cx="262" cy="101" r="48" fill="#2A52EE" opacity=".14" />
+            <rect x="26" y="43" width="179" height="149" rx="14" fill="#FFFFFF" stroke="#2A52EE" stroke-width="2" />
+            <text x="42" y="86" fill="#2A52EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.0" font-weight="700" letter-spacing=".06em">SECURITY IN 5 MINUTES</text>
+            <text x="42" y="144" fill="#111B3A" font-family="Space Grotesk, system-ui, sans-serif" font-size="40.8" font-weight="800">ClickFix</text>
+            <text x="42" y="173" fill="#5F6A8C" font-family="system-ui, sans-serif" font-size="12.0" font-weight="700">SEASON 2 · EPISODE 1</text>
+            <text x="262" y="120" text-anchor="middle" fill="#2A52EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="38.4" font-weight="800">11</text>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE BODY -->
+  <div class="art-layout">
+
+    <div class="art-center">
+
+      <div class="art-action-strip">
+        <div class="art-act-left">
+          <span class="chip" style="background:#E3EAFF;color:#2A52EE;border-color:#2A52EE;font-weight:700;">Security in 5 Minutes · S2 Ep 1</span>
+          <span class="chip">ClickFix</span>
+          <span class="chip">Social Engineering</span>
+          <span class="chip">Fake CAPTCHA</span>
+          <span class="chip">Windows</span>
+          <span style="font-size:.78rem;color:var(--ink-4);margin-left:4px;">· 7 min read</span>
+        </div>
+        <div class="art-act-right">
+          <button class="art-act-btn btn-like" title="Like this article" aria-label="Like article">
+            <span class="like-heart">🤍</span> Like <span class="art-act-cnt like-count">0</span>
+          </button>
+          <button class="art-act-btn btn-clap" title="Applaud this article" aria-label="Clap for article">
+            <span>👏</span> Clap <span class="art-act-cnt clap-count">0</span>
+          </button>
+          <a href="#feedback" class="art-act-btn" title="Jump to Feedback">
+            <span>💬</span> Feedback
+          </a>
+          <button class="art-act-btn" onclick="copyLink()" title="Copy article link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-row" aria-label="Key statistics">
+        <div class="stat-c">
+          <div class="stat-n">Thousands</div>
+          <div class="stat-l">Devices targeted every day</div>
+          <div class="stat-s">Microsoft’s August 2025 analysis said ClickFix campaigns were targeting thousands of enterprise and end-user devices globally each day</div>
+        </div>
+        <div class="stat-c">
+          <div class="stat-n">3 places</div>
+          <div class="stat-l">Where you are told to paste</div>
+          <div class="stat-s">Microsoft lists the Windows Run dialog, Windows Terminal and PowerShell as the usual destinations</div>
+        </div>
+        <div class="stat-c">
+          <div class="stat-n">$200–$1,500</div>
+          <div class="stat-l">Monthly price of a ClickFix kit</div>
+          <div class="stat-s">Microsoft reports that builders are sold on hacker forums, with subscriptions priced in that range per month</div>
+        </div>
+      </div>
+
+
+      <div class="art-text">
+
+        <p class="lead-p">
+          <em>A web page tells you to prove you are human by pressing a few keys and pasting something. It looks like every other CAPTCHA you have seen, except that this one asks you to run a command yourself. That request is the whole attack.</em>
+        </p>
+
+        <p>
+          Security in 5 Minutes returns for a second season with a threat that depends on one thing: getting you to do the attacker’s work for them. It is usually called ClickFix. Microsoft’s threat intelligence team describes it as a social engineering technique that tricks people into running malicious commands on their own devices.
+        </p>
+
+        <p>
+          Because you start the command, the usual defences have less to catch. There is no suspicious attachment to scan and no file to download. The “installer” is a line of text that you were asked to paste.
+        </p>
+
+        <div class="pq">
+          No genuine CAPTCHA, error page or browser warning will ever ask you to open the Run box or a terminal and paste something.
+        </div>
+
+        <!-- SECTION 1 -->
+        <h2 id="sec-how">1. How the Trick Works</h2>
+
+        <p>
+          Microsoft’s August 2025 analysis breaks a typical ClickFix attack into a handful of steps:
+        </p>
+
+        <ol>
+          <li><strong>The lure.</strong> You reach a fake page through a phishing email, a malicious advert or a website that has been compromised.</li>
+          <li><strong>The fake check.</strong> The page imitates a CAPTCHA, a Cloudflare-style “verify you are human” box, or an error message.</li>
+          <li><strong>The silent copy.</strong> When you click, the page quietly places a malicious command on your clipboard. You never see it being copied.</li>
+          <li><strong>The instruction.</strong> The page tells you to paste and run the command in the Windows Run dialog, Windows Terminal or PowerShell.</li>
+          <li><strong>The payload.</strong> The command downloads the first stage of the malware, often using tools that already ship with Windows, such as PowerShell. Microsoft notes that many of these payloads run in memory and are rarely written to disk.</li>
+        </ol>
+
+        <p>
+          The reason it works is ordinary human behaviour. We click through verification boxes without reading them, and we follow numbered instructions when something appears to be broken.
+        </p>
+
+        <!-- SECTION 2 -->
+        <h2 id="sec-seen">2. What Attackers Deliver This Way</h2>
+
+        <p>
+          Microsoft said in August 2025 that ClickFix campaigns were targeting thousands of enterprise and end-user devices around the world every day. Its Defender Experts team also reported seeing thousands of devices a month affected in early 2025. The same report names a range of final payloads, including:
+        </p>
+
+        <ul>
+          <li><strong>Information stealers</strong> such as Lumma Stealer, which Microsoft described as the most prolific ClickFix payload, along with Lampion and Atomic macOS Stealer.</li>
+          <li><strong>Remote access tools</strong> such as Xworm, AsyncRAT, NetSupport and ScreenConnect.</li>
+          <li><strong>Loaders</strong> such as Latrodectus, MintsLoader and DarkGate.</li>
+        </ul>
+
+        <p>
+          Microsoft also reports that ClickFix “builders” are sold on hacker forums, with subscriptions priced between US$200 and US$1,500 a month. It notes that some attackers have targeted macOS users too, so this is not only a Windows problem.
+        </p>
+
+        <h3>The trick keeps changing</h3>
+
+        <p>
+          Two later Microsoft write-ups show how the instruction changes while the idea stays the same:
+        </p>
+
+        <ul>
+          <li><strong>CrashFix (February 2026).</strong> Victims who searched for an ad blocker and clicked an advert were sent to a browser extension that impersonated a legitimate one. After a delay, it deliberately crashed the browser and showed a fake warning telling the user to paste a command into the Run dialog to “fix” it. Microsoft says the chain ended in a Python-based remote access trojan, and that only domain-joined (work) machines received later payloads.</li>
+          <li><strong>TerminalFix (August 2026).</strong> Compromised websites showed a fake Cloudflare Turnstile “verify you are human” box. Instead of the Run dialog, the page told victims to open Windows Terminal or PowerShell and paste the command. Microsoft says the chain set up persistence and a reverse tunnel into the victim’s network, although it did not observe what operators did afterwards.</li>
+        </ul>
+
+        <p>
+          The lesson is not to memorise a particular key combination. A rule that only forbids the Run box can be sidestepped by a page that names a different tool. The safer rule is the broader one: never paste a command that a web page gave you unless you understand it and asked for it.
+        </p>
+
+        <!-- SECTION 3 -->
+        <h2 id="sec-moment">3. What to Do in the Moment</h2>
+
+        <ol>
+          <li><strong>Stop at the instruction.</strong> If a page asks you to press keys, open Run, a terminal or PowerShell, or paste anything, close the tab. A real verification box only needs a click.</li>
+          <li><strong>Do not “just look” at what you pasted.</strong> If you have not yet pressed Enter, clear the clipboard by copying any ordinary word, then close the page.</li>
+          <li><strong>If you already ran it, act as though the device is compromised.</strong> Disconnect it from the network, and from a different, clean device change the passwords for your email and main accounts. Then sign out of other sessions.</li>
+          <li><strong>Tell your IT or security contact straight away</strong> if it is a work device. Microsoft’s TerminalFix advice for organisations is to treat an affected machine as a pivot point into the network and to prioritise credential rotation, including administrator accounts if the machine was domain-joined.</li>
+        </ol>
+
+        <p>
+          Steps 2 to 4 are practical response guidance rather than something taken from one source. For a full account-recovery routine, see <a href="security-in-5-minutes-09.html">Episode 09</a> on what to change after a breach.
+        </p>
+
+        <!-- SECTION 4 -->
+        <h2 id="sec-teams">4. For Small Teams and Administrators</h2>
+
+        <p>
+          Microsoft’s recommendations for organisations include these controls:
+        </p>
+
+        <ul>
+          <li>Disable the Run dialog through Group Policy where it is not needed, and use application control to limit what can be launched.</li>
+          <li>Configure Windows Terminal to warn when a user pastes multiple lines.</li>
+          <li>Turn on PowerShell script block logging and use restrictive execution policies such as AllSigned or RemoteSigned.</li>
+          <li>Enable network protection, web protection and cloud-delivered protection in Defender, and use the attack surface reduction rules Microsoft lists for obfuscated scripts and unrecognised executables.</li>
+          <li>Train people to recognise the pattern, with this one sentence at the centre: a verification page never asks you to paste a command.</li>
+        </ul>
+
+        <p>
+          These are Microsoft product recommendations. If you use other endpoint tools, look for the equivalent settings rather than assuming the names match.
+        </p>
+
+        <!-- FINAL THOUGHTS -->
+        <h2 id="sec-final-thoughts">Final Thoughts</h2>
+
+        <p>
+          ClickFix is a reminder that the most reliable security control is often a short rule people can remember under pressure. You do not need to understand PowerShell to follow this one.
+        </p>
+
+        <div class="pq">
+          If a web page tells you to paste a command, the page is the attack. Close it.
+        </div>
+
+        <!-- SOURCES -->
+        <h2 id="sec-resources">Sources and Further Reading</h2>
+
+        <ul>
+          <li><a href="https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/" target="_blank" rel="noopener noreferrer">Microsoft Security Blog: Think before you Click(Fix): Analyzing the ClickFix social engineering technique (21 August 2025)</a></li>
+          <li><a href="https://www.microsoft.com/en-us/security/blog/2026/02/05/clickfix-variant-crashfix-deploying-python-rat-trojan" target="_blank" rel="noopener noreferrer">Microsoft Security Blog: ClickFix variant “CrashFix” deploying Python RAT trojan (5 February 2026)</a></li>
+          <li><a href="https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion" target="_blank" rel="noopener noreferrer">Microsoft Security Blog: TerminalFix campaign deploys reverse tunnel through multistage intrusion (28 August 2026)</a></li>
+        </ul>
+
+        <div style="text-align:center;margin:32px 0 16px;font-style:italic;color:var(--ink-3);font-size:.95rem;">
+          <p style="margin:0 0 4px;font-weight:700;">Cyber Insight | Security in 5 Minutes · Season 2</p>
+          <p style="margin:0;">Making cybersecurity easier to understand, one issue at a time.</p>
+        </div>
+
+
+      </div><!-- /art-text -->
+
+      <div class="series-curriculum-box" id="series-curriculum">
+        <div class="series-curriculum-header">
+          <span class="series-curriculum-tag" style="background:#2A52EE;">Seasons 1–2</span>
+          <h3 class="series-curriculum-title">Security in 5 Minutes · All 11 Episodes</h3>
+          <p class="series-curriculum-desc">Practical how-tos you can finish in one sitting.</p>
+        </div>
+        <div class="series-nav-grid">
+          <a href="security-in-5-minutes-01.html" class="series-nav-item">
+            <span class="series-nav-num">01</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Passkeys vs. SMS and authenticator codes: what to switch to first</span>
+              <span class="series-nav-tag">Episode 01 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-02.html" class="series-nav-item">
+            <span class="series-nav-num">02</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Securing your home router</span>
+              <span class="series-nav-tag">Episode 02 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-03.html" class="series-nav-item">
+            <span class="series-nav-num">03</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Password managers: choosing one and migrating safely</span>
+              <span class="series-nav-tag">Episode 03 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-04.html" class="series-nav-item">
+            <span class="series-nav-num">04</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Backups that survive ransomware (3-2-1-1-0)</span>
+              <span class="series-nav-tag">Episode 04 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-05.html" class="series-nav-item">
+            <span class="series-nav-num">05</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Reading a suspicious email: headers, links, attachments</span>
+              <span class="series-nav-tag">Episode 05 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-06.html" class="series-nav-item">
+            <span class="series-nav-num">06</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Locking down your Google or Microsoft account</span>
+              <span class="series-nav-tag">Episode 06 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-07.html" class="series-nav-item">
+            <span class="series-nav-num">07</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Protecting your phone number from SIM swapping</span>
+              <span class="series-nav-tag">Episode 07 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-08.html" class="series-nav-item">
+            <span class="series-nav-num">08</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Turning on automatic updates everywhere (and what to check)</span>
+              <span class="series-nav-tag">Episode 08 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-09.html" class="series-nav-item">
+            <span class="series-nav-num">09</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">After a breach: the first five things to change</span>
+              <span class="series-nav-tag">Episode 09 · Published</span>
+            </div>
+          </a>
+          <a href="security-in-5-minutes-10.html" class="series-nav-item">
+            <span class="series-nav-num">10</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">Safe travel: laptops, phones and hotel Wi-Fi</span>
+              <span class="series-nav-tag">Episode 10 · Published</span>
+            </div>
+          </a>
+          <div class="series-nav-item active" aria-current="page">
+            <span class="series-nav-num">11</span>
+            <div class="series-nav-info">
+              <span class="series-nav-item-title">ClickFix: when a fake “verify you are human” page asks you to paste a command</span>
+              <span class="series-nav-tag">Season 2 · Episode 1 · Now reading</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="related">
+        <div class="sec-h" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="sec-lbl" style="color:#2A52EE;">Security in 5 Minutes</span>
+            <div style="font-family:var(--f-d);font-size:1.15rem;font-weight:800;color:var(--ink);margin-top:4px;">Keep reading</div>
+          </div>
+          <a href="series.html#security-in-5-minutes" style="font-size:.82rem;font-weight:700;color:#2A52EE;text-decoration:none;">View all 11 episodes →</a>
+        </div>
+        <div class="rel-grid">
+          <a href="security-in-5-minutes-10.html" class="art-card" style="text-decoration:none;display:flex;flex-direction:column;">
+            <div class="card-svg" style="background:#E3EAFF;">
+              <svg viewBox="0 0 240 140" width="240" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="197" cy="59" r="42" fill="#2A52EE" opacity=".10" />
+            <circle cx="197" cy="59" r="28" fill="#2A52EE" opacity=".14" />
+            <rect x="19" y="25" width="134" height="87" rx="14" fill="#FFFFFF" stroke="#2A52EE" stroke-width="2" />
+            <text x="31" y="50" fill="#2A52EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="6.4" font-weight="700" letter-spacing=".06em">SECURITY IN 5 MINUTES</text>
+            <text x="31" y="84" fill="#111B3A" font-family="Space Grotesk, system-ui, sans-serif" font-size="23.8" font-weight="800">Ep 10</text>
+            <text x="31" y="101" fill="#5F6A8C" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700">SEASON 1 · EPISODE 10</text>
+            <text x="197" y="70" text-anchor="middle" fill="#2A52EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="22.4" font-weight="800">10</text>
+          </svg>
+              <span class="card-svg-label" style="background:#FFFFFF;color:#2A52EE;border-color:#2A52EE;">← Previous · Ep 10</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-h3">Safe travel: laptops, phones and hotel Wi-Fi</h3>
+              <div class="card-foot"><span>Security in 5 Minutes</span><span style="color:#2A52EE;font-weight:700;">Read Ep 10 →</span></div>
+            </div>
+          </a>
+          <a href="series.html#security-in-5-minutes" class="art-card" style="text-decoration:none;display:flex;flex-direction:column;">
+            <div class="card-svg" style="background:#E3EAFF;">
+              <svg viewBox="0 0 240 140" width="240" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="197" cy="59" r="42" fill="#2A52EE" opacity=".10" />
+            <circle cx="197" cy="59" r="28" fill="#2A52EE" opacity=".14" />
+            <rect x="19" y="25" width="134" height="87" rx="14" fill="#FFFFFF" stroke="#2A52EE" stroke-width="2" />
+            <text x="31" y="50" fill="#2A52EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="6.4" font-weight="700" letter-spacing=".06em">SECURITY IN 5 MINUTES</text>
+            <text x="31" y="84" fill="#111B3A" font-family="Space Grotesk, system-ui, sans-serif" font-size="23.8" font-weight="800">All eps</text>
+            <text x="31" y="101" fill="#5F6A8C" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700">SEASON 2 · EPISODE 1</text>
+            <text x="197" y="70" text-anchor="middle" fill="#2A52EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="22.4" font-weight="800">11</text>
+          </svg>
+              <span class="card-svg-label" style="background:#FFFFFF;color:#2A52EE;border-color:#2A52EE;">All 11 episodes</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-h3">Security in 5 Minutes</h3>
+              <p class="card-ex">Practical how-tos you can finish in one sitting.</p>
+              <div class="card-foot"><span>Series hub</span><span style="color:#2A52EE;font-weight:700;">See all →</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+
+      <!-- FEEDBACK SECTION -->
+      <section class="feedback-section" id="feedback" aria-label="Reader feedback">
+        <div class="fb-header">
+          <h2 class="fb-title">Send feedback to Poorna</h2>
+          <p class="fb-sub">Have a question or a suggestion? Prepare an email below. Feedback is private and is sent only when you press Send in your email app.</p>
+          <p class="fb-sub">Likes and claps are your personal reactions on this device.</p>
+        </div>
+        <div class="fb-form-box">
+          <p>You can also <a href="mailto:sujampathirathnayaka@gmail.com">email Poorna directly</a>.</p>
+          <p id="fbDraftNote" class="fb-draft-note">Your feedback stays private. Nothing is sent from this page automatically.</p>
+          <form id="fbForm" hidden>
+            <label for="fbName">Name (optional)</label>
+            <input class="fb-input" id="fbName" maxlength="100" autocomplete="name" aria-describedby="fbDraftNote">
+            <label for="fbCategory">Feedback category</label>
+            <select class="fb-input" id="fbCategory">
+              <option>General feedback</option><option>Question</option><option>Correction</option><option>Topic suggestion</option>
+            </select>
+            <label for="fbMessage">Your feedback</label>
+            <textarea class="fb-textarea" id="fbMessage" aria-describedby="fbDraftNote fbLimit" required maxlength="2000" placeholder="Share your question or suggestion..."></textarea>
+            <p id="fbLimit" class="fb-draft-note">Maximum 2,000 characters.</p>
+            <div class="fb-form-foot">
+              <button type="submit" class="fb-submit-btn">Prepare email</button>
+              <button type="button" class="fb-clear-btn" id="fbClear">Clear draft</button>
+            </div>
+          </form>
+          <div id="fbEmailPreview" class="fb-preview" hidden>
+            <p id="fbStatus" class="fb-status" role="status">Prepared. Review and send:</p>
+            <a id="fbEmailLink" class="fb-email-link" href="#" target="_blank" rel="noopener noreferrer">Open email app</a>
+            <div class="fb-preview-field">
+              <label for="fbEmailTo">To</label>
+              <input id="fbEmailTo" class="fb-input" readonly value="sujampathirathnayaka@gmail.com">
+            </div>
+            <div class="fb-preview-field">
+              <label for="fbEmailSubject">Subject</label>
+              <input id="fbEmailSubject" class="fb-input" readonly>
+            </div>
+            <div class="fb-preview-field">
+              <label for="fbEmailBody">Body</label>
+              <textarea id="fbEmailBody" class="fb-textarea" readonly rows="8"></textarea>
+            </div>
+            <button type="button" class="fb-copy-btn" id="fbCopy">Copy feedback</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Author card -->
+      <div class="auth-card" id="about">
+        <div class="auth-top">
+          <div class="auth-av">PS</div>
+          <div>
+            <div class="auth-name">Poorna Sujampathi Rathnayaka</div>
+            <div class="auth-role">Writer · Cyber Insight · Digital Literacy</div>
+          </div>
+        </div>
+        <div class="auth-body">
+          <p class="auth-desc">I started Cyber Insight because everywhere online people only talk about cybersecurity in technical terms — and most people are left without a proper understanding of how the digital world works. I work in cybersecurity, but I write here for everyone. No jargon. Just clear, honest explanations.</p>
+          <div class="auth-links">
+            <a href="https://sujampathirathnayaka.com/" class="au-btn pf" target="_blank" rel="noopener noreferrer">🌐 Portfolio</a>
+            <a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" class="au-btn li" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/sujampathi" class="au-btn gh" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.youtube.com/@CyberPocket26" class="au-btn yt" target="_blank" rel="noopener noreferrer" title="Subscribe to Cyber Pocket on YouTube Shorts">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              Cyber Pocket
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      </div><!-- /art-center -->
+
+  </div><!-- /art-layout -->
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <aside class="floating-dock" aria-label="Reading Controls">
+    <button class="dock-btn btn-like" aria-label="Like article">
+      <span class="dock-emoji like-heart">🤍</span>
+      <span class="dock-count like-count">0</span>
+    </button>
+    <button class="dock-btn btn-clap" aria-label="Applaud research">
+      <span class="dock-emoji">👏</span>
+      <span class="dock-count clap-count">0</span>
+    </button>
+    <div class="dock-sep"></div>
+    <a href="#feedback" class="dock-btn" aria-label="Jump to discussion">
+      <svg class="dock-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span class="dock-label">Feedback</span>
+    </a>
+    <button class="dock-btn btn-share" onclick="copyLink()" aria-label="Copy link">
+      <svg class="dock-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+      <span class="dock-label">Share</span>
+    </button>
+    <div class="dock-sep"></div>
+    <a href="#series-curriculum" class="dock-series-pill" title="Series: Security in 5 Minutes">
+      <span class="dock-pulse"></span>
+      Season 2 · Ep 1
+    </a>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="ci-footer">
+    <div class="ci-wrap">
+      <div class="ci-foot-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Cyber Insight home"><svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>
+          <p class="ci-foot-desc">An independent publication that explains online threats in plain language, for everyone.</p>
+        </div>
+        <div>
+          <p class="ci-foot-title">Explore</p>
+          <ul class="ci-foot-list">
+            <li><a href="series.html">All series</a></li>
+            <li><a href="episodes.html">Episode archive</a></li>
+            <li><a href="investigations.html">Investigations</a></li>
+            <li><a href="grc.html">Governance, risk and compliance</a></li>
+            <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
+            <li><a href="about.html">About the author</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ci-foot-title">Get in touch</p>
+          <ul class="ci-foot-list">
+            <li><a href="#feedback">Send feedback or questions</a></li>
+            <li><a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer">Cyber Pocket (YouTube Shorts) ↗</a></li>
+            <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
+            <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
+            <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ci-foot-base">
+        <p class="ci-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
+        <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">Light / dark</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="google_translate_element"></div>
+
+  <script src="js/cms.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+  <script src="js/translator.js?v=16"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
