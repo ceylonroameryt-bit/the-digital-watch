@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const content = JSON.parse(await readFile(new URL('scripts/site-content.json', root), 'utf8'));
 const { series, investigations, shorts } = content;
+const news = JSON.parse(await readFile(new URL('scripts/news-content.json', root), 'utf8'));
 const SITE = 'https://thecyberinsight.online/';
 const YT = 'https://www.youtube.com/@CyberPocket26';
 const V = '3';
@@ -72,7 +73,7 @@ const allEpisodes = series.flatMap(s => s.eps.map(e => ({ ...e, series: s })));
 const latest = series[0].eps[9];
 
 /* ── Shared chrome ── */
-const NAV = [['index.html', 'Home', 'home'], ['series.html', 'New Series', 'series'], ['grc.html', 'GRC', 'grc'], ['investigations.html', 'Investigations', 'investigations'], ['shorts.html', 'Shorts', 'shorts'], ['about.html', 'About', 'about']];
+const NAV = [['index.html', 'Home', 'home'], ['news.html', 'News', 'news'], ['series.html', 'New Series', 'series'], ['grc.html', 'GRC', 'grc'], ['investigations.html', 'Investigations', 'investigations'], ['shorts.html', 'Shorts', 'shorts'], ['about.html', 'About', 'about']];
 const logo = `<svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.5v8.2c0 8-5 14.2-12 17.3C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const brand = `<a class="brand" href="index.html" aria-label="Cyber Insight home">${logo}<span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>`;
 
@@ -116,6 +117,7 @@ const footer = () => `<footer class="site-footer">
         <ul class="foot-list">
           <li><a href="series.html">All series</a></li>
           <li><a href="episodes.html">Episode archive</a></li>
+          <li><a href="news.html">Latest news</a></li>
           <li><a href="investigations.html">Investigations</a></li>
           <li><a href="grc.html">Governance, risk and compliance</a></li>
           <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
@@ -191,6 +193,13 @@ ${foot}
 `;
 }
 
+const newsCount = news.groups.reduce((sum, group) => sum + group.articles.length, 0);
+const newsGroup = id => news.groups.find(group => group.id === id);
+const newsRows = group => `<ul class="news-list">${group.articles.map(a => `<li class="news-card"><p class="news-meta">${fmtDate(news.date)} · ${esc(group.name)}</p><h3><a href="${a.file}">${esc(a.title)}</a></h3><p>${esc(a.facts)}</p><a class="news-read" href="${a.file}" aria-label="Read: ${esc(a.title)}">Read brief and evidence ${ic('arrow')}</a></li>`).join('')}</ul>`;
+const newsSection = (id, title = 'Latest news') => { const group = newsGroup(id); return `<section class="news-section" aria-labelledby="news-${id}-title"><div class="section-head"><h2 id="news-${id}-title">${esc(title)}</h2><a class="link-more" href="news.html#${id}">News edition ${ic('arrow')}</a></div>${newsRows(group)}</section>`; };
+const newsPage = () => page({file:'news.html', key:'news', title:'Cybersecurity news · 24 December 2026 — Cyber Insight', description:'45 source-backed cybersecurity news briefs, investigations, defensive guides and tool updates.', main:`<div class="wrap"><header class="page-hero news-hero"><p class="news-meta"><time datetime="${news.date}">${fmtDate(news.date)}</time> · December edition</p><h1>Cyber Insight News</h1><p>${newsCount} original briefs across nine editorial sections, grounded in published incident notices, security advisories, regulatory updates and project releases.</p><p>Each brief separates reported facts, editorial analysis, practical guidance and what remains uncertain.</p></header><nav class="news-jumps" aria-label="News sections">${news.groups.map(group=>`<a href="#${group.id}">${esc(group.name)}</a>`).join('')}</nav>${news.groups.map(group=>`<section class="news-section" id="${group.id}" aria-labelledby="label-${group.id}"><div class="section-head"><h2 id="label-${group.id}">${esc(group.name)}</h2><span class="tag">${group.articles.length} briefs</span></div>${newsRows(group)}</section>`).join('')}</div>`});
+const newsArticle = (group,a) => page({file:a.file,key:'news',title:`${a.title} — Cyber Insight`,description:a.facts,main:`<div class="wrap"><article class="news-article"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${ic('chevron')}<a href="news.html">News</a>${ic('chevron')}<a href="news.html#${group.id}">${esc(group.name)}</a></nav><header class="news-article-head"><p class="news-meta">${esc(group.name)} · <time datetime="${news.date}">${fmtDate(news.date)}</time></p><h1>${esc(a.title)}</h1><p class="news-standfirst">${esc(a.facts)}</p></header><div class="news-evidence"><h2>Evidence and source record</h2><p>These published sources support the facts or provide the technical context. The brief is an editorial synthesis, not an independent forensic finding.</p><ul>${a.refs.map(id=>{const [label,url]=news.sources[id];return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`}).join('')}</ul><p class="news-meta">Evidence reviewed for the 24 December 2026 edition.</p></div><section class="news-body"><h2>${group.id==='myth-vs-reality'?'Fact-check verdict':'Why it matters'}</h2><p>${esc(a.analysis)}</p><h2>${group.id==='shorts'?'Ready-to-record script':group.id==='playbook-monday'?'Response checklist':'What you can do'}</h2><p>${esc(a.action)}</p><h2>What remains uncertain</h2><p>${esc(a.limits)}</p></section><p class="news-bottom"><a class="btn btn-secondary" href="news.html#${group.id}">Explore more ${esc(group.name)} news</a></p></article></div>`});
+
 /* ── Pieces ── */
 const art = (name, lazy = true) => `<div class="art" aria-hidden="true"><img src="assets/illustrations/${name}.svg" alt="" width="640" height="400"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`;
 const CASE_ART = { 1: 'case-mag', 2: 'case-asos', 3: 'case-php', 4: 'case-ai', 5: 'case-vault' };
@@ -255,6 +264,8 @@ const home = () => page({
       <li><a href="grc.html">${ic('building')}<span><b>GRC</b><span>Governance, risk and compliance explained</span></span></a></li>
       <li><a href="shorts.html">${ic('video')}<span><b>Cyber Pocket</b><span>Quick, practical tips under 30 seconds</span></span></a></li>
     </ul>
+
+    <section class="news-section" aria-labelledby="latest-news-title"><div class="section-head"><h2 id="latest-news-title">Latest cybersecurity news</h2><a class="link-more" href="news.html">All 45 briefs ${ic('arrow')}</a></div><p class="news-meta">24 December 2026 · Nine editorial sections</p><ul class="news-list">${news.groups.map(group=>`<li class="news-card"><h3><a href="news.html#${group.id}">${esc(group.name)}</a></h3><p>${esc(group.articles[0].title)}</p><a class="news-read" href="news.html#${group.id}">Explore 5 briefs ${ic('arrow')}</a></li>`).join('')}</ul></section>
 
     <section class="section" id="series" aria-labelledby="series-title">
       <div class="section-head">
@@ -361,6 +372,7 @@ const seriesPage = () => page({
           <div class="row-side"><span class="row-min">${e.min} min</span><span class="read-mark" aria-hidden="true">${ic('check')}</span></div>
         </li>`).join('\n        ')}
       </ol>
+      ${newsSection(s.id)}
       <p style="margin-top:22px"><a class="link-more" href="series.html">${ic('arrow')}All series</a></p>
     </section>`).join('\n\n    ')}
   </div>`
@@ -374,7 +386,7 @@ const episodesPage = () => page({
   main: `  <div class="wrap">
     <header class="page-hero">
       <h1>All Episodes</h1>
-      <p>Browse all episodes across our series.</p>
+      <p>Browse all episodes across our series. <a href="news.html">Explore the latest news edition.</a></p>
     </header>
     <div class="toolbar" id="epToolbar">
       <div class="field"><label class="sr-only" for="epSearch">Search episodes</label><input id="epSearch" type="search" placeholder="Search episodes, topics or keywords..." autocomplete="off">${ic('search')}</div>
@@ -408,14 +420,7 @@ const grcPage = () => page({
       <li class="pillar">${ic('alert')}<h3>Risk</h3><p>What could go wrong, how likely it is, and what to fix first.</p></li>
       <li class="pillar">${ic('shield')}<h3>Compliance</h3><p>Meeting the standards and laws that apply, and being able to prove it.</p></li>
     </ul>
-    <section class="section" aria-labelledby="grc-latest">
-      <div class="section-head"><h2 id="grc-latest">Latest GRC Articles</h2><span class="tag soon">Coming soon</span></div>
-      <div class="empty">
-        <b>The first guides are being written</b>
-        Security is not only about attackers. It is also about who makes the decisions, which risks matter most, and how an organisation shows it is doing the right thing. This section will explain that side of the work without the jargon.
-        <p style="margin-top:16px"><a class="btn btn-secondary btn-sm" href="playbook-monday-05.html">Meanwhile: what to do when a supplier is breached</a></p>
-      </div>
-    </section>
+    ${newsSection('grc', 'Latest GRC news and analysis')}
   </div>`
 });
 
@@ -443,6 +448,7 @@ const investigationsPage = () => page({
         ${[...investigations].reverse().map(c => invRow(c)).join('\n        ')}
     </ul>
     <p class="empty" data-empty hidden><b>No investigations in this group yet</b>Choose another filter to see the rest.</p>
+    ${newsSection('investigations', 'New investigations and case briefs')}
   </div>`
 });
 
@@ -469,6 +475,7 @@ const shortsPage = () => page({
         <a class="btn btn-primary" href="${YT}?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
       </div>
     </header>
+    ${newsSection('shorts', 'New written briefs and short scripts')}
     <ul class="shorts-grid" style="margin-top:26px">
       ${shorts.map(shortCard).join('\n      ')}
       <li class="channel">
@@ -572,6 +579,7 @@ const searchPage = () => {
           </div>
           ${ic('arrow', 'go')}
         </li>`);
+  const newsSearchRows = news.groups.flatMap(group => group.articles.map(a => `<li class="row result" data-type="news" data-text="${searchText(a.title, group.name, a.facts, a.analysis, a.action)}"><div><h3><a href="${a.file}">${esc(a.title)}</a></h3><p>${esc(a.facts)}</p><p class="meta"><span class="tag">News · ${esc(group.name)}</span></p></div>${ic('arrow','go')}</li>`));
   const shortRows = shorts.map(s => `<li class="row result" data-type="shorts" data-text="${searchText(s.title, s.desc, 'cyber pocket short video youtube')}">
           ${thumb('video', 'red')}
           <div>
@@ -584,7 +592,7 @@ const searchPage = () => {
   return page({
     file: 'search.html', key: 'search',
     title: 'Search — Cyber Insight',
-    description: 'Search every Cyber Insight episode, investigation and Cyber Pocket short.',
+    description: 'Search every Cyber Insight episode, news brief, investigation and Cyber Pocket short.',
     main: `  <div class="wrap">
     <header class="page-hero">
       <h1>Search Cyber Insight</h1>
@@ -593,20 +601,21 @@ const searchPage = () => {
       <div class="field"><label class="sr-only" for="q">Search</label><input id="q" name="q" type="search" placeholder="Try “data breach”, “passkeys” or “phishing”" autocomplete="off"><button type="submit" aria-label="Search">${ic('search')}</button></div>
     </form>
     <div class="chips" id="searchTabs" role="group" aria-label="Result type" style="margin:8px 0 16px">
-      <button class="chip" type="button" data-type="all" aria-pressed="true">All (<span data-count="all">${allEpisodes.length + investigations.length + shorts.length}</span>)</button>
+      <button class="chip" type="button" data-type="all" aria-pressed="true">All (<span data-count="all">${allEpisodes.length + investigations.length + shorts.length + newsCount}</span>)</button>
       <button class="chip" type="button" data-type="episodes" aria-pressed="false">Episodes (<span data-count="episodes">${allEpisodes.length}</span>)</button>
       <button class="chip" type="button" data-type="investigations" aria-pressed="false">Investigations (<span data-count="investigations">${investigations.length}</span>)</button>
+      <button class="chip" type="button" data-type="news" aria-pressed="false">News (<span data-count="news">${newsCount}</span>)</button>
       <button class="chip" type="button" data-type="shorts" aria-pressed="false">Shorts (<span data-count="shorts">${shorts.length}</span>)</button>
     </div>
     <ul class="rows" id="results">
-        ${[...[...investigations].reverse().map(c => invRow(c, 'result')), ...epRows, ...shortRows].join('\n        ')}
+        ${[...[...investigations].reverse().map(c => invRow(c, 'result')), ...epRows, ...shortRows, ...newsSearchRows].join('\n        ')}
     </ul>
     <p class="empty" id="searchEmpty" hidden><b>No results</b>Try a shorter or different word, or <a href="episodes.html">browse all episodes</a>.</p>
   </div>`
   });
 };
 
-const pages = { 'index.html': home, 'series.html': seriesPage, 'episodes.html': episodesPage, 'grc.html': grcPage, 'investigations.html': investigationsPage, 'shorts.html': shortsPage, 'about.html': aboutPage, 'search.html': searchPage };
+const pages = { 'index.html': home, 'series.html': seriesPage, 'episodes.html': episodesPage, 'grc.html': grcPage, 'investigations.html': investigationsPage, 'shorts.html': shortsPage, 'about.html': aboutPage, 'search.html': searchPage, 'news.html': newsPage, ...Object.fromEntries(news.groups.flatMap(group => group.articles.map(a => [a.file, () => newsArticle(group,a)]))) };
 for (const [file, build] of Object.entries(pages)) {
   used.clear();
   // First pass collects the icons the page uses; the second emits the sprite with exactly those.
