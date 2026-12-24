@@ -1,0 +1,675 @@
+{
+  "date": "2026-12-24",
+  "sources": {
+    "ico": [
+      "ICO · 18 December 2026",
+      "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/2026-set-to-be-record-year-for-cyber-attacks-involving-personal-data"
+    ],
+    "nhs": [
+      "NHS England Digital · 9 December 2026",
+      "https://digital.nhs.uk/cyber-alerts/2026/cc-4912/cc-4912"
+    ],
+    "ncsc": [
+      "NCSC reports and advisories · December 2026",
+      "https://www.ncsc.gov.uk/section/keep-up-to-date/reports-advisories?adhoc_referrer=568642635"
+    ],
+    "gov": [
+      "Cabinet Office · 9 December 2026",
+      "https://www.gov.uk/government/news/security-minister-issues-call-to-action-at-a-moment-of-national-reckoning-on-cyber-security-as-government-launches-national-cyber-action-plan"
+    ],
+    "ransom": [
+      "Cabinet Office · 3 December 2026",
+      "https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban"
+    ],
+    "parl": [
+      "UK Parliament · 16 December 2026",
+      "https://www.parliament.uk/business/news/2026/december-2026/cyber-security-and-resilience-network-and-information-systems-bill-returns-to-the-lords/"
+    ],
+    "statement": [
+      "House of Commons written statement HCWS533 · 3 December 2026",
+      "https://commonsbusiness.parliament.uk/Document/109523/Pdf?subType=Standard#page=1"
+    ],
+    "match": [
+      "MatchWorks customer notice · December 2026",
+      "https://www.matchworks.com.au/news/data-breach-december-2026/"
+    ],
+    "wool": [
+      "Woolworths Group incident update · December 2026",
+      "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html"
+    ],
+    "asx": [
+      "Woolworths ASX announcement · 4 December 2026 (reproduced by Market Index)",
+      "https://www.marketindex.com.au/asx/wow/announcements/woolworths-group-investigating-cyber-security-incident-2A1715051"
+    ],
+    "dwp": [
+      "Department for Work and Pensions · updated 18 December 2026",
+      "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+    ],
+    "post": [
+      "Australia Post notification · 23 December 2026",
+      "https://auspost.com.au/content/dam/auspost/documents/service-updates/team-member-statement-of-notification.pdf#page=1"
+    ],
+    "github": [
+      "GitHub Security · 10 December 2026",
+      "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/?ref=thecodebrew.net"
+    ],
+    "suntory": [
+      "Suntory investigation results · 18 December 2026",
+      "https://www.suntory.com/note/detail/pdf/20261218_e.pdf#page=1"
+    ],
+    "chrome": [
+      "Chrome Release Blog · 8 December 2026",
+      "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html?hl=fr"
+    ],
+    "apple": [
+      "Apple security content · 14 December 2026",
+      "https://support.apple.com/en-euro/150141"
+    ],
+    "suricata": [
+      "OISF Suricata release · 15 December 2026",
+      "https://suricata.io/2026/12/15/suricata-8-0-9-released/"
+    ],
+    "wireshark": [
+      "Wireshark release · 16 December 2026",
+      "https://www.wireshark.org/news/20261216.html"
+    ],
+    "zeek": [
+      "Zeek project release · 2 December 2026",
+      "https://community.zeek.org/t/zeek-bugfix-security-releases-8-0-12-and-9-0-2/8112"
+    ],
+    "trivy": [
+      "Trivy release listing · 1 December 2026",
+      "https://github.com/aquasecurity/trivy/releases/"
+    ],
+    "velo": [
+      "Velociraptor release listing · 22 December 2026",
+      "https://github.com/Velocidex/velociraptor/releases?after=v0.5.8"
+    ],
+    "reuters": [
+      "Reuters · 10 December 2026",
+      "https://www.reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+    ],
+    "guardian": [
+      "The Guardian · 24 December 2026",
+      "https://www.theguardian.com/technology/2026/dec/24/cyber-breach-matchworks-job-services-provider-medical-data-hacked"
+    ],
+    "t1190": [
+      "MITRE ATT&CK · T1190",
+      "https://attack.mitre.org/techniques/T1190/"
+    ],
+    "t1068": [
+      "MITRE ATT&CK · T1068",
+      "https://attack.mitre.org/techniques/T1068/"
+    ],
+    "t1195": [
+      "MITRE ATT&CK · T1195.002",
+      "https://attack.mitre.org/techniques/T1195/002/"
+    ]
+  },
+  "groups": [
+    {
+      "id": "cybersecurity-for-everyone",
+      "name": "Cybersecurity for Everyone",
+      "articles": [
+        {
+          "file": "news-cybersecurity-for-everyone-1.html",
+          "title": "Why a loyalty-card breach matters even without stolen passwords",
+          "refs": [
+            "wool",
+            "asx"
+          ],
+          "facts": "Woolworths reported that customer contact, birthday and loyalty information was compromised. Its later update said it did not currently believe financial or password information had been accessed.",
+          "analysis": "A criminal can make a convincing impersonation using ordinary biographical details. Knowing your name or card number is not proof the caller represents the retailer.",
+          "action": "Check messages in the official rewards app; never disclose one-time codes; review transactions and report unexpected reward redemptions.",
+          "limits": "The full number of people affected and the final incident scope were not established in the cited updates."
+        },
+        {
+          "file": "news-cybersecurity-for-everyone-2.html",
+          "title": "Jobseekers targeted by follow-up scams after MatchWorks breach",
+          "refs": [
+            "match",
+            "guardian"
+          ],
+          "facts": "MatchWorks confirmed that files had been accessed and that staff were working to establish which information and clients were affected. Media reporting described sensitive information in a client notification.",
+          "analysis": "Jobseekers may receive realistic job-related messages that exploit the trust placed in employment providers. Do not assume the sender is genuine just because the message mentions an appointment.",
+          "action": "Call an established consultant through an independently verified number; avoid payment requests and unexpected files; retain suspicious messages for reporting.",
+          "limits": "The provider had not confirmed an overall victim count; attacker claims are not evidence of final scope."
+        },
+        {
+          "file": "news-cybersecurity-for-everyone-3.html",
+          "title": "A breached employer can expose former staff too",
+          "refs": [
+            "post"
+          ],
+          "facts": "Australia Post issued a notification covering current and former personnel. It says potentially exposed employment information could include contact details, compensation information and some visa details.",
+          "analysis": "Employment information can support targeted impersonation long after a person leaves a business. Former employees may no longer receive routine internal announcements.",
+          "action": "Check official notifications, verify unexpected HR or payroll contact, and keep personal contact information up to date with your former employer where appropriate.",
+          "limits": "The notice lists possible data categories, not a confirmed identical record for every person."
+        },
+        {
+          "file": "news-cybersecurity-for-everyone-4.html",
+          "title": "A public service outage is not proof your password was stolen",
+          "refs": [
+            "dwp"
+          ],
+          "facts": "DWP said it had restored most public-facing services after the November attack. Its joint investigation found access to back-end digital credentials but no evidence of access to customer passwords or data.",
+          "analysis": "An organisation may suspend services as a precaution. Availability failure and a confirmed personal data breach are separate questions.",
+          "action": "Use the published service-status page, avoid unsolicited recovery messages, and contact the department through established channels if an urgent service is unavailable.",
+          "limits": "No evidence of customer access is not proof that every possible compromise was ruled out."
+        },
+        {
+          "file": "news-cybersecurity-for-everyone-5.html",
+          "title": "UK breach reports approach an annual record: what households can do",
+          "refs": [
+            "ico"
+          ],
+          "facts": "The ICO recorded 3,270 cyber-related personal data breach reports in the first nine months of 2026, with 1,371 in July–September.",
+          "analysis": "Reporting figures measure reports received, not every attack or every individual affected. Nevertheless they are a reminder that account security and scam awareness matter.",
+          "action": "Use unique passwords or passkeys, enable MFA, keep devices updated and verify urgent payment requests separately.",
+          "limits": "The full-year 2026 total was not yet established in the regulator’s December announcement."
+        }
+      ]
+    },
+    {
+      "id": "security-in-5-minutes",
+      "name": "Security in 5 Minutes",
+      "articles": [
+        {
+          "file": "news-security-in-5-minutes-1.html",
+          "title": "Do a five-minute Chrome security check before the holidays",
+          "refs": [
+            "chrome"
+          ],
+          "facts": "Google promoted Chrome 159 to the desktop stable channel on 8 December and documented fixes for multiple security issues, including critical browser vulnerabilities.",
+          "analysis": "A downloaded update may not yet be running if a browser has remained open. Work machines may also use managed update policies.",
+          "action": "Open Chrome’s About page, allow updates to finish, relaunch when prompted and check the current version. Contact IT rather than overriding managed controls.",
+          "limits": "Rollout is gradual; check the vendor’s latest available build rather than assuming the December 8 build is still newest."
+        },
+        {
+          "file": "news-security-in-5-minutes-2.html",
+          "title": "Check your iPhone and iPad update status",
+          "refs": [
+            "apple"
+          ],
+          "facts": "Apple published details of iOS 27.3 and iPadOS 27.3 on 14 December. Its notice includes an accessibility-related privacy fix.",
+          "analysis": "An app's ability to access information it should not see is a reason to keep operating systems current, even when your phone appears to work normally.",
+          "action": "Open Settings, General, Software Update; back up important data; install the current supported update when practical. Check the result after restart.",
+          "limits": "Supported device models and later releases must be checked in Apple’s current guidance."
+        },
+        {
+          "file": "news-security-in-5-minutes-3.html",
+          "title": "Check whether Windows December patches actually installed",
+          "refs": [
+            "nhs"
+          ],
+          "facts": "NHS England described the December Microsoft update cycle and flagged two vulnerabilities for which Microsoft reported exploitation.",
+          "analysis": "Automatic deployment is useful but a machine that is offline or awaiting restart can stay exposed despite a policy that says updates are enabled.",
+          "action": "Verify update history and reboot status, check your supported Windows edition, and seek help if updates repeatedly fail.",
+          "limits": "The alert covers multiple products; a desktop check alone will not prove server or cloud remediation."
+        },
+        {
+          "file": "news-security-in-5-minutes-4.html",
+          "title": "Make a safer plan for unexpected data-breach messages",
+          "refs": [
+            "match"
+          ],
+          "facts": "MatchWorks urged customers to scrutinise unexpected messages while the incident investigation proceeds.",
+          "analysis": "A real notice can be copied by scammers, so a message referencing a genuine incident should never automatically earn trust.",
+          "action": "Save the organisation’s official contact route, verify the notification there, refuse unexpected login forms, and promptly contact your bank if you disclosed financial details.",
+          "limits": "This checklist is preventive advice, not an assertion that a particular scam was observed."
+        },
+        {
+          "file": "news-security-in-5-minutes-5.html",
+          "title": "Secure your staff account before a long break",
+          "refs": [
+            "github"
+          ],
+          "facts": "GitHub’s December incident update described the theft of an employee access token in May and subsequent access to internal repositories.",
+          "analysis": "Long-lived tokens can remain useful even when a user is away. MFA alone does not automatically revoke every previously granted session or integration.",
+          "action": "Review authorised applications and active sessions, remove unnecessary grants, and report unusual device activity. Administrators should follow their approved credential rotation process.",
+          "limits": "Individual session controls depend on the service and the privileges of the account."
+        }
+      ]
+    },
+    {
+      "id": "threat-of-the-week",
+      "name": "Threat of the Week",
+      "articles": [
+        {
+          "file": "news-threat-of-the-week-1.html",
+          "title": "Actively exploited ASP.NET flaw: what defenders need to know",
+          "refs": [
+            "nhs",
+            "ncsc",
+            "t1190"
+          ],
+          "facts": "NHS England highlighted CVE-2026-142748 as a critical .NET Framework remote-code-execution issue; NCSC issued an urgent mitigation notice on 9 December.",
+          "analysis": "MITRE ATT&CK T1190 (Exploit Public-Facing Application) is a useful defensive mapping when a vulnerable web-facing service is the entry point; this is a technique mapping, not a confirmed intrusion chain.",
+          "action": "Identify exposed affected servers, apply vendor fixes, review web and endpoint telemetry for unexpected server activity, and escalate suspected compromise.",
+          "limits": "A vulnerable installation is not necessarily compromised. Do not use a CVSS score as a substitute for exposure or exploitation evidence."
+        },
+        {
+          "file": "news-threat-of-the-week-2.html",
+          "title": "Exchange spoofing risk places webmail under scrutiny",
+          "refs": [
+            "nhs"
+          ],
+          "facts": "Microsoft reported exploitation of CVE-2026-145693, an Exchange Server spoofing vulnerability, according to NHS England.",
+          "analysis": "Spoofing can undermine the confidence users and defenders place in the apparent identity or presentation of a message. Review identity signals and server-side audit events together.",
+          "action": "Determine whether the affected Exchange product is deployed, follow vendor remediation, and investigate suspicious mailbox or authentication changes.",
+          "limits": "The alert does not establish every victim’s attack method or impact. Map further ATT&CK techniques only if local evidence supports them."
+        },
+        {
+          "file": "news-threat-of-the-week-3.html",
+          "title": "Azure API permissions and the cost of privilege escalation",
+          "refs": [
+            "nhs",
+            "t1068"
+          ],
+          "facts": "The NHS alert identified CVE-2026-139934 as an Azure API Management privilege-escalation issue with reported exploitation.",
+          "analysis": "ATT&CK T1068 (Exploitation for Privilege Escalation) is a conceptual classification of the reported vulnerability impact. Unexpected permission changes can matter more than a simple sign-in count.",
+          "action": "Review service applicability and vendor guidance; monitor administrative operations and role changes; investigate unexpected access.",
+          "limits": "Managed-service remediation and customer responsibilities vary; consult the applicable Microsoft advisory."
+        },
+        {
+          "file": "news-threat-of-the-week-4.html",
+          "title": "Developer extensions as a supply-chain exposure",
+          "refs": [
+            "github",
+            "t1195"
+          ],
+          "facts": "GitHub’s December review linked a May incident to a malicious version of a third-party editor extension that exposed an employee token.",
+          "analysis": "ATT&CK T1195.002 (Compromise Software Supply Chain) is a defensible mapping for malicious tooling distributed through a legitimate ecosystem. Developer workstations can connect many high-value services.",
+          "action": "Inventory approved extensions, restrict unnecessary permissions and review anomalous repository and CI access; rotate affected credentials under incident procedures.",
+          "limits": "This case does not imply every extension or all versions of the project are malicious."
+        },
+        {
+          "file": "news-threat-of-the-week-5.html",
+          "title": "AI-enabled intrusion into a government service: evidence over hype",
+          "refs": [
+            "dwp",
+            "ncsc"
+          ],
+          "facts": "DWP reported AI-enabled malicious activity in its November incident after a joint investigation; NCSC published a November assessment on AI and cyber intrusion.",
+          "analysis": "AI may assist parts of an attack, but an AI label does not explain the actual initial-access method. Prioritise the concrete controls and observed activity over marketing terminology.",
+          "action": "Correlate infrastructure, identity and application logs; protect machine identities; patch weaknesses and exercise recovery procedures.",
+          "limits": "The public DWP notice does not reveal a complete technical attack sequence, so a specific ATT&CK chain cannot be substantiated."
+        }
+      ]
+    },
+    {
+      "id": "playbook-monday",
+      "name": "Playbook Monday",
+      "articles": [
+        {
+          "file": "news-playbook-monday-1.html",
+          "title": "Emergency patch response for public-facing Windows services",
+          "refs": [
+            "nhs",
+            "reuters"
+          ],
+          "facts": "December advisories described critical Microsoft vulnerabilities and Reuters reported an out-of-cycle IIS-related fix on 10 December.",
+          "analysis": "Treat emergency patching as an incident-adjacent process when exploitation is known: determine exposure, coordinate owners, deploy safely and retain evidence.",
+          "action": "1. Identify affected assets and owners. 2. Prioritise public-facing systems. 3. Apply vendor remediation during an approved change. 4. Verify versions and examine telemetry. 5. Document residual exposure.",
+          "limits": "The specific vulnerability and patch applicability must be matched to the individual server; do not indiscriminately take production systems offline."
+        },
+        {
+          "file": "news-playbook-monday-2.html",
+          "title": "Responding when CI credentials may be exposed",
+          "refs": [
+            "github"
+          ],
+          "facts": "GitHub’s update documented unauthorised workflow execution in 11 internal repositories and the rotation of potentially exposed credentials.",
+          "analysis": "Removing a compromised integration is not sufficient if it already exposed credentials downstream. Scope all trust relationships and preserve workflow evidence.",
+          "action": "1. Restrict suspicious access. 2. Revoke and rotate affected credentials. 3. Review CI audit history. 4. Validate signing and deployment integrity. 5. Notify owners and reassess access.",
+          "limits": "Conduct response through authorised teams; evidence preservation and key rotations require careful coordination."
+        },
+        {
+          "file": "news-playbook-monday-3.html",
+          "title": "Phased recovery after service interruption",
+          "refs": [
+            "dwp"
+          ],
+          "facts": "DWP reported a controlled recovery following precautionary shutdowns and stated that most public services were restored by 18 December.",
+          "analysis": "Service restoration should have explicit acceptance criteria. Recovery evidence is distinct from the absence of a recent alert.",
+          "action": "1. Identify essential services. 2. Confirm containment. 3. Validate configurations and credentials. 4. Restore in stages. 5. Monitor each stage and maintain rollback options.",
+          "limits": "DWP’s public notice is an example of recovery decisions, not a complete reconstruction of its internal runbook."
+        },
+        {
+          "file": "news-playbook-monday-4.html",
+          "title": "Customer notification without premature claims",
+          "refs": [
+            "match",
+            "wool"
+          ],
+          "facts": "Both organisations issued updates while investigations and scope assessments were evolving.",
+          "analysis": "An effective notification explains what is known, what is being assessed, and what recipients can do now. It avoids attributing unverified attacker statements as facts.",
+          "action": "1. Assign a communications owner. 2. Confirm reviewed facts. 3. Obtain privacy/legal review. 4. Provide verified contacts. 5. Record changes and schedule updates.",
+          "limits": "Applicable notification duties depend on jurisdiction and facts; seek appropriate legal or privacy advice."
+        },
+        {
+          "file": "news-playbook-monday-5.html",
+          "title": "Holiday SOC coverage: measure readiness, not staffing promises",
+          "refs": [
+            "gov",
+            "ico"
+          ],
+          "facts": "The UK National Cyber Action Plan announcement encouraged recovery practice and the ICO emphasised basic measures and tested responses.",
+          "analysis": "During a reduced staffing period, clear paths for urgent decisions matter as much as dashboards. Coverage must include vendors and cloud services.",
+          "action": "1. Confirm duty rota. 2. Test alert routing and escalation. 3. Review priority vulnerable assets. 4. Check restore capability. 5. Record the incident commander and alternates.",
+          "limits": "This is an illustrative defensive checklist; each organisation should adapt it to its own risks and service commitments."
+        }
+      ]
+    },
+    {
+      "id": "myth-vs-reality",
+      "name": "Myth vs Reality",
+      "articles": [
+        {
+          "file": "news-myth-vs-reality-1.html",
+          "title": "Myth: a breach means bank details were stolen",
+          "refs": [
+            "wool",
+            "post"
+          ],
+          "facts": "Woolworths did not currently believe financial or password data were accessed, and Australia Post said its investigation had not identified banking details among accessed data.",
+          "analysis": "Verdict: misleading. Different incidents affect different data types. Contact information can still create material identity and fraud risks.",
+          "action": "Read the source notice, check which data categories are actually reported, then choose sensible safeguards rather than assuming the worst.",
+          "limits": "Both organisations described ongoing investigations; later findings can change the initial assessment."
+        },
+        {
+          "file": "news-myth-vs-reality-2.html",
+          "title": "Myth: security tools do not need security updates",
+          "refs": [
+            "wireshark",
+            "suricata"
+          ],
+          "facts": "Both projects released security fixes in December, showing that defensive software has its own vulnerabilities and maintenance burden.",
+          "analysis": "Verdict: false. Packet-processing software handles untrusted input, and an outdated analyst tool can itself become a risk.",
+          "action": "Maintain a tool inventory, update supported versions, use trusted downloads, and assess suspicious captures in an isolated authorised environment.",
+          "limits": "The releases do not mean every installation was attacked."
+        },
+        {
+          "file": "news-myth-vs-reality-3.html",
+          "title": "Myth: if there is no evidence of a customer breach, there was no incident",
+          "refs": [
+            "dwp"
+          ],
+          "facts": "DWP described back-end credential access alongside its finding of no evidence that customer information or passwords were accessed.",
+          "analysis": "Verdict: false. An intrusion can affect internal identities or operations without establishing customer data theft.",
+          "action": "Distinguish confidentiality, integrity and availability in incident reports; document evidence limits and revisit as new information appears.",
+          "limits": "No-evidence statements describe an investigation’s findings, not an absolute guarantee."
+        },
+        {
+          "file": "news-myth-vs-reality-4.html",
+          "title": "Myth: all security research is automatically lawful if it is beneficial",
+          "refs": [
+            "gov"
+          ],
+          "facts": "The government announced plans for Computer Misuse Act reform, including a statutory defence for security testing.",
+          "analysis": "Verdict: false. A proposed change is not an unrestricted authorisation to test third-party systems.",
+          "action": "Obtain written permission and clear scope, follow disclosure channels and get legal guidance before uncertain activity.",
+          "limits": "The announcement is a policy commitment, not proof that the proposed defence has commenced."
+        },
+        {
+          "file": "news-myth-vs-reality-5.html",
+          "title": "Myth: quantum security means replacing encryption overnight",
+          "refs": [
+            "ncsc"
+          ],
+          "facts": "NCSC’s early December advisories restated its migration advice and urged organisations to prepare for post-quantum cryptography.",
+          "analysis": "Verdict: false. Migration requires knowing where cryptography is used, planning dependencies and testing interoperability; panic-driven replacements create operational risks.",
+          "action": "Inventory cryptographic systems and sensitive-data lifetimes, agree migration ownership, and follow NCSC’s current published timeline.",
+          "limits": "The cited listing does not prove practical quantum decryption of a particular organisation's data."
+        }
+      ]
+    },
+    {
+      "id": "tool-spotlight",
+      "name": "Tool Spotlight",
+      "articles": [
+        {
+          "file": "news-tool-spotlight-1.html",
+          "title": "Suricata 8.0.9: update a network detection sensor safely",
+          "refs": [
+            "suricata"
+          ],
+          "facts": "OISF announced 8.0.9 on 15 December as a security release and advised using the supported 8 branch.",
+          "analysis": "Suricata analyses network traffic for detection and logging. Sensor changes can affect event volume, compatibility and performance.",
+          "action": "Record your rules and configuration, test the updated sensor against approved traffic, compare alert flow, and roll out with monitoring.",
+          "limits": "A sensor cannot see all encrypted payloads or replace endpoint and identity monitoring."
+        },
+        {
+          "file": "news-tool-spotlight-2.html",
+          "title": "Wireshark 5.0.1 and 4.6.11: packet-analysis security update",
+          "refs": [
+            "wireshark"
+          ],
+          "facts": "The 16 December release announcement described security fixes for both supported Wireshark branches.",
+          "analysis": "Wireshark parses packet data in an analyst’s environment. Treat untrusted captures as potentially hazardous data and maintain an updated workstation.",
+          "action": "Use an official installer, check the supported branch, update and test an existing authorised capture in a controlled environment.",
+          "limits": "Wireshark interprets visible packets; encrypted traffic and absent capture points limit conclusions."
+        },
+        {
+          "file": "news-tool-spotlight-3.html",
+          "title": "Zeek 9.0.2 and 8.0.12: test log compatibility",
+          "refs": [
+            "zeek"
+          ],
+          "facts": "Zeek published two bug-fix/security releases on 2 December and linked release notes for compatibility details.",
+          "analysis": "Zeek converts observed traffic into structured logs useful to investigators, but schema or package changes may affect ingest pipelines.",
+          "action": "Review release notes, test sample traffic, compare log fields and event rates, confirm SIEM parsing, and deploy gradually.",
+          "limits": "Zeek’s output depends on traffic visibility and configuration; absence of an event is not conclusive."
+        },
+        {
+          "file": "news-tool-spotlight-4.html",
+          "title": "Trivy 0.77.0: verify scanner provenance before CI use",
+          "refs": [
+            "trivy"
+          ],
+          "facts": "The December 1 release listing contains binaries, checksums and verification-related release assets.",
+          "analysis": "Trivy is used to inspect software and infrastructure artefacts. A scanner inserted into CI becomes part of the trusted build chain itself.",
+          "action": "Pin the approved version; verify published checksums/signatures according to project guidance; test database updates and comparison results; review findings before deployment.",
+          "limits": "Scanning does not establish that every dependency is safe, and release signatures do not eliminate every supply-chain risk."
+        },
+        {
+          "file": "news-tool-spotlight-5.html",
+          "title": "Velociraptor 0.77.6: an endpoint collection reliability update",
+          "refs": [
+            "velo"
+          ],
+          "facts": "The release listing on 22 December describes three fixes, including an offline collector hang and temporary-directory handling.",
+          "analysis": "Endpoint collection tools can reduce investigation blind spots, but collection failure may leave an incomplete evidence set.",
+          "action": "Validate the version in a lab, exercise a known offline collection, verify integrity and access controls, and retain collection logs.",
+          "limits": "A successful collection is limited by permissions, evidence availability and the selected artefacts; it is not a complete forensic image."
+        }
+      ]
+    },
+    {
+      "id": "grc",
+      "name": "Governance, Risk and Compliance",
+      "articles": [
+        {
+          "file": "news-grc-1.html",
+          "title": "ICO cyber incident reporting: board-level evidence for 2027",
+          "refs": [
+            "ico"
+          ],
+          "facts": "The regulator recorded 3,270 cyber-related personal data breach reports in the first nine months of 2026, approaching the previous annual high.",
+          "analysis": "Boards should use regulator trends to ask whether vulnerability management, privileged access, response and recovery controls actually work rather than demand an abstract security score.",
+          "action": "Assign control owners; report patch exceptions and restore-test results; review breach decision logs and evidence of escalation.",
+          "limits": "Reported incidents are not the total population of cyberattacks, and the full-year total was not yet published."
+        },
+        {
+          "file": "news-grc-2.html",
+          "title": "UK ransomware proposals: what risk owners should track",
+          "refs": [
+            "ransom",
+            "statement"
+          ],
+          "facts": "The government proposed restricting ransom payments for public-sector and critical-infrastructure organisations, alongside a reporting framework for medium and large businesses.",
+          "analysis": "A potential change in legal obligations creates a governance dependency: decision authority, incident expenses, insurance and coordination processes may need revision.",
+          "action": "Maintain a legislation tracker, identify potentially in-scope entities, assess current recovery capability and ask counsel to confirm applicability and commencement once enacted.",
+          "limits": "The December statement describes intended measures, not a declaration that every proposed duty was already legally in force."
+        },
+        {
+          "file": "news-grc-3.html",
+          "title": "UK resilience bill: prepare, but distinguish text from law",
+          "refs": [
+            "parl"
+          ],
+          "facts": "On 16 December Parliament reported that both Houses had agreed the bill’s final text and that Royal Assent remained pending in its update.",
+          "analysis": "Essential-service operators and relevant suppliers can prepare evidence and review responsibilities before a change becomes effective.",
+          "action": "Track the official legislative status, map affected services and suppliers, review notification processes and identify evidence gaps.",
+          "limits": "This reflects the cited parliamentary update; verify any subsequent Royal Assent and commencement before making compliance claims."
+        },
+        {
+          "file": "news-grc-4.html",
+          "title": "National Cyber Action Plan: convert guidance into measurable controls",
+          "refs": [
+            "gov"
+          ],
+          "facts": "The 9 December announcement highlighted more than 40 measures, including early-warning participation and practising service recovery.",
+          "analysis": "Governance benefits when broad recommendations become accountable activities. A checklist without demonstrated implementation is not evidence of resilience.",
+          "action": "Assign owners for exposure monitoring, recovery exercises and supplier dependencies; set time-bound remediation targets and present exceptions to leadership.",
+          "limits": "The press release includes a mix of guidance and planned reforms; not every measure is a legal duty."
+        },
+        {
+          "file": "news-grc-5.html",
+          "title": "Third-party cloud data: evidence and exposure mapping",
+          "refs": [
+            "suntory",
+            "github"
+          ],
+          "facts": "Suntory published results of an external-cloud data breach investigation on 18 December; GitHub separately described customer-provided information found in some internal repositories.",
+          "analysis": "Supplier and internal-system inventories must capture where customer, employee and partner information is copied, not merely where the original customer database lives.",
+          "action": "Map data flows and access rights, contractually define incident notification and evidence obligations, minimise copies, and exercise third-party incident communications.",
+          "limits": "Neither case proves every cloud provider or internal repository is affected; scope must follow evidence."
+        }
+      ]
+    },
+    {
+      "id": "investigations",
+      "name": "Behind the Breach",
+      "articles": [
+        {
+          "file": "news-investigations-1.html",
+          "title": "GitHub’s December postmortem: internal repositories and customer information",
+          "refs": [
+            "github"
+          ],
+          "facts": "On 10 December GitHub updated its May incident findings after forensic review. It reported about 4,300 internal repositories copied and limited customer-provided information in some of them; it said customer-hosted repositories were not accessed.",
+          "analysis": "The key boundary is between information hosted by customers and information those customers had separately provided to GitHub. Those categories must not be conflated in breach counts. A developer-tool trust failure expanded to internal repository access.",
+          "action": "Security teams should map token reach and CI privilege, minimise sensitive data stored internally, and retain auditable revocation and notification decisions.",
+          "limits": "The company reports containment in May and direct notices in December. The update is a retrospective, not a fresh December intrusion."
+        },
+        {
+          "file": "news-investigations-2.html",
+          "title": "Woolworths: loyalty information and evolving containment",
+          "refs": [
+            "wool",
+            "asx"
+          ],
+          "facts": "The 4 December market disclosure confirmed unauthorised access to a customer database and restrictions on rewards access. A later company update described Australian and New Zealand customer information and a further incident being investigated.",
+          "analysis": "The database size originally disclosed is not a confirmed victim count. Precautionary service restrictions and the changing geographic scope illustrate why disclosure needs versioned updates.",
+          "action": "Retailers should separate loyalty identifiers and financial data, limit unnecessary retention, test the isolation of a customer service and communicate clear independent support channels.",
+          "limits": "The company’s latest statement did not currently believe payment or password data were accessed; the investigation remained ongoing."
+        },
+        {
+          "file": "news-investigations-3.html",
+          "title": "Australia Post: why former employees belong in incident scope",
+          "refs": [
+            "post"
+          ],
+          "facts": "A 23 December notice followed a 4 December incident involving personnel records. Australia Post said operations were unaffected and that potentially exposed information could include employment and contact data.",
+          "analysis": "Incidents affecting workforce records can harm people even when core delivery operations continue. The data lifecycle must cover alumni, contractors and associated personnel, not just current employees.",
+          "action": "Review workforce-data retention, map who holds copies, validate secure access to HR systems and arrange safe notifications to people without corporate accounts.",
+          "limits": "The notification says it is not a new incident. Individual records and final impact may differ."
+        },
+        {
+          "file": "news-investigations-4.html",
+          "title": "DWP: separating AI-enabled intrusion from public-data exposure",
+          "refs": [
+            "dwp"
+          ],
+          "facts": "DWP first announced disruption on 27 November and later reported a deliberate AI-enabled attack involving back-end credentials. The update on 18 December said most public-facing services were restored.",
+          "analysis": "The documented evidence supports an internal credential impact and service interruption; it does not establish access to customer records. The recovery path provides a practical example of containment versus restoration.",
+          "action": "Protect non-human credentials, rehearse service isolation and recovery, require independent review of restoration evidence, and maintain reliable public status communications.",
+          "limits": "The public notice gives no full technical attack sequence; do not infer vulnerabilities, attackers, or complete root cause."
+        },
+        {
+          "file": "news-investigations-5.html",
+          "title": "Suntory: the external cloud boundary in a personal-data breach",
+          "refs": [
+            "suntory"
+          ],
+          "facts": "Suntory’s 18 December report followed its 2 November announcement of unauthorised access to an external cloud service. The report confirmed leaked employee/partner names and email addresses for 99,213 individuals and additional customer email categories.",
+          "analysis": "Count categories separately rather than adding them into a unique-person total without deduplication evidence. Security review needs to include cloud-hosted records outside the organisation’s primary internal network.",
+          "action": "Maintain a data inventory and least-privilege cloud access; require supplier log access and incident coordination; review the disclosed remediation and assess relevant lessons.",
+          "limits": "The report’s counts describe listed categories, not necessarily distinct individuals across all categories."
+        }
+      ]
+    },
+    {
+      "id": "shorts",
+      "name": "Cyber Pocket Shorts",
+      "articles": [
+        {
+          "file": "news-shorts-1.html",
+          "title": "30-second brief: check a real breach notice",
+          "refs": [
+            "match"
+          ],
+          "facts": "MatchWorks confirmed unauthorised file access and advised caution with messages.",
+          "analysis": "A suspicious message can mention a real breach. The genuine organisation's name is not proof of authenticity.",
+          "action": "Script: 'Just got a breach email? Pause. Open the real website yourself, verify the notice using a trusted contact, and never give a caller your password or code. A familiar name doesn't make the message genuine.'",
+          "limits": "Written short script, not a published or recorded video."
+        },
+        {
+          "file": "news-shorts-2.html",
+          "title": "30-second brief: update, reopen, verify",
+          "refs": [
+            "chrome"
+          ],
+          "facts": "Chrome’s December stable release included security fixes.",
+          "analysis": "If an update awaits a relaunch, the running browser may still need attention.",
+          "action": "Script: 'Your browser says an update is ready? Finish it. Open the About page, let the download complete, restart the browser, and check the version. A few minutes can close known security gaps.'",
+          "limits": "Written script; use the latest supported release rather than promising a particular build."
+        },
+        {
+          "file": "news-shorts-3.html",
+          "title": "30-second brief: data breach is not always a password leak",
+          "refs": [
+            "wool"
+          ],
+          "facts": "Woolworths reported compromised customer information but did not currently believe passwords or financial data were accessed.",
+          "analysis": "Someone can misuse leaked contact records to impersonate you or a business.",
+          "action": "Script: 'A data breach doesn't always mean stolen passwords. Names, phone numbers and birthdays can help scammers sound convincing. Verify calls through the official number and never share one-time codes.'",
+          "limits": "Written script; company findings remain subject to investigation."
+        },
+        {
+          "file": "news-shorts-4.html",
+          "title": "30-second brief: the SOC's holiday handover",
+          "refs": [
+            "gov"
+          ],
+          "facts": "The UK National Cyber Action Plan announcement encouraged practising recovery and using vulnerability warnings.",
+          "analysis": "Unclear escalation routes can delay incident response, especially when staff are away.",
+          "action": "Script: 'Before the holiday break, check three things: who receives urgent alerts, who can approve containment, and whether backups have been tested. Write down the handover and make sure someone can act.'",
+          "limits": "Written script; adaptable to authorised teams, not an assessment of an individual employer."
+        },
+        {
+          "file": "news-shorts-5.html",
+          "title": "30-second brief: patch your defensive tools too",
+          "refs": [
+            "wireshark"
+          ],
+          "facts": "Wireshark announced security fixes for two branches on 16 December.",
+          "analysis": "A security analyst’s tools can themselves have security weaknesses.",
+          "action": "Script: 'Security tools need security updates too. Keep packet-analysis software on a supported release, get it from the official project, and open suspicious captures only in a controlled environment. Defenders need to protect themselves.'",
+          "limits": "Written script, not a new YouTube upload."
+        }
+      ]
+    }
+  ]
+}

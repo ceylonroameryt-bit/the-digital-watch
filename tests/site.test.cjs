@@ -129,10 +129,14 @@ test('search reads the query from the address and counts results by type', () =>
   const visible = () => [...document.querySelectorAll('.result')].filter(el => !el.hidden).length;
   assert.equal(document.querySelector('#q').value, 'data breach');
   assert.ok(count('investigations') >= 2);
-  assert.equal(count('all'), count('episodes') + count('investigations') + count('shorts'));
+  assert.equal(count('all'), count('episodes') + count('investigations') + count('shorts') + count('news'));
   assert.equal(visible(), count('all'));
   app.fire(document.querySelector('#searchTabs [data-type="investigations"]'), 'click');
   assert.equal(visible(), count('investigations'));
+  assert.ok(count('news') > 0);
+  app.fire(document.querySelector('#searchTabs [data-type="news"]'), 'click');
+  assert.equal(visible(), count('news'));
+  assert.ok([...document.querySelectorAll('.result')].filter(el => !el.hidden).every(el => el.getAttribute('data-type') === 'news'));
 });
 
 test('article IDs resolve symmetrically and preserve feedback anchors', () => {
