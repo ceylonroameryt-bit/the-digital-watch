@@ -33,7 +33,7 @@ The home page, `series.html`, `episodes.html`, `grc.html`, `investigations.html`
 node scripts/generate-hub-pages.mjs
 ```
 
-A test fails if the committed pages differ from what the generator produces. These pages use `styles/insight.css` (the design system: navy `#0B2D5B`, accent `#2563EB`, Inter) and `js/site.js` (reading progress, filters, search). Article pages keep `main.css` and `modern.css` and take the shared header and tokens from `styles/insight-article.css`.
+A test fails if the committed pages differ from what the generator produces. These pages use `styles/insight.css` (the design system: navy `#0B2D5B`, accent `#2563EB`, Inter) and `js/site.js` (reading progress, filters, search). The home page is the exception: it has its own header, footer, `styles/home.css` and `js/home.js` (series chooser and 3D symbol), and self-hosted Red Hat fonts in `assets/fonts/`. Article pages keep `main.css` and `modern.css` and take the shared header and tokens from `styles/insight-article.css`.
 
 Reading progress on the series pages records which episodes a reader opened from a hub page, on their device only.
 

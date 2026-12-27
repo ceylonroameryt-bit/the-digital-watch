@@ -16,191 +16,121 @@
   <meta property="og:title" content="Cyber Insight — Cybersecurity in Plain English">
   <meta property="og:description" content="Real threats, real cases and practical guidance to help you stay safer in a digital world. Written by Poorna Sujampathi Rathnayaka.">
   <meta property="og:url" content="https://thecyberinsight.online/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z' fill='%230B2D5B'/><path d='M12.500 17.500l4 4 7.500-8.500' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="stylesheet" href="styles/insight.css?v=3">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="styles/home.css?v=3">
   <link rel="stylesheet" href="styles/translate.css?v=3">
 </head>
 <body data-page="index">
-<svg class="sprite" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 6h14v14H5z"/><path d="M5 10h14"/><path d="M9 4v4"/><path d="M15 4v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 8v4l3 2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V10"/><path d="M10 20V10"/><path d="M14 20V10"/><path d="M18 20V10"/><path d="M3 10l9-6 9 6z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M4 7h11v10H4z"/><path d="M15 10l5-3v10l-5-3"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><path d="M12 15v2"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 11.9v.2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></symbol><symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 5a4 4 0 0 0-4.6 5.4L4 16.8V20h3.2l6.4-6.4A4 4 0 0 0 19 9l-2.5 2.5-2.5-.5-.5-2.5L16 6z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M20 20l-4-4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></symbol></svg>
+<svg class="sprite" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M20 20l-4-4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><path d="M12 15v2"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 11.9v.2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></symbol><symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 5a4 4 0 0 0-4.6 5.4L4 16.8V20h3.2l6.4-6.4A4 4 0 0 0 19 9l-2.5 2.5-2.5-.5-.5-2.5L16 6z"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" id="top-bar">
-  <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="Cyber Insight home"><svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.5v8.2c0 8-5 14.2-12 17.3C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>
-    <nav class="nav" id="navLinks" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="news.html">News</a>
-      <div class="nav-dd series-dropdown-wrapper">
-        <button type="button" class="series-dropdown-trigger" aria-haspopup="true" aria-expanded="false">New Series <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="dd-menu">
-          <a href="series.html#cybersecurity-for-everyone"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Cybersecurity for Everyone</a>
-          <a href="series.html#security-in-5-minutes"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Security in 5 Minutes</a>
-          <a href="series.html#threat-of-the-week"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Threat of the Week</a>
-          <a href="series.html#playbook-monday"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Playbook Monday</a>
-          <a href="series.html#myth-vs-reality"><svg class="ic" aria-hidden="true"><use href="#i-scales"/></svg>Myth vs Reality</a>
-          <a href="series.html#tool-spotlight"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Tool Spotlight</a>
-          <a class="dd-all" href="series.html">All series <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="episodes.html">All episodes <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-      <a href="grc.html">GRC</a>
-      <a href="investigations.html">Investigations</a>
-      <a href="shorts.html">Shorts</a>
-      <a href="about.html">About</a>
+<header class="home-header">
+  <div class="home-wrap home-bar">
+    <a class="home-brand" href="index.html"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 30 34"><path d="M15 1 28 6v11c0 8-6 13-13 16C8 30 2 25 2 17V6Z"/><path d="m9 16 5 5 8-9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber Insight</a>
+    <nav aria-label="Main">
+      <ul class="home-menu" id="navLinks">
+        <li><a href="series.html">Series</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="investigations.html">Investigations</a></li>
+        <li><a href="grc.html">GRC</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="home-menu-search"><a href="search.html">Search</a></li>
+      </ul>
     </nav>
-    <div class="tools">
-      <a class="icon-btn" href="search.html" aria-label="Search Cyber Insight"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></a>
-      <a class="btn btn-primary btn-sm sub-btn" href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
-      <button class="icon-btn menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="home-tools">
+      <a class="home-icon-btn" href="search.html" aria-label="Search Cyber Insight"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <a class="home-btn" href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      <button class="home-icon-btn home-menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Learn<i></i>Investigate<i></i>Understand<i></i>Stay safe</p>
+  <section class="home-hero" id="series" aria-labelledby="hero-title">
+    <div class="home-wrap">
+      <div class="home-hero-grid">
+        <div class="home-hero-copy">
           <h1 id="hero-title">Cybersecurity in Plain English</h1>
-          <p class="lede">Real threats, real cases and practical guidance to help you stay safer in a digital world.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="series.html">Explore Series <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-secondary" href="article-10.html">Latest Episode</a>
+          <p class="home-intro">Real threats, real cases and practical guidance to help you stay safer in a digital world.</p>
+          <div class="home-chosen" aria-live="polite">
+            <h2 id="seriesName">Cybersecurity for Everyone</h2>
+            <p id="seriesDesc">The original ten-part series: real online threats explained without the jargon.</p>
+            <a class="home-btn" id="seriesLink" href="series.html#cybersecurity-for-everyone">Open the 10 episodes</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-art" aria-hidden="true"><img src="assets/illustrations/hero.svg" alt="" width="720" height="480" decoding="async"></div>
-          <article class="latest">
-            <span class="tag">Latest Episode</span>
-            <p class="ep-line">Episode 10 · Cybersecurity for Everyone</p>
-            <h2><a href="article-10.html" data-read>What Happens to Your Information After a Data Breach?</a></h2>
-            <p class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>2 Nov 2026</span><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>8 min read</span></p>
-            <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
-          </article>
+        <div class="home-symbol">
+          <canvas id="symbol" width="1160" height="1120" role="img" aria-label="3D shield made of dots"></canvas>
+          <button class="home-icon-btn home-pause" id="symbolPause" type="button" aria-label="Pause animation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <noscript><svg class="home-symbol-still" viewBox="0 0 145 140" aria-hidden="true"><circle cx="72.5" cy="70" r="67.5"/><g transform="translate(24.500 22) scale(.96)"><path d="M50 4 90 18v32c0 24-17 38-40 47C27 88 10 74 10 50V18Z"/><path d="M30 50 45 65 72 34" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></noscript>
         </div>
       </div>
-    </section>
+      <div class="home-tabs" id="seriesTabs">
+        <a class="home-tab" href="series.html#cybersecurity-for-everyone" data-series="cybersecurity-for-everyone" data-desc="The original ten-part series: real online threats explained without the jargon." data-link="Open the 10 episodes">Cybersecurity for Everyone</a>
+        <a class="home-tab" href="series.html#security-in-5-minutes" data-series="security-in-5-minutes" data-desc="Practical how-tos you can finish in one sitting." data-link="Open the 10 episodes">Security in 5 Minutes</a>
+        <a class="home-tab" href="series.html#threat-of-the-week" data-series="threat-of-the-week" data-desc="One attack technique explained, mapped to MITRE ATT&amp;CK, with detection tips." data-link="Open the 10 episodes">Threat of the Week</a>
+        <a class="home-tab" href="series.html#playbook-monday" data-series="playbook-monday" data-desc="Step-by-step defender checklists for when something goes wrong." data-link="Open the 10 episodes">Playbook Monday</a>
+        <a class="home-tab" href="series.html#myth-vs-reality" data-series="myth-vs-reality" data-desc="Common security beliefs, fact-checked." data-link="Open the 10 episodes">Myth vs Reality</a>
+        <a class="home-tab" href="series.html#tool-spotlight" data-series="tool-spotlight" data-desc="Free and open-source security tools: what they do and where they fall short." data-link="Open the 10 episodes">Tool Spotlight</a>
+      </div>
+    </div>
+  </section>
 
-    <ul class="features" aria-label="What you will find here">
-      <li><a href="series.html"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>New Series</b><span>Structured learning with 10 episodes each</span></span></a></li>
-      <li><a href="investigations.html"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span><b>Investigations</b><span>Real incidents and what we can learn</span></span></a></li>
-      <li><a href="grc.html"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span><b>GRC</b><span>Governance, risk and compliance explained</span></span></a></li>
-      <li><a href="shorts.html"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><span><b>Cyber Pocket</b><span>Quick, practical tips under 30 seconds</span></span></a></li>
+  <section class="home-latest" aria-labelledby="latest-title">
+    <div class="home-wrap">
+      <div class="home-latest-copy">
+        <p>Latest episode: number 10, 2 Nov 2026, 8 min read</p>
+        <h2 id="latest-title">What Happens to Your Information After a Data Breach?</h2>
+      </div>
+      <a class="home-btn home-btn-sand" href="article-10.html" data-read>Read episode 10</a>
+    </div>
+  </section>
+
+  <section class="home-wrap home-section" id="behind-the-breach" aria-labelledby="inv-title">
+    <h2 id="inv-title">Latest investigations</h2>
+    <ul class="home-cases">
+        <li><a class="home-case" href="behind-the-breach-05.html" data-read>
+          <svg aria-hidden="true" viewBox="0 0 500 130"><path class="pic-line" d="M50 65h400"/><circle class="pic-disc" cx="50" cy="65" r="34"/><circle class="pic-disc-ink" cx="50" cy="55" r="10"/><path class="pic-disc-ink" d="M32 84a18 18 0 0 1 36 0Z"/><rect class="pic-sand" x="216" y="31" width="68" height="68" rx="12"/><path class="pic-ink" d="m240 53-12 12 12 12M260 53l12 12-12 12"/><path class="pic-blue" d="M418 38h64v54h-64z"/><path class="pic-ink" d="M418 56h64M418 74h64"/></svg>
+          <span class="home-case-meta">Case 05, 5 Dec 2026, 9 min read</span>
+          <h3>One Hijacked GitHub Account Reached 1Password's Backend</h3>
+          <span class="home-case-text">A single compromised developer account reached source code, build systems and customer account records. Password vaults were reported untouched.</span>
+        </a></li>
+        <li><a class="home-case" href="behind-the-breach-04.html" data-read>
+          <svg aria-hidden="true" viewBox="0 0 500 130"><path class="pic-line" d="M50 65h400"/><circle class="pic-sand" cx="50" cy="65" r="34"/><circle class="pic-ink" cx="46" cy="61" r="12"/><path class="pic-ink" stroke-linecap="round" d="m55 70 11 11"/><rect class="pic-blue" x="216" y="31" width="68" height="68" rx="12"/><path class="pic-ink" d="M230 52h40M230 66h40M230 80h24"/><circle class="pic-disc" cx="450" cy="65" r="34"/><path class="pic-disc-line" d="M450 65V44M450 65l13 9"/></svg>
+          <span class="home-case-meta">Case 04, 26 Oct 2026, 10 min read</span>
+          <h3>How Researchers Got Inside Anthropic in Less Than 12 Hours</h3>
+          <span class="home-case-text">The incident reveals how vulnerabilities in everyday business software can expose sensitive information inside even the world's leading AI companies.</span>
+        </a></li>
     </ul>
+  </section>
 
-    <section class="news-section" id="breaking" aria-labelledby="breaking-title"><div class="section-head"><h2 id="breaking-title">Breaking news</h2><a class="link-more" href="news.html">All news <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><ul class="news-list"><li class="news-card"><p class="news-meta">27 Dec 2026 · Breaking news</p><h3><a href="news-breaking-2026-12-27-iphone-ipad-27-3-1-update.html">Update your iPhone or iPad to 27.3.1: Apple fixes a flaw that may have been used in attacks</a></h3><p>Apple released iOS 27.3.1 and iPadOS 27.3.1 on 21 December to fix a flaw in the backup system, CVE-2026-145459. Apple says it is aware of a report that the flaw may have been used in an extremely sophisticated attack against specific targeted people. The US cyber agency CISA added it to its list of exploited flaws on 22 December.</p><a class="news-read" href="news-breaking-2026-12-27-iphone-ipad-27-3-1-update.html" aria-label="Read: Update your iPhone or iPad to 27.3.1: Apple fixes a flaw that may have been used in attacks">Read brief and evidence <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul></section>
-    <section class="news-section" aria-labelledby="latest-news-title"><div class="section-head"><h2 id="latest-news-title">Latest cybersecurity news</h2><a class="link-more" href="news.html">All 45 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><p class="news-meta">24 December 2026 · Nine editorial sections</p><ul class="news-list"><li class="news-card"><h3><a href="news.html#cybersecurity-for-everyone">Cybersecurity for Everyone</a></h3><p>Why a loyalty-card breach matters even without stolen passwords</p><a class="news-read" href="news.html#cybersecurity-for-everyone">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#security-in-5-minutes">Security in 5 Minutes</a></h3><p>Do a five-minute Chrome security check before the holidays</p><a class="news-read" href="news.html#security-in-5-minutes">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#threat-of-the-week">Threat of the Week</a></h3><p>Actively exploited ASP.NET flaw: what defenders need to know</p><a class="news-read" href="news.html#threat-of-the-week">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#playbook-monday">Playbook Monday</a></h3><p>Emergency patch response for public-facing Windows services</p><a class="news-read" href="news.html#playbook-monday">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#myth-vs-reality">Myth vs Reality</a></h3><p>Myth: a breach means bank details were stolen</p><a class="news-read" href="news.html#myth-vs-reality">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#tool-spotlight">Tool Spotlight</a></h3><p>Suricata 8.0.9: update a network detection sensor safely</p><a class="news-read" href="news.html#tool-spotlight">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#grc">Governance, Risk and Compliance</a></h3><p>ICO cyber incident reporting: board-level evidence for 2027</p><a class="news-read" href="news.html#grc">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#investigations">Behind the Breach</a></h3><p>GitHub’s December postmortem: internal repositories and customer information</p><a class="news-read" href="news.html#investigations">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li class="news-card"><h3><a href="news.html#shorts">Cyber Pocket Shorts</a></h3><p>30-second brief: check a real breach notice</p><a class="news-read" href="news.html#shorts">Explore 5 briefs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul></section>
-
-    <section class="section" id="series" aria-labelledby="series-title">
-      <div class="section-head">
-        <h2 id="series-title">Our Series</h2>
-        <a class="link-more" href="series.html">View All Series <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <ul class="series-cards">
-        <li class="s-card tone-navy">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/series-cybersecurity-for-everyone.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div class="s-body">
-            <h3><a href="series.html#cybersecurity-for-everyone">Cybersecurity for Everyone</a></h3>
-            <p>The original ten-part series: real online threats explained without the jargon.</p>
-            <div class="s-foot"><span class="tag">10 Episodes</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-          </div>
-        </li>
-        <li class="s-card tone-blue">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/series-security-in-5-minutes.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div class="s-body">
-            <h3><a href="series.html#security-in-5-minutes">Security in 5 Minutes</a></h3>
-            <p>Practical how-tos you can finish in one sitting.</p>
-            <div class="s-foot"><span class="tag">10 Episodes</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-          </div>
-        </li>
-        <li class="s-card tone-red">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/series-threat-of-the-week.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div class="s-body">
-            <h3><a href="series.html#threat-of-the-week">Threat of the Week</a></h3>
-            <p>One attack technique explained, mapped to MITRE ATT&amp;CK, with detection tips.</p>
-            <div class="s-foot"><span class="tag">10 Episodes</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-          </div>
-        </li>
-        <li class="s-card tone-green">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/series-playbook-monday.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div class="s-body">
-            <h3><a href="series.html#playbook-monday">Playbook Monday</a></h3>
-            <p>Step-by-step defender checklists for when something goes wrong.</p>
-            <div class="s-foot"><span class="tag">10 Episodes</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-          </div>
-        </li>
-        <li class="s-card tone-amber">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/series-myth-vs-reality.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div class="s-body">
-            <h3><a href="series.html#myth-vs-reality">Myth vs Reality</a></h3>
-            <p>Common security beliefs, fact-checked.</p>
-            <div class="s-foot"><span class="tag">10 Episodes</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-          </div>
-        </li>
-        <li class="s-card tone-violet">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/series-tool-spotlight.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div class="s-body">
-            <h3><a href="series.html#tool-spotlight">Tool Spotlight</a></h3>
-            <p>Free and open-source security tools: what they do and where they fall short.</p>
-            <div class="s-foot"><span class="tag">10 Episodes</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section" id="behind-the-breach" aria-labelledby="inv-title">
-      <div class="section-head">
-        <h2 id="inv-title">Latest Investigations</h2>
-        <a class="link-more" href="investigations.html">View All <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <ul class="teasers">
-        <li class="row" data-tags="data-breach">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/case-vault.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div>
-            <p class="ep-line">Case 05 · Password management and developer infrastructure</p>
-            <h3><a href="behind-the-breach-05.html" data-read>One Hijacked GitHub Account Reached 1Password's Backend</a></h3>
-            <p>A single compromised developer account reached source code, build systems and customer account records. Password vaults were reported untouched.</p>
-            <p class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>5 Dec 2026</span><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9 min read</span></p>
-          </div>
-          <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </li>
-        <li class="row" data-tags="third-party">
-          <div class="art" aria-hidden="true"><img src="assets/illustrations/case-ai.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-          <div>
-            <p class="ep-line">Case 04 · Artificial intelligence and third-party SaaS</p>
-            <h3><a href="behind-the-breach-04.html" data-read>How Researchers Got Inside Anthropic in Less Than 12 Hours</a></h3>
-            <p>The incident reveals how vulnerabilities in everyday business software can expose sensitive information inside even the world's leading AI companies.</p>
-            <p class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>26 Oct 2026</span><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>10 min read</span></p>
-          </div>
-          <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </li>
-      </ul>
-    </section>
-
-    <section class="band" aria-labelledby="band-title">
-      <div>
-        <h2 id="band-title">Something confusing, or a topic you want explained?</h2>
-        <p>Tell me what to explain next.</p>
-      </div>
-      <a class="btn" href="about.html#feedback">Send feedback <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </section>
-  </div>
+  <section class="home-wrap home-section home-news" id="news" aria-labelledby="latest-news-title">
+    <div class="home-section-head">
+      <h2 id="latest-news-title">Latest news</h2>
+      <a href="news.html">All 45 briefs, 24 December 2026</a>
+    </div>
+    <ul>
+      <li><a class="home-row" href="news-breaking-2026-12-27-iphone-ipad-27-3-1-update.html"><span class="home-row-label"><span class="home-breaking">Breaking, 27 Dec 2026</span></span><span class="home-row-title">Update your iPhone or iPad to 27.3.1: Apple fixes a flaw that may have been used in attacks</span></a></li>
+      <li><a class="home-row" href="news.html#cybersecurity-for-everyone"><span class="home-row-label">For Everyone</span><span class="home-row-title">Why a loyalty-card breach matters even without stolen passwords</span></a></li>
+      <li><a class="home-row" href="news.html#threat-of-the-week"><span class="home-row-label">Threat of the Week</span><span class="home-row-title">Actively exploited ASP.NET flaw: what defenders need to know</span></a></li>
+      <li><a class="home-row" href="news.html#playbook-monday"><span class="home-row-label">Playbook Monday</span><span class="home-row-title">Emergency patch response for public-facing Windows services</span></a></li>
+      <li><a class="home-row" href="news.html#tool-spotlight"><span class="home-row-label">Tool Spotlight</span><span class="home-row-title">Suricata 8.0.9: update a network detection sensor safely</span></a></li>
+      <li><a class="home-row" href="news.html#investigations"><span class="home-row-label">Behind the Breach</span><span class="home-row-title">GitHub’s December postmortem: internal repositories and customer information</span></a></li>
+    </ul>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="index.html" aria-label="Cyber Insight home"><svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.5v8.2c0 8-5 14.2-12 17.3C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>
-        <p class="foot-desc">An independent publication that explains online threats in plain language, for everyone.</p>
+<footer class="home-footer">
+  <div class="home-wrap">
+    <div class="home-foot-grid">
+      <div class="home-foot-ask">
+        <h2>Something confusing, or a topic you want explained?</h2>
+        <a class="home-btn home-btn-sand" href="about.html#feedback">Send feedback</a>
       </div>
-      <div>
-        <p class="foot-title">Explore</p>
-        <ul class="foot-list">
+      <div class="home-foot-info">
+        <p>An independent publication that explains online threats in plain language, for everyone.</p>
+        <ul class="home-foot-links">
           <li><a href="series.html">All series</a></li>
           <li><a href="episodes.html">Episode archive</a></li>
           <li><a href="news.html">Latest news</a></li>
@@ -208,23 +138,18 @@
           <li><a href="grc.html">Governance, risk and compliance</a></li>
           <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
           <li><a href="about.html">About the author</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot-title">Get in touch</p>
-        <ul class="foot-list">
-          <li><a href="about.html#feedback">Send feedback or questions</a></li>
-          <li><a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer">Cyber Pocket (YouTube Shorts) ↗</a></li>
+          <li><a href="https://www.youtube.com/@CyberPocket26" rel="noopener">YouTube</a></li>
           <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
           <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
           <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-base">
-      <p class="legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
-      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Light / dark</button>
+    <div class="home-foot-tools">
+      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-label">Light / dark</span></button>
+      <div id="langSlot"></div>
     </div>
+    <p class="home-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
   </div>
 </footer>
 
@@ -233,7 +158,7 @@
 <script src="js/cms.js?v=17"></script>
 <script src="js/app.js?v=17"></script>
 <script src="js/site.js?v=3"></script>
-<script src="js/translator.js?v=17"></script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="js/home.js?v=3"></script>
+<script src="js/translator.js?v=18"></script>
 </body>
 </html>

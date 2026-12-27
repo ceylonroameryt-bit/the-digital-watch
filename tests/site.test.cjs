@@ -520,3 +520,28 @@ test('hub pages are in step with the content file they are generated from', () =
   execFileSync(process.execPath, ['scripts/generate-hub-pages.mjs'], { cwd: root });
   for (const file of hubPages) assert.equal(read(file), before[file], `${file} is stale: run node scripts/generate-hub-pages.mjs`);
 });
+
+test('homepage series buttons change the name, description and link together', () => {
+  const plain = parseHTML(read('index.html')).document;
+  assert.equal(plain.querySelectorAll('#seriesTabs a[href^="series.html#"]').length, 6, 'six links without JavaScript');
+
+  const app = boot('index.html');
+  const tabs = [...app.document.querySelectorAll('#seriesTabs button')];
+  assert.equal(tabs.length, 6);
+  for (const tab of tabs) {
+    app.fire(tab, 'click');
+    assert.deepEqual(tabs.filter(t => t.getAttribute('aria-pressed') === 'true'), [tab]);
+    assert.equal(app.document.querySelector('#seriesName').textContent, tab.textContent);
+    assert.equal(app.document.querySelector('#seriesDesc').textContent, tab.getAttribute('data-desc'));
+    assert.equal(app.document.querySelector('#seriesLink').getAttribute('href'), 'series.html#' + tab.getAttribute('data-series'));
+  }
+});
+
+test('homepage keeps breaking news, the disclaimer and an in-footer language button', () => {
+  const { document } = boot('index.html');
+  const breaking = require('../scripts/news-content.json').breaking.map(a => a.file + a.date).sort((a, b) => b.slice(-10).localeCompare(a.slice(-10)));
+  if (breaking.length) assert.equal(document.querySelector('#news .home-row').getAttribute('href'), breaking[0].slice(0, -10));
+  assert.match(document.querySelector('.home-legal').textContent, /Research and educational disclaimer/);
+  assert.ok(document.querySelector('.home-footer #ciFloatingTranslateBtn'));
+  assert.ok(boot('news.html').document.querySelector('body > #ciFloatingTranslateWrap'), 'other pages keep the floating button');
+});
