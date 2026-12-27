@@ -37,6 +37,10 @@ A test fails if the committed pages differ from what the generator produces. The
 
 Reading progress on the series pages records which episodes a reader opened from a hub page, on their device only.
 
+## Breaking news
+
+One-off news posts live in the `breaking` list of `scripts/news-content.json`, separate from the dated edition. The rules for choosing and writing them are in `BREAKING_NEWS.md`. After adding one, run the generator, `npm test` and `npm run build`. The generator also adds the post to `sitemap.xml`.
+
 ## Feedback and reactions
 
 Feedback prepares an email to the address already published on the site. The reader reviews and sends it in their email app, or copies the draft into webmail. Preparing or copying does not send or publish anything. There is no hosted comment service or shared reaction database.
