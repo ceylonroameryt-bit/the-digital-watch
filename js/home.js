@@ -2,24 +2,6 @@
 (function () {
   'use strict';
 
-  /* Google Translate is large, so it loads only for a saved language or when the language box is used. */
-  var translateAsked = false;
-  function loadTranslate() {
-    if (translateAsked) return;
-    translateAsked = true;
-    var s = document.createElement('script');
-    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    document.body.appendChild(s);
-  }
-  var savedLang = /googtrans=\/[^/]+\/(?!en\b)/.test(document.cookie || '');
-  try { savedLang = savedLang || (localStorage.getItem('ci_lang_code') || 'en') !== 'en'; } catch (e) { /* storage blocked */ }
-  if (savedLang) window.addEventListener('load', loadTranslate);
-  ['pointerover', 'focusin', 'click'].forEach(function (type) {
-    document.addEventListener(type, function (e) {
-      if (e.target.closest && e.target.closest('#ciLangNavWrap, #ciFloatingTranslateWrap')) loadTranslate();
-    }, true);
-  });
-
   var SHAPES = {
     'cybersecurity-for-everyone': { label: 'shield', color: '#FFEBBF', fill: 'M50 4 90 18v32c0 24-17 38-40 47C27 88 10 74 10 50V18Z', cut: 'M30 50 45 65 72 34' },
     'security-in-5-minutes': { label: 'stopwatch', color: '#DFE6F5', fill: 'M50 14a42 42 0 1 1 0 84a42 42 0 1 1 0-84ZM42 1h16v12H42Z', cut: 'M50 32V56L66 66' },

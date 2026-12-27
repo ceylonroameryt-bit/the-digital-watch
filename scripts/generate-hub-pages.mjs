@@ -1,8 +1,9 @@
 // Generates the hub pages (home, series, episodes, GRC, investigations,
 // shorts, about, search) from scripts/site-content.json so every listing,
-// header and footer stays in step. Article pages are hand-written and are
-// not touched. Run: node scripts/generate-hub-pages.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+// header and footer stays in step. Article pages are hand-written: only their
+// header, footer, stylesheets and fonts are set here.
+// Run: node scripts/generate-hub-pages.mjs
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const content = JSON.parse(await readFile(new URL('scripts/site-content.json', root), 'utf8'));
@@ -10,7 +11,7 @@ const { series, investigations, shorts } = content;
 const news = JSON.parse(await readFile(new URL('scripts/news-content.json', root), 'utf8'));
 const SITE = 'https://thecyberinsight.online/';
 const YT = 'https://www.youtube.com/@CyberPocket26';
-const V = '3';
+const V = '4';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = n => String(n).padStart(2, '0');
@@ -72,83 +73,55 @@ const epIcon = (title, fallback) => (KEYWORDS.find(([re]) => re.test(title)) || 
 const allEpisodes = series.flatMap(s => s.eps.map(e => ({ ...e, series: s })));
 const latest = series[0].eps[9];
 
-/* ── Shared chrome ── */
-const NAV = [['index.html', 'Home', 'home'], ['news.html', 'News', 'news'], ['series.html', 'New Series', 'series'], ['grc.html', 'GRC', 'grc'], ['investigations.html', 'Investigations', 'investigations'], ['shorts.html', 'Shorts', 'shorts'], ['about.html', 'About', 'about']];
-const logo = `<svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.5v8.2c0 8-5 14.2-12 17.3C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const brand = `<a class="brand" href="index.html" aria-label="Cyber Insight home">${logo}<span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>`;
-
-function header(active) {
-  const links = NAV.map(([href, label, key]) => {
-    if (key !== 'series') return `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
-    return `<div class="nav-dd series-dropdown-wrapper${active === 'series' ? ' current' : ''}">
-        <button type="button" class="series-dropdown-trigger" aria-haspopup="true" aria-expanded="false">New Series ${ic('chevron')}</button>
-        <div class="dd-menu">
-          ${series.map(s => `<a href="series.html#${s.id}">${ic(s.icon)}${esc(s.name)}</a>`).join('\n          ')}
-          <a class="dd-all" href="series.html">All series ${ic('arrow')}</a>
-          <a href="episodes.html">All episodes ${ic('arrow')}</a>
-        </div>
-      </div>`;
-  }).join('\n      ');
-  return `<a class="skip" href="#main">Skip to content</a>
-<header class="site-header" id="top-bar">
-  <div class="wrap bar">
-    ${brand}
-    <nav class="nav" id="navLinks" aria-label="Main">
-      ${links}
+/* ── Header and footer, the same on every page (styles/site.css) ── */
+const NAV = [['series.html', 'Series'], ['news.html', 'News'], ['investigations.html', 'Investigations'], ['grc.html', 'GRC'], ['about.html', 'About']];
+const homeBrand = `<a class="home-brand" href="index.html"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 30 34"><path d="M15 1 28 6v11c0 8-6 13-13 16C8 30 2 25 2 17V6Z"/><path d="m9 16 5 5 8-9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber Insight</a>`;
+const header = active => `<a class="skip" href="#main">Skip to content</a>
+<header class="home-header">
+  <div class="home-wrap home-bar">
+    ${homeBrand}
+    <nav aria-label="Main">
+      <ul class="home-menu" id="navLinks">
+        ${NAV.map(([href, label]) => `<li><a href="${href}"${href === active + '.html' ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n        ')}
+        <li class="home-menu-search"><a href="search.html">Search</a></li>
+      </ul>
     </nav>
-    <div class="tools">
-      <a class="icon-btn" href="search.html" aria-label="Search Cyber Insight"${active === 'search' ? ' aria-current="page"' : ''}>${ic('search')}</a>
-      <a class="btn btn-primary btn-sm sub-btn" href="${YT}?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
-      <button class="icon-btn menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">${ic('menu')}</button>
+    <div class="home-tools">
+      <a class="home-icon-btn" href="search.html" aria-label="Search Cyber Insight">${ic('search')}</a>
+      <a class="home-btn" href="${YT}?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      <button class="home-icon-btn home-menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">${ic('menu')}</button>
     </div>
   </div>
 </header>`;
-}
-
-const footer = () => `<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        ${brand}
-        <p class="foot-desc">An independent publication that explains online threats in plain language, for everyone.</p>
+const footer = (feedback = 'about.html#feedback') => `<footer class="home-footer">
+  <div class="home-wrap">
+    <div class="home-foot-grid">
+      <div class="home-foot-ask">
+        <h2>Something confusing, or a topic you want explained?</h2>
+        <a class="home-btn home-btn-sand" href="${feedback}">Send feedback</a>
       </div>
-      <div>
-        <p class="foot-title">Explore</p>
-        <ul class="foot-list">
-          <li><a href="series.html">All series</a></li>
-          <li><a href="episodes.html">Episode archive</a></li>
-          <li><a href="news.html">Latest news</a></li>
-          <li><a href="investigations.html">Investigations</a></li>
-          <li><a href="grc.html">Governance, risk and compliance</a></li>
-          <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
-          <li><a href="about.html">About the author</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot-title">Get in touch</p>
-        <ul class="foot-list">
-          <li><a href="about.html#feedback">Send feedback or questions</a></li>
-          <li><a href="${YT}" target="_blank" rel="noopener noreferrer">Cyber Pocket (YouTube Shorts) ↗</a></li>
-          <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
-          <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
-          <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
+      <div class="home-foot-info">
+        <p>An independent publication that explains online threats in plain language, for everyone.</p>
+        <ul class="home-foot-links">
+          ${[['series.html', 'All series'], ['episodes.html', 'Episode archive'], ['news.html', 'Latest news'], ['investigations.html', 'Investigations'], ['grc.html', 'Governance, risk and compliance'], ['shorts.html', 'Cyber Pocket Shorts'], ['about.html', 'About the author'], [YT, 'YouTube'], ['https://sujampathirathnayaka.com/', 'Portfolio'], ['https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/', 'LinkedIn'], ['.well-known/security.txt', 'Report a vulnerability']].map(([href, label]) => `<li><a href="${href}"${href.startsWith('https') ? ' rel="noopener"' : ''}>${label}</a></li>`).join('\n          ')}
         </ul>
       </div>
     </div>
-    <div class="foot-base">
-      <p class="legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
-      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">${ic('sun')}Light / dark</button>
+    <div class="home-foot-tools">
+      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">${ic('sun')}<span class="theme-label">Light / dark</span></button>
+      <div id="langSlot"></div>
     </div>
+    <p class="home-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
   </div>
 </footer>`;
+const FONTS = ['display', 'text'].map(f => `  <link rel="preload" href="assets/fonts/red-hat-${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
+// Sets the theme before the first paint, so dark readers never see a white flash.
+const EARLY = `<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>`;
 
-const legal = /<p class="legal">(.*?)<\/p>/s.exec(footer())[1];
-
-function page({ file, key, title, description, main, dataPage = 'hub', chrome }) {
+function page({ file, key, title, description, main, dataPage = 'hub', home = false }) {
   const url = SITE + (file === 'index.html' ? '' : file);
-  const head = chrome ? chrome.header : header(key), foot = chrome ? chrome.footer : footer();
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${home ? ' class="home-page"' : ''}>
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7513183831923595" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
@@ -165,34 +138,30 @@ function page({ file, key, title, description, main, dataPage = 'hub', chrome })
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-${chrome ? `  <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
-` : `  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
-`}  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z' fill='%230B2D5B'/><path d='M12.500 17.500l4 4 7.500-8.500' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme')${chrome ? "||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')" : ''};if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="stylesheet" href="styles/${chrome ? 'home' : 'insight'}.css?v=${V}">
+${FONTS}
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z' fill='%230B2D5B'/><path d='M12.500 17.500l4 4 7.500-8.500' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  ${EARLY}
+  <link rel="stylesheet" href="styles/site.css?v=${V}">
+  <link rel="stylesheet" href="styles/${home ? 'home' : 'insight'}.css?v=${V}">
   <link rel="stylesheet" href="styles/translate.css?v=${V}">
 </head>
 <body data-page="${dataPage}">
 ${sprite()}
-${head}
+${header(key)}
 
 <main id="main">
 ${main}
 </main>
 
-${foot}
+${footer()}
 
 <div id="toast-container" role="status" aria-live="polite"></div>
 <div id="google_translate_element"></div>
 <script src="js/cms.js?v=17"></script>
 <script src="js/app.js?v=17"></script>
 <script src="js/site.js?v=${V}"></script>
-${chrome ? `<script src="js/home.js?v=${V}"></script>
-` : ''}<script src="js/translator.js?v=${chrome ? 18 : 17}"></script>${chrome ? '' : `
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>`}
+${home ? `<script src="js/home.js?v=${V}"></script>
+` : ''}<script src="js/translator.js?v=19"></script>
 </body>
 </html>
 `;
@@ -236,47 +205,7 @@ const invRow = (c, type = '') => `<li class="row${type ? ' result' : ''}" data-t
           ${ic('arrow', 'go')}
         </li>`;
 
-/* ── Home (own header, footer and styles/home.css) ── */
-const homeBrand = `<a class="home-brand" href="index.html"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 30 34"><path d="M15 1 28 6v11c0 8-6 13-13 16C8 30 2 25 2 17V6Z"/><path d="m9 16 5 5 8-9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber Insight</a>`;
-const homeHeader = () => `<a class="skip" href="#main">Skip to content</a>
-<header class="home-header">
-  <div class="home-wrap home-bar">
-    ${homeBrand}
-    <nav aria-label="Main">
-      <ul class="home-menu" id="navLinks">
-        ${[['series.html', 'Series'], ['news.html', 'News'], ['investigations.html', 'Investigations'], ['grc.html', 'GRC'], ['about.html', 'About']].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('\n        ')}
-        <li class="home-menu-search"><a href="search.html">Search</a></li>
-      </ul>
-    </nav>
-    <div class="home-tools">
-      <a class="home-icon-btn" href="search.html" aria-label="Search Cyber Insight">${ic('search')}</a>
-      <a class="home-btn" href="${YT}?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
-      <button class="home-icon-btn home-menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">${ic('menu')}</button>
-    </div>
-  </div>
-</header>`;
-const homeFooter = () => `<footer class="home-footer">
-  <div class="home-wrap">
-    <div class="home-foot-grid">
-      <div class="home-foot-ask">
-        <h2>Something confusing, or a topic you want explained?</h2>
-        <a class="home-btn home-btn-sand" href="about.html#feedback">Send feedback</a>
-      </div>
-      <div class="home-foot-info">
-        <p>An independent publication that explains online threats in plain language, for everyone.</p>
-        <ul class="home-foot-links">
-          ${[['series.html', 'All series'], ['episodes.html', 'Episode archive'], ['news.html', 'Latest news'], ['investigations.html', 'Investigations'], ['grc.html', 'Governance, risk and compliance'], ['shorts.html', 'Cyber Pocket Shorts'], ['about.html', 'About the author'], [YT, 'YouTube'], ['https://sujampathirathnayaka.com/', 'Portfolio'], ['https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/', 'LinkedIn'], ['.well-known/security.txt', 'Report a vulnerability']].map(([href, label]) => `<li><a href="${href}"${href.startsWith('https') ? ' rel="noopener"' : ''}>${label}</a></li>`).join('\n          ')}
-        </ul>
-      </div>
-    </div>
-    <div class="home-foot-tools">
-      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">${ic('sun')}<span class="theme-label">Light / dark</span></button>
-      <div id="langSlot"></div>
-    </div>
-    <p class="home-legal">${legal}</p>
-  </div>
-</footer>`;
-
+/* ── Home (own styles/home.css) ── */
 // Three-step pictures. A new case gets the search, record, time picture until it has its own.
 const STEP_PICS = {
   5: '<circle class="pic-disc" cx="50" cy="65" r="34"/><circle class="pic-disc-ink" cx="50" cy="55" r="10"/><path class="pic-disc-ink" d="M32 84a18 18 0 0 1 36 0Z"/><rect class="pic-sand" x="216" y="31" width="68" height="68" rx="12"/><path class="pic-ink" d="m240 53-12 12 12 12M260 53l12 12-12 12"/><path class="pic-blue" d="M418 38h64v54h-64z"/><path class="pic-ink" d="M418 56h64M418 74h64"/>',
@@ -297,7 +226,7 @@ const home = () => page({
   file: 'index.html', key: 'home', dataPage: 'index',
   title: 'Cyber Insight — Cybersecurity in Plain English',
   description: 'Real threats, real cases and practical guidance to help you stay safer in a digital world. Written by Poorna Sujampathi Rathnayaka.',
-  chrome: { header: homeHeader(), footer: homeFooter() },
+  home: true,
   main: `  <section class="home-hero" id="series" aria-labelledby="hero-title">
     <div class="home-wrap">
       <div class="home-hero-grid">
@@ -669,13 +598,40 @@ for (const [file, build] of Object.entries(pages)) {
   used.clear();
   // First pass collects the icons the page uses; the second emits the sprite with exactly those.
   build();
-  for (const n of ['chevron', 'arrow', 'search', 'menu', 'sun', ...series.map(s => s.icon)]) used.add(n);
+  for (const n of ['search', 'menu', 'sun']) used.add(n);
   await writeFile(new URL(file, root), build());
 }
+
+/* ── Shared header, footer and styles for the hand-written article pages ── */
+used.clear();
+// The footer is built first because the sprite in the header needs its sun icon.
+const articleFooter = `<!-- site footer -->\n${footer('#feedback')}\n<!-- /site footer -->`;
+const articleHeader = `<!-- site header -->\n${header()}\n${sprite()}\n<!-- /site header -->`;
+const articleHead = `<!-- site styles -->\n${FONTS}\n  ${EARLY}\n  <link rel="stylesheet" href="styles/site.css?v=${V}">\n  <link rel="stylesheet" href="styles/insight-article.css?v=${V}">\n  <!-- /site styles -->`;
+const swap = (html, file, what, pattern, value) => {
+  if (!pattern.test(html)) throw new Error(`${file}: no ${what} found`);
+  return html.replace(pattern, () => value);
+};
+let articles = 0;
+for (const file of (await readdir(root)).filter(f => f.endsWith('.html') && !pages[f])) {
+  const old = await readFile(new URL(file, root), 'utf8');
+  if (!old.includes('styles/insight-article.css')) continue;
+  let html = swap(old, file, 'header', /<!-- site header -->[\s\S]*?<!-- \/site header -->|<nav class="navbar"[\s\S]*?<\/nav>/, articleHeader);
+  html = swap(html, file, 'footer', /<!-- site footer -->[\s\S]*?<!-- \/site footer -->|<footer class="ci-footer">[\s\S]*?<\/footer>/, articleFooter);
+  html = swap(html, file, 'stylesheet', /<!-- site styles -->[\s\S]*?<!-- \/site styles -->|<link rel="stylesheet" href="styles\/insight-article\.css[^>]*>/, articleHead);
+  html = html.replace('<div class="art-hero">', '<div class="art-hero" id="main">')
+    .replace(/[ \t]*<link\s[^>]*https:\/\/fonts\.g(?:oogleapis|static)\.com[^>]*>\r?\n?/g, '')
+    .replace(/[ \t]*<script src="https:\/\/translate\.google\.com[^>]*><\/script>\r?\n?/, '')
+    .replace(/styles\/(main|modern)\.css\?v=\d+/g, 'styles/$1.css?v=18')
+    .replace(/js\/translator\.js\?v=\d+/, 'js/translator.js?v=19');
+  if (html !== old) await writeFile(new URL(file, root), html);
+  articles++;
+}
+
 const sitemapUrl = new URL('sitemap.xml', root);
 let sitemap = await readFile(sitemapUrl, 'utf8');
 for (const a of breaking.articles) {
   if (!sitemap.includes(`${SITE}${a.file}<`)) sitemap = sitemap.replace('</urlset>', () => `  <url>\n    <loc>${SITE}${a.file}</loc>\n    <lastmod>${a.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
 }
 await writeFile(sitemapUrl, sitemap);
-console.log(`Generated ${Object.keys(pages).length} hub pages`);
+console.log(`Generated ${Object.keys(pages).length} hub pages, updated the header and footer on ${articles} articles`);

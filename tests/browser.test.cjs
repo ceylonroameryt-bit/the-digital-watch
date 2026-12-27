@@ -127,7 +127,7 @@ test('Chromium: search, filters, narrow layout, reactions, theme, feedback and m
       q('#incident-mind-map').getBoundingClientRect().right <= innerWidth + 1;
     q('.btn-like').click(); q('.btn-clap').click();
     const theme = document.documentElement.dataset.theme;
-    q('#themeToggleNav').click();
+    q('.home-footer .theme-toggle-btn').click();
     const toggled = theme !== document.documentElement.dataset.theme;
     q('#fbMessage').value = 'Local browser test. Nothing sent.';
     q('#fbMessage').form.requestSubmit();

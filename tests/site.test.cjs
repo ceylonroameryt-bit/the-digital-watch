@@ -308,7 +308,7 @@ test('deployment contains public pages and security policy, excludes the local e
   assert.ok(fs.existsSync(path.join(root, 'dist/security-in-5-minutes-03.html')));
   assert.ok(fs.existsSync(path.join(root, 'dist/security-in-5-minutes-02.html')));
   assert.ok(fs.existsSync(path.join(root, 'dist/security-in-5-minutes-01.html')));
-  for (const file of [...hubPages, 'styles/insight.css', 'styles/insight-article.css', 'styles/translate.css', 'js/site.js']) {
+  for (const file of [...hubPages, 'styles/site.css', 'styles/home.css', 'styles/insight.css', 'styles/insight-article.css', 'styles/translate.css', 'js/site.js']) {
     assert.ok(fs.existsSync(path.join(root, 'dist', file)), file);
   }
   assert.ok(fs.existsSync(path.join(root, 'dist/sitemap.xml')));
@@ -502,23 +502,30 @@ test('behind-the-breach-05 renders the 1Password incident card, sources, and def
   assert.ok(app.document.querySelector('#sources-and-references'));
 });
 
-test('series hub lists 5 Season 1 series of 10 episodes and every dropdown links to it', () => {
-  const app = boot('series.html');
-  const cards = app.document.querySelectorAll('.sh-card');
+test('series hub lists 5 Season 1 series of 10 episodes', () => {
+  const cards = boot('series.html').document.querySelectorAll('.sh-card');
   assert.equal(cards.length, 5);
   for (const card of cards) assert.equal(card.querySelectorAll('.sh-eps li').length, 10, card.id);
-  for (const file of pages.filter(p => !hubPages.includes(p))) {
-    const { document } = parseHTML(read(file));
-    const links = [...document.querySelectorAll('.series-drop-season-list a')].map(a => a.getAttribute('href'));
-    assert.equal(links.length, 5, file);
-    for (const href of links) assert.ok(app.document.getElementById(href.split('#')[1]), href);
-  }
 });
 
-test('hub pages are in step with the content file they are generated from', () => {
-  const before = Object.fromEntries(hubPages.map(file => [file, read(file)]));
+test('every page has the same menu, footer and in-footer language button', () => {
+  const menu = d => [...d.querySelectorAll('#navLinks a, .home-foot-links a')].map(a => a.getAttribute('href'));
+  const expected = menu(parseHTML(read('index.html')).document);
+  assert.ok(expected.includes('series.html') && expected.includes('.well-known/security.txt'));
+  for (const file of pages) {
+    const { document } = parseHTML(read(file));
+    assert.deepEqual(menu(document), expected, file);
+    assert.equal(document.querySelectorAll('.home-header, .home-footer, #langSlot').length, 3, file);
+    assert.ok(document.querySelector('#main'), `${file} needs a target for the skip link`);
+    assert.match(read(file), /adsbygoogle\.js\?client=ca-pub-7513183831923595/, file);
+  }
+  for (const file of ['news.html', 'article-02.html']) assert.ok(boot(file).document.querySelector('.home-footer #ciFloatingTranslateBtn'), file);
+});
+
+test('hub pages, and article headers and footers, are in step with the generator', () => {
+  const before = Object.fromEntries(pages.map(file => [file, read(file)]));
   execFileSync(process.execPath, ['scripts/generate-hub-pages.mjs'], { cwd: root });
-  for (const file of hubPages) assert.equal(read(file), before[file], `${file} is stale: run node scripts/generate-hub-pages.mjs`);
+  for (const file of pages) assert.equal(read(file), before[file], `${file} is stale: run node scripts/generate-hub-pages.mjs`);
 });
 
 test('homepage series buttons change the name, description and link together', () => {
@@ -543,5 +550,4 @@ test('homepage keeps breaking news, the disclaimer and an in-footer language but
   if (breaking.length) assert.equal(document.querySelector('#news .home-row').getAttribute('href'), breaking[0].slice(0, -10));
   assert.match(document.querySelector('.home-legal').textContent, /Research and educational disclaimer/);
   assert.ok(document.querySelector('.home-footer #ciFloatingTranslateBtn'));
-  assert.ok(boot('news.html').document.querySelector('body > #ciFloatingTranslateWrap'), 'other pages keep the floating button');
 });

@@ -1,0 +1,150 @@
+/* Header, footer, fonts and colours shared by every page. The colours sit on the
+   header and footer themselves, so the older article styles cannot change them. */
+
+@font-face { font-family: 'Red Hat Display'; src: url('../assets/fonts/red-hat-display.woff2') format('woff2'); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: 'Red Hat Text'; src: url('../assets/fonts/red-hat-text.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:is(.home-page, .home-header, .home-footer, .skip) {
+  --ink: #0D1B45;
+  --navy: #14296B;
+  --slate: #41507F;
+  --line: #CBD4E8;
+  --mist: #F5F7FC;
+  --white: #FFFFFF;
+  --sand: #FFD98A;
+  --gold: #E5A823;
+
+  --page: var(--white);
+  --hero: var(--mist);
+  --card: var(--white);
+  --text: var(--ink);
+  --text-2: var(--slate);
+  --accent: var(--navy);
+  --on-accent: var(--white);
+  --link-hover: #8A5A00;
+  --row-hover: #EBF0FA;
+  --banner: var(--navy);
+  --footer: var(--ink);
+  --dot: var(--navy);
+  --tick: #FFD16B;
+  --pic-disc: var(--navy);
+  --pic-disc-ink: var(--white);
+  --display: 'Red Hat Display', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Red Hat Text', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+
+  /* Names used by styles/translate.css */
+  --ink-2: var(--text); --ink-3: var(--text-2); --ink-4: var(--text-2); --ink-5: var(--text-2);
+  --bg-2: var(--card); --bg-3: var(--hero);
+  --border: var(--line); --border-2: var(--line);
+  --blue: var(--accent); --blue-2: var(--accent); --blue-bg: var(--row-hover); --blue-bdr: var(--line);
+  --f-d: var(--body); --f-b: var(--body);
+}
+.home-page[data-theme="dark"], [data-theme="dark"] :is(.home-header, .home-footer, .skip) {
+  --line: #3A4278;
+  --page: #101536;
+  --hero: #101536;
+  --card: #1C2350;
+  --text: #FFFFFF;
+  --text-2: #D5D9F2;
+  --accent: var(--sand);
+  --on-accent: var(--ink);
+  --link-hover: var(--sand);
+  --row-hover: #1C2350;
+  --banner: #1C2350;
+  --footer: #090C22;
+  --dot: var(--sand);
+  --disc: #1C2350;
+  --tick: var(--ink);
+  --pic-disc: #D5D9F2;
+  --pic-disc-ink: var(--ink);
+  color-scheme: dark;
+}
+
+:where(.home-header, .home-footer) { font: 400 17px/1.5 var(--body); color: var(--text); }
+:where(.home-header, .home-footer) :where(ul, p, h2) { margin: 0; }
+:where(.home-header, .home-footer) :where(ul) { padding: 0; list-style: none; }
+:where(.home-header, .home-footer) :where(a) { color: var(--text); }
+:where(.home-header) :where(a:hover) { color: var(--link-hover); }
+:where(.home-header, .home-footer) :where(button) { font: inherit; }
+.home-header { background: var(--page); }
+.home-footer h2 { font-family: var(--display); }
+:is(.home-header, .home-footer) .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:is(.home-header, .home-footer) svg { display: block; }
+.home-footer :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.home-header :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--accent); color: var(--on-accent); border-radius: 6px; font-weight: 700; }
+.skip:focus { top: 12px; color: var(--on-accent); }
+.home-wrap { max-width: 1200px; margin: 0 auto; padding-inline: 32px; }
+
+.home-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; line-height: 1.5; text-decoration: none; cursor: pointer; }
+.home-btn:hover { color: var(--on-accent); text-decoration: underline; text-underline-offset: 3px; }
+.home-btn-sand { background: var(--sand); color: var(--ink); }
+.home-btn-sand:hover { color: var(--ink); }
+
+/* Header */
+.home-header { position: relative; z-index: 50; border-bottom: 1px solid var(--line); }
+.home-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 77px; padding-block: 14px; }
+.home-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 800 21px/1.2 var(--display); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.home-brand path:first-child { fill: var(--accent); }
+.home-brand path:last-child { fill: none; stroke: var(--tick); }
+.home-menu { display: flex; align-items: center; gap: 4px 28px; font-size: 16px; font-weight: 500; }
+.home-menu a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.home-menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.home-tools { display: flex; align-items: center; gap: 8px; }
+.home-tools .home-btn { min-height: 44px; padding: 10px 20px; font-size: 16px; line-height: 1.5; }
+.home-icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; }
+.home-icon-btn:hover { background: var(--row-hover); color: var(--text); }
+.home-menu-btn, .home-menu-search { display: none; }
+.home-menu .lang-btn { min-height: 44px; border-radius: 6px; }
+
+.home-menu a[aria-current="page"] { font-weight: 700; text-decoration: underline 3px var(--gold); text-underline-offset: 8px; }
+
+/* Footer */
+.home-footer { background: var(--footer); color: var(--white); }
+.home-footer a:not(.home-btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); }
+.home-footer a:not(.home-btn):hover { color: var(--sand); }
+.home-footer .home-wrap { padding-block: 56px 32px; }
+.home-foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.home-foot-ask { flex: 1 1 440px; }
+.home-foot-ask h2 { margin-bottom: 18px; font-size: 25px; font-weight: 700; line-height: 1.25; }
+.home-foot-info { flex: 0 1 460px; }
+.home-foot-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
+.home-foot-tools { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 20px; }
+.home-footer .theme-toggle-btn, .home-footer .lang-floating-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid #7D89B8; border-radius: 6px; background: none; color: var(--white); font: 600 16px/1.5 var(--body); box-shadow: none; cursor: pointer; }
+.home-footer .theme-toggle-btn:hover, .home-footer .lang-floating-btn:hover { background: var(--navy); border-color: var(--white); transform: none; }
+/* main.css shrinks the theme button to a round icon. */
+.home-footer .theme-toggle-btn { width: auto !important; height: auto !important; padding: 8px 16px !important; border: 1px solid #7D89B8 !important; border-radius: 6px !important; background: none !important; color: var(--white) !important; }
+.home-footer .theme-toggle-btn:hover { background: var(--navy) !important; }
+.home-footer .theme-label { display: inline !important; }
+/* main.css hides this button on phones, where it used to float over the text. */
+.home-footer .lang-floating-wrap { display: block !important; position: static; }
+body .lang-dropdown { --ink: var(--text); max-width: calc(100vw - 40px); background: var(--card); color: var(--text); }
+body .lang-dropdown > div { background: var(--card); }
+body .lang-chip { background: var(--card); color: var(--text); }
+body .lang-chip.active { background: var(--accent); color: var(--on-accent); }
+.home-footer .lang-dropdown { position: absolute; top: auto; right: auto; bottom: calc(100% + 10px); left: 0; }
+.home-legal { padding-top: 20px; border-top: 1px solid #3A4278; font-size: 14px; color: #D5D9F2; }
+
+#toast-container { position: fixed; right: 24px; bottom: 24px; z-index: 9000; display: flex; flex-direction: column; gap: 8px; }
+.toast { display: flex; align-items: center; gap: 9px; padding: 11px 18px; border: 1px solid #7D89B8; border-radius: 6px; background: #0D1B45; color: #FFFFFF; font-size: 15px; }
+
+/* The footer keeps its own language button at widths where the menu has no room for one. */
+@media (min-width: 760px) and (max-width: 1099px) { .home-menu { gap: 4px 18px; } .home-menu .lang-nav-item { display: none; } }
+@media (max-width: 759px) {
+  .home-menu-search { display: flex; }
+  .home-tools > a.home-icon-btn { display: none; }
+  .js .home-menu-btn { display: grid; }
+  .js .home-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px 32px 16px; border-bottom: 1px solid var(--line); background: var(--page); }
+  .js .home-menu.open { display: flex; }
+  .home-menu .lang-dropdown { right: auto; left: 0; }
+  html:not(.js) .home-bar, html:not(.js) .home-menu { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .home-wrap { padding-inline: 20px; }
+  .js .home-menu { padding-inline: 20px; }
+  .home-bar { gap: 8px; }
+  .home-tools { gap: 4px; }
+  .home-tools .home-btn { padding-inline: 14px; }
+}

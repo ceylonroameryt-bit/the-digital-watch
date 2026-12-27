@@ -549,6 +549,24 @@ window.googleTranslateElementInit = function () {
     }
   });
 
+  /* Google Translate is large, so it loads only for a saved language or when the language box is used. */
+  var translateAsked = false;
+  function loadTranslate() {
+    if (translateAsked) return;
+    translateAsked = true;
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.body.appendChild(s);
+  }
+  var savedLang = /googtrans=\/[^/]+\/(?!en\b)/.test(document.cookie || '');
+  try { savedLang = savedLang || (localStorage.getItem('ci_lang_code') || 'en') !== 'en'; } catch (e) { /* storage blocked */ }
+  if (savedLang) window.addEventListener('load', loadTranslate);
+  ['pointerover', 'focusin', 'click'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (e.target.closest && e.target.closest('#ciLangNavWrap, #ciFloatingTranslateWrap')) loadTranslate();
+    }, true);
+  });
+
   // Initialize
   function init() {
     // If google translate already loaded, run init

@@ -46,17 +46,15 @@
     }
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=17">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/modern.css?v=17">
-  <link rel="stylesheet" href="styles/insight-article.css?v=2">
+  <link rel="stylesheet" href="styles/main.css?v=18">
+  <link rel="stylesheet" href="styles/modern.css?v=18">
+  <!-- site styles -->
+  <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="styles/site.css?v=4">
+  <link rel="stylesheet" href="styles/insight-article.css?v=4">
+  <!-- /site styles -->
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231D4ED8'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800' font-size='12'>CI</text></svg>">
   <link rel="canonical" href="https://thecyberinsight.online/security-in-5-minutes-05.html">
@@ -69,93 +67,33 @@
   <div id="toast-container" role="status" aria-live="polite"></div>
 
   <!-- NAV -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-in">
-      <a href="index.html" class="brand" aria-label="Cyber Insight home">
-        <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <div class="brand-name">Cyber Insight</div>
-          <div class="brand-sub">Cybersecurity in Plain English</div>
-        </div>
-      </a>
-      <button class="m-btn" id="mBtn" aria-label="Menu" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li class="series-dropdown-wrapper">
-          <a href="series.html" class="series-dropdown-trigger" id="seriesDropdownTrigger" aria-haspopup="true" aria-expanded="false">
-            <span>New Series</span>
-            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <div class="series-dropdown-menu" id="seriesDropdownMenu" role="menu" aria-labelledby="seriesDropdownTrigger">
-            <div class="series-dropdown-grid">
-              <div class="series-drop-card">
-                <div class="series-drop-header">
-                  <span class="series-drop-pill">10-Part Curriculum</span>
-                  <h4 class="series-drop-name">Cybersecurity for Everyone</h4>
-                  <p class="series-drop-desc">Plain-language guides cutting through technical jargon to explain real-world threats.</p>
-                </div>
-                <ul class="series-drop-list">
-                  <li><a href="article.html"><span class="ep-num-pill">01</span> Can You Still Trust What You See &amp; Hear?</a></li>
-                  <li><a href="article-02.html"><span class="ep-num-pill">02</span> Someone Has Your Email. Now What?</a></li>
-                  <li><a href="article-03.html"><span class="ep-num-pill">03</span> I Clicked a Phishing Link. What to Do?</a></li>
-                  <li><a href="article-04.html"><span class="ep-num-pill">04</span> Your Session Was Stolen.</a></li>
-                  <li><a href="article-05.html"><span class="ep-num-pill">05</span> Why the Padlock Doesn't Mean Safe</a></li>
-                  <li><a href="article-06.html"><span class="ep-num-pill">06</span> Are Passkeys Killing Passwords?</a></li>
-                  <li><a href="article-07.html"><span class="ep-num-pill">07</span> The Fake Recruiter in Your LinkedIn</a></li>
-                  <li><a href="article-08.html"><span class="ep-num-pill">08</span> What a Scammer Learns in 10 Minutes</a></li>
-                  <li><a href="article-09.html"><span class="ep-num-pill">09</span> Your Bank Is Calling. Or Is It?</a></li>
-                  <li><a href="article-10.html"><span class="ep-num-pill">10</span> What Happens to Your Information After a Breach?</a></li>
-                </ul>
-                <div class="series-drop-footer">
-                  <a href="series.html#cybersecurity-for-everyone" class="series-drop-hub-link">View Full 10-Episode Hub →</a>
-                </div>
-              </div>
-              <div class="series-drop-card accent">
-                <div class="series-drop-header">
-                  <span class="series-drop-pill green">Zero-Trust Cases</span>
-                  <h4 class="series-drop-name">Behind the Breach</h4>
-                  <p class="series-drop-desc">Technical post-mortems investigating real enterprise intrusions and token theft.</p>
-                </div>
-                <ul class="series-drop-list">
-                  <li><a href="behind-the-breach-01.html"><span class="ep-num-pill red">MAG</span> Manchester Airports Group</a></li>
-                  <li><a href="behind-the-breach-02.html"><span class="ep-num-pill red">ASOS</span> ASOS Customer Data Breach</a></li>
-                  <li><a href="behind-the-breach-03.html"><span class="ep-num-pill red">PHP</span> PHP2Shell RCE Vulnerabilities</a></li>
-                  <li><a href="behind-the-breach-04.html"><span class="ep-num-pill red">ANTH</span> Anthropic Third-Party Breach</a></li>
-                  <li><a href="behind-the-breach-05.html"><span class="ep-num-pill red">1PW</span> 1Password GitHub Account Breach</a></li>
-                </ul>
-                <div class="series-drop-footer">
-                  <a href="investigations.html" class="series-drop-hub-link">View Investigations Archive →</a>
-                </div>
-              </div>
-            </div>
-            <div class="series-drop-season"><div class="series-drop-season-head"><span class="series-drop-pill">New · Season 1</span><a href="series.html" class="series-drop-season-all">All 5 series →</a></div><ul class="series-drop-season-list"><li><a href="series.html#security-in-5-minutes">Security in 5 Minutes</a></li><li><a href="series.html#threat-of-the-week">Threat of the Week</a></li><li><a href="series.html#playbook-monday">Playbook Monday</a></li><li><a href="series.html#myth-vs-reality">Myth vs Reality</a></li><li><a href="series.html#tool-spotlight">Tool Spotlight</a></li></ul></div>
-            <div class="series-drop-banner">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                <span style="font-size:.82rem;font-weight:700;color:var(--ink);"><strong>Cyber Pocket:</strong> 30-Second Security Shorts on YouTube</span>
-              </div>
-              <a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer" style="font-size:.8rem;font-weight:800;color:#DC2626;text-decoration:none;white-space:nowrap;">Watch Shorts →</a>
-            </div>
-          </div>
-        </li>
-        <li><a href="grc.html">GRC</a></li>
+  <!-- site header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="home-header">
+  <div class="home-wrap home-bar">
+    <a class="home-brand" href="index.html"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 30 34"><path d="M15 1 28 6v11c0 8-6 13-13 16C8 30 2 25 2 17V6Z"/><path d="m9 16 5 5 8-9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber Insight</a>
+    <nav aria-label="Main">
+      <ul class="home-menu" id="navLinks">
+        <li><a href="series.html">Series</a></li>
+        <li><a href="news.html">News</a></li>
         <li><a href="investigations.html">Investigations</a></li>
-        <li><a href="shorts.html">Shorts</a></li>
+        <li><a href="grc.html">GRC</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="search.html" class="nav-search" aria-label="Search Cyber Insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
-        <li><a href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" class="cta" target="_blank" rel="noopener noreferrer">Subscribe</a></li>
+        <li class="home-menu-search"><a href="search.html">Search</a></li>
       </ul>
+    </nav>
+    <div class="home-tools">
+      <a class="home-icon-btn" href="search.html" aria-label="Search Cyber Insight"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <a class="home-btn" href="https://www.youtube.com/@CyberPocket26?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      <button class="home-icon-btn home-menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
-  </nav>
+  </div>
+</header>
+<svg class="sprite" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M20 20l-4-4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol></svg>
+<!-- /site header -->
 
   <!-- ARTICLE HERO -->
-  <div class="art-hero">
+  <div class="art-hero" id="main">
     <div class="wrap">
       <div class="art-hero-in">
 
@@ -744,41 +682,39 @@
   </aside>
 
   <!-- FOOTER -->
-  <footer class="ci-footer">
-    <div class="ci-wrap">
-      <div class="ci-foot-grid">
-        <div>
-          <a class="brand" href="index.html" aria-label="Cyber Insight home"><svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12.500 17.500l4 4 7.500-8.500" stroke="#2563EB" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="brand-name">Cyber Insight</span><span class="brand-sub">Cybersecurity in Plain English</span></span></a>
-          <p class="ci-foot-desc">An independent publication that explains online threats in plain language, for everyone.</p>
-        </div>
-        <div>
-          <p class="ci-foot-title">Explore</p>
-          <ul class="ci-foot-list">
-            <li><a href="series.html">All series</a></li>
-            <li><a href="episodes.html">Episode archive</a></li>
-            <li><a href="investigations.html">Investigations</a></li>
-            <li><a href="grc.html">Governance, risk and compliance</a></li>
-            <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
-            <li><a href="about.html">About the author</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="ci-foot-title">Get in touch</p>
-          <ul class="ci-foot-list">
-            <li><a href="#feedback">Send feedback or questions</a></li>
-            <li><a href="https://www.youtube.com/@CyberPocket26" target="_blank" rel="noopener noreferrer">Cyber Pocket (YouTube Shorts) ↗</a></li>
-            <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
-            <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
-            <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
-          </ul>
-        </div>
+  <!-- site footer -->
+<footer class="home-footer">
+  <div class="home-wrap">
+    <div class="home-foot-grid">
+      <div class="home-foot-ask">
+        <h2>Something confusing, or a topic you want explained?</h2>
+        <a class="home-btn home-btn-sand" href="#feedback">Send feedback</a>
       </div>
-      <div class="ci-foot-base">
-        <p class="ci-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
-        <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">Light / dark</button>
+      <div class="home-foot-info">
+        <p>An independent publication that explains online threats in plain language, for everyone.</p>
+        <ul class="home-foot-links">
+          <li><a href="series.html">All series</a></li>
+          <li><a href="episodes.html">Episode archive</a></li>
+          <li><a href="news.html">Latest news</a></li>
+          <li><a href="investigations.html">Investigations</a></li>
+          <li><a href="grc.html">Governance, risk and compliance</a></li>
+          <li><a href="shorts.html">Cyber Pocket Shorts</a></li>
+          <li><a href="about.html">About the author</a></li>
+          <li><a href="https://www.youtube.com/@CyberPocket26" rel="noopener">YouTube</a></li>
+          <li><a href="https://sujampathirathnayaka.com/" rel="noopener">Portfolio</a></li>
+          <li><a href="https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/" rel="noopener">LinkedIn</a></li>
+          <li><a href=".well-known/security.txt">Report a vulnerability</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="home-foot-tools">
+      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-label">Light / dark</span></button>
+      <div id="langSlot"></div>
+    </div>
+    <p class="home-legal">Research and educational disclaimer: content published on Cyber Insight is written by Poorna Sujampathi Rathnayaka for non-commercial educational, threat-awareness, and digital literacy purposes. All third-party trademarks, company names, CVE IDs, and security advisories referenced belong to their respective owners. Fair-use citations for educational security awareness are permitted with direct attribution and a canonical link. © 2026 Poorna Sujampathi Rathnayaka. All rights reserved.</p>
+  </div>
+</footer>
+<!-- /site footer -->
 
   <div id="google_translate_element"></div>
 
@@ -1005,8 +941,7 @@
 
   <script src="js/cms.js?v=16"></script>
   <script src="js/app.js?v=16"></script>
-  <script src="js/translator.js?v=16"></script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script src="js/translator.js?v=19"></script>
 </body>
 
 </html>
