@@ -142,9 +142,11 @@ const footer = () => `<footer class="site-footer">
   </div>
 </footer>`;
 
-function page({ file, key, title, description, main, dataPage = 'hub' }) {
+const legal = /<p class="legal">(.*?)<\/p>/s.exec(footer())[1];
+
+function page({ file, key, title, description, main, dataPage = 'hub', chrome }) {
   const url = SITE + (file === 'index.html' ? '' : file);
-  const head = header(key), foot = footer();
+  const head = chrome ? chrome.header : header(key), foot = chrome ? chrome.footer : footer();
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,12 +165,14 @@ function page({ file, key, title, description, main, dataPage = 'hub' }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+${chrome ? `  <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+` : `  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z' fill='%230B2D5B'/><path d='M12.500 17.500l4 4 7.500-8.500' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="stylesheet" href="styles/insight.css?v=${V}">
+`}  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M18 3l12 4.500v8.200c0 8-5 14.200-12 17.300C11 29.900 6 23.700 6 15.700V7.500L18 3z' fill='%230B2D5B'/><path d='M12.500 17.500l4 4 7.500-8.500' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ci_theme')${chrome ? "||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')" : ''};if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="styles/${chrome ? 'home' : 'insight'}.css?v=${V}">
   <link rel="stylesheet" href="styles/translate.css?v=${V}">
 </head>
 <body data-page="${dataPage}">
@@ -186,8 +190,9 @@ ${foot}
 <script src="js/cms.js?v=17"></script>
 <script src="js/app.js?v=17"></script>
 <script src="js/site.js?v=${V}"></script>
-<script src="js/translator.js?v=17"></script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+${chrome ? `<script src="js/home.js?v=${V}"></script>
+` : ''}<script src="js/translator.js?v=${chrome ? 18 : 17}"></script>${chrome ? '' : `
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>`}
 </body>
 </html>
 `;
@@ -231,81 +236,121 @@ const invRow = (c, type = '') => `<li class="row${type ? ' result' : ''}" data-t
           ${ic('arrow', 'go')}
         </li>`;
 
-/* ── Home ── */
+/* ── Home (own header, footer and styles/home.css) ── */
+const homeBrand = `<a class="home-brand" href="index.html"><svg aria-hidden="true" width="26" height="30" viewBox="0 0 30 34"><path d="M15 1 28 6v11c0 8-6 13-13 16C8 30 2 25 2 17V6Z"/><path d="m9 16 5 5 8-9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cyber Insight</a>`;
+const homeHeader = () => `<a class="skip" href="#main">Skip to content</a>
+<header class="home-header">
+  <div class="home-wrap home-bar">
+    ${homeBrand}
+    <nav aria-label="Main">
+      <ul class="home-menu" id="navLinks">
+        ${[['series.html', 'Series'], ['news.html', 'News'], ['investigations.html', 'Investigations'], ['grc.html', 'GRC'], ['about.html', 'About']].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('\n        ')}
+        <li class="home-menu-search"><a href="search.html">Search</a></li>
+      </ul>
+    </nav>
+    <div class="home-tools">
+      <a class="home-icon-btn" href="search.html" aria-label="Search Cyber Insight">${ic('search')}</a>
+      <a class="home-btn" href="${YT}?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      <button class="home-icon-btn home-menu-btn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">${ic('menu')}</button>
+    </div>
+  </div>
+</header>`;
+const homeFooter = () => `<footer class="home-footer">
+  <div class="home-wrap">
+    <div class="home-foot-grid">
+      <div class="home-foot-ask">
+        <h2>Something confusing, or a topic you want explained?</h2>
+        <a class="home-btn home-btn-sand" href="about.html#feedback">Send feedback</a>
+      </div>
+      <div class="home-foot-info">
+        <p>An independent publication that explains online threats in plain language, for everyone.</p>
+        <ul class="home-foot-links">
+          ${[['series.html', 'All series'], ['episodes.html', 'Episode archive'], ['news.html', 'Latest news'], ['investigations.html', 'Investigations'], ['grc.html', 'Governance, risk and compliance'], ['shorts.html', 'Cyber Pocket Shorts'], ['about.html', 'About the author'], [YT, 'YouTube'], ['https://sujampathirathnayaka.com/', 'Portfolio'], ['https://www.linkedin.com/in/sujampathi-rathnayaka-304a752a9/', 'LinkedIn'], ['.well-known/security.txt', 'Report a vulnerability']].map(([href, label]) => `<li><a href="${href}"${href.startsWith('https') ? ' rel="noopener"' : ''}>${label}</a></li>`).join('\n          ')}
+        </ul>
+      </div>
+    </div>
+    <div class="home-foot-tools">
+      <button class="theme-toggle-btn" type="button" aria-label="Switch colour theme">${ic('sun')}<span class="theme-label">Light / dark</span></button>
+      <div id="langSlot"></div>
+    </div>
+    <p class="home-legal">${legal}</p>
+  </div>
+</footer>`;
+
+// Three-step pictures. A new case gets the search, record, time picture until it has its own.
+const STEP_PICS = {
+  5: '<circle class="pic-disc" cx="50" cy="65" r="34"/><circle class="pic-disc-ink" cx="50" cy="55" r="10"/><path class="pic-disc-ink" d="M32 84a18 18 0 0 1 36 0Z"/><rect class="pic-sand" x="216" y="31" width="68" height="68" rx="12"/><path class="pic-ink" d="m240 53-12 12 12 12M260 53l12 12-12 12"/><path class="pic-blue" d="M418 38h64v54h-64z"/><path class="pic-ink" d="M418 56h64M418 74h64"/>',
+  default: '<circle class="pic-sand" cx="50" cy="65" r="34"/><circle class="pic-ink" cx="46" cy="61" r="12"/><path class="pic-ink" stroke-linecap="round" d="m55 70 11 11"/><rect class="pic-blue" x="216" y="31" width="68" height="68" rx="12"/><path class="pic-ink" d="M230 52h40M230 66h40M230 80h24"/><circle class="pic-disc" cx="450" cy="65" r="34"/><path class="pic-disc-line" d="M450 65V44M450 65l13 9"/>'
+};
+const homeCase = c => `<li><a class="home-case" href="${c.file}" data-read>
+          <svg aria-hidden="true" viewBox="0 0 500 130"><path class="pic-line" d="M50 65h400"/>${STEP_PICS[c.n] ?? STEP_PICS.default}</svg>
+          <span class="home-case-meta">Case ${pad(c.n)}, ${fmtDate(c.date)}, ${c.min} min read</span>
+          <h3>${esc(c.title)}</h3>
+          <span class="home-case-text">${esc(c.summary)}</span>
+        </a></li>`;
+const homeRow = (href, label, title, breaking) => `<li><a class="home-row" href="${href}"><span class="home-row-label">${breaking ? `<span class="home-breaking">${esc(label)}</span>` : esc(label)}</span><span class="home-row-title">${esc(title)}</span></a></li>`;
+const HOME_NEWS = ['cybersecurity-for-everyone', 'threat-of-the-week', 'playbook-monday', 'tool-spotlight', 'investigations'];
+const openLabel = s => `Open the ${s.eps.length} episodes`;
+const longDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 const home = () => page({
   file: 'index.html', key: 'home', dataPage: 'index',
   title: 'Cyber Insight — Cybersecurity in Plain English',
   description: 'Real threats, real cases and practical guidance to help you stay safer in a digital world. Written by Poorna Sujampathi Rathnayaka.',
-  main: `  <div class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Learn<i></i>Investigate<i></i>Understand<i></i>Stay safe</p>
+  chrome: { header: homeHeader(), footer: homeFooter() },
+  main: `  <section class="home-hero" id="series" aria-labelledby="hero-title">
+    <div class="home-wrap">
+      <div class="home-hero-grid">
+        <div class="home-hero-copy">
           <h1 id="hero-title">Cybersecurity in Plain English</h1>
-          <p class="lede">Real threats, real cases and practical guidance to help you stay safer in a digital world.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="series.html">Explore Series ${ic('arrow', 'arrow')}</a>
-            <a class="btn btn-secondary" href="${latest.file}">Latest Episode</a>
+          <p class="home-intro">Real threats, real cases and practical guidance to help you stay safer in a digital world.</p>
+          <div class="home-chosen" aria-live="polite">
+            <h2 id="seriesName">${esc(series[0].name)}</h2>
+            <p id="seriesDesc">${esc(series[0].desc)}</p>
+            <a class="home-btn" id="seriesLink" href="series.html#${series[0].id}">${openLabel(series[0])}</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-art" aria-hidden="true"><img src="assets/illustrations/hero.svg" alt="" width="720" height="480" decoding="async"></div>
-          <article class="latest">
-            <span class="tag">Latest Episode</span>
-            <p class="ep-line">Episode ${pad(latest.n)} · ${esc(series[0].name)}</p>
-            <h2><a href="${latest.file}" data-read>${esc(latest.title)}</a></h2>
-            ${metaLine(latest, true)}
-            <span class="go" aria-hidden="true">${ic('play')}</span>
-          </article>
+        <div class="home-symbol">
+          <canvas id="symbol" width="1160" height="1120" role="img" aria-label="3D shield made of dots"></canvas>
+          <button class="home-icon-btn home-pause" id="symbolPause" type="button" aria-label="Pause animation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <noscript><svg class="home-symbol-still" viewBox="0 0 145 140" aria-hidden="true"><circle cx="72.5" cy="70" r="67.5"/><g transform="translate(24.500 22) scale(.96)"><path d="M50 4 90 18v32c0 24-17 38-40 47C27 88 10 74 10 50V18Z"/><path d="M30 50 45 65 72 34" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></noscript>
         </div>
       </div>
-    </section>
+      <div class="home-tabs" id="seriesTabs">
+        ${series.map(s => `<a class="home-tab" href="series.html#${s.id}" data-series="${s.id}" data-desc="${esc(s.desc)}" data-link="${openLabel(s)}">${esc(s.name)}</a>`).join('\n        ')}
+      </div>
+    </div>
+  </section>
 
-    <ul class="features" aria-label="What you will find here">
-      <li><a href="series.html">${ic('shield')}<span><b>New Series</b><span>Structured learning with 10 episodes each</span></span></a></li>
-      <li><a href="investigations.html">${ic('layers')}<span><b>Investigations</b><span>Real incidents and what we can learn</span></span></a></li>
-      <li><a href="grc.html">${ic('building')}<span><b>GRC</b><span>Governance, risk and compliance explained</span></span></a></li>
-      <li><a href="shorts.html">${ic('video')}<span><b>Cyber Pocket</b><span>Quick, practical tips under 30 seconds</span></span></a></li>
+  <section class="home-latest" aria-labelledby="latest-title">
+    <div class="home-wrap">
+      <div class="home-latest-copy">
+        <p>Latest episode: number ${latest.n}, ${fmtDate(latest.date)}, ${latest.min} min read</p>
+        <h2 id="latest-title">${esc(latest.title)}</h2>
+      </div>
+      <a class="home-btn home-btn-sand" href="${latest.file}" data-read>Read episode ${latest.n}</a>
+    </div>
+  </section>
+
+  <section class="home-wrap home-section" id="behind-the-breach" aria-labelledby="inv-title">
+    <h2 id="inv-title">Latest investigations</h2>
+    <ul class="home-cases">
+        ${[...investigations].reverse().slice(0, 2).map(homeCase).join('\n        ')}
     </ul>
+  </section>
 
-    ${breakingSection(breaking.articles.slice(0, 3), `<a class="link-more" href="news.html">All news ${ic('arrow')}</a>`)}
-    <section class="news-section" aria-labelledby="latest-news-title"><div class="section-head"><h2 id="latest-news-title">Latest cybersecurity news</h2><a class="link-more" href="news.html">All 45 briefs ${ic('arrow')}</a></div><p class="news-meta">24 December 2026 · Nine editorial sections</p><ul class="news-list">${news.groups.map(group=>`<li class="news-card"><h3><a href="news.html#${group.id}">${esc(group.name)}</a></h3><p>${esc(group.articles[0].title)}</p><a class="news-read" href="news.html#${group.id}">Explore 5 briefs ${ic('arrow')}</a></li>`).join('')}</ul></section>
-
-    <section class="section" id="series" aria-labelledby="series-title">
-      <div class="section-head">
-        <h2 id="series-title">Our Series</h2>
-        <a class="link-more" href="series.html">View All Series ${ic('arrow')}</a>
-      </div>
-      <ul class="series-cards">
-        ${series.map(s => `<li class="s-card tone-${s.tone}">
-          ${art('series-' + s.id)}
-          <div class="s-body">
-            <h3><a href="series.html#${s.id}">${esc(s.name)}</a></h3>
-            <p>${esc(s.desc)}</p>
-            <div class="s-foot"><span class="tag">${s.eps.length} Episodes</span>${ic('arrow')}</div>
-          </div>
-        </li>`).join('\n        ')}
-      </ul>
-    </section>
-
-    <section class="section" id="behind-the-breach" aria-labelledby="inv-title">
-      <div class="section-head">
-        <h2 id="inv-title">Latest Investigations</h2>
-        <a class="link-more" href="investigations.html">View All ${ic('arrow')}</a>
-      </div>
-      <ul class="teasers">
-        ${[...investigations].reverse().slice(0, 2).map(c => invRow(c)).join('\n        ')}
-      </ul>
-    </section>
-
-    <section class="band" aria-labelledby="band-title">
-      <div>
-        <h2 id="band-title">Something confusing, or a topic you want explained?</h2>
-        <p>Tell me what to explain next.</p>
-      </div>
-      <a class="btn" href="about.html#feedback">Send feedback ${ic('arrow', 'arrow')}</a>
-    </section>
-  </div>`
+  <section class="home-wrap home-section home-news" id="news" aria-labelledby="latest-news-title">
+    <div class="home-section-head">
+      <h2 id="latest-news-title">Latest news</h2>
+      <a href="news.html">All ${newsCount} briefs, ${longDate(news.date)}</a>
+    </div>
+    <ul>
+      ${[
+        ...breaking.articles.slice(0, 3).map(a => homeRow(a.file, `Breaking, ${fmtDate(a.date)}`, a.title, true)),
+        ...HOME_NEWS.map(newsGroup).map(g => homeRow(`news.html#${g.id}`, g.id === 'cybersecurity-for-everyone' ? 'For Everyone' : g.name, g.articles[0].title))
+      ].join('\n      ')}
+    </ul>
+  </section>`
 });
 
 /* ── Series (index + one detail per series, shown by URL fragment) ── */

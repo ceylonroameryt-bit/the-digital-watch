@@ -300,6 +300,9 @@ window.googleTranslateElementInit = function () {
     });
 
     const floatingBtn = document.getElementById('ciFloatingTranslateBtn');
+    [floatingBtn, document.getElementById('langNavBtn')].forEach(btn => {
+      if (btn) btn.setAttribute('aria-label', `${curCode === 'en' ? 'English' : found.native}, change language`);
+    });
     if (floatingBtn) {
       floatingBtn.classList.toggle('has-translation', isTranslated);
     }
@@ -483,7 +486,8 @@ window.googleTranslateElementInit = function () {
       </div>
     `;
 
-    document.body.appendChild(wrap);
+    // The homepage gives the button a place in its footer; elsewhere it floats.
+    (document.getElementById('langSlot') || document.body).appendChild(wrap);
 
     const btn = document.getElementById('ciFloatingTranslateBtn');
     const dropdown = document.getElementById('langFloatDropdown');
